@@ -195,9 +195,9 @@ SFX_VOLUME = 0.3
 async def speaker():
     loop = asyncio.get_running_loop()
     while True:
-        gen, utt_id, chunks, voice, speed, tags = await queue.get()
+        gen, utt_id, chunks, voice, speed, _tags = await queue.get()
         global speaking_until
-        for i, chunk in enumerate(chunks):
+        for i, (chunk, ctags) in enumerate(chunks):
             if gen != generation:
                 break
             t0 = time.perf_counter()
@@ -212,19 +212,19 @@ async def speaker():
             await broadcast({
                 "type": "speak", "id": utt_id, "seq": i, "last": i == len(chunks) - 1,
                 "url": f"/audio/{name}", "text": chunk, "duration": round(len(audio) / sr, 3),
-                "tags": tags if i == 0 else {}, "synth_ms": round((time.perf_counter() - t0) * 1000),
+                "tags": ctags, "synth_ms": round((time.perf_counter() - t0) * 1000),
             })
 
 
 async def _speak_now(utt_id, chunks, voice, speed, tags):
     global speaking_until
     loop = asyncio.get_running_loop()
-    for i, chunk in enumerate(chunks):
+    for i, (chunk, ctags) in enumerate(chunks):
         audio, sr = await loop.run_in_executor(None, synth, chunk, voice, speed)
         name = f"{utt_id}_{i}.wav"; sf.write(AUDIO / name, audio, sr, subtype="PCM_16"); _legacy_copy(name, audio, sr)
         dur = len(audio) / sr; speaking_until = max(time.time(), speaking_until) + dur
         await broadcast({"type": "speak", "id": utt_id, "seq": i, "last": i == len(chunks) - 1, "ack": True,
-                         "url": f"/audio/{name}", "text": chunk, "duration": round(dur, 3), "tags": tags if i == 0 else {}})
+                         "url": f"/audio/{name}", "text": chunk, "duration": round(dur, 3), "tags": ctags})
 
 
 async def follow_me():
@@ -288,13 +288,20 @@ async def _start():
 
 @app.post("/say")
 async def say(body: SayIn):
-    text, tags = parse_tags(body.text)
-    if body.emote: tags["emote"] = body.emote
-    if body.expression: tags["expr"] = body.expression
-    tags = resolve(tags)
-    chunks = sentences(text)
-    if not chunks and not tags:
-        return JSONResponse({"ok": False, "error": "nothing to say"}, 400)
+    # per-sentence moves + faces: split the RAW text (tags kept) so each spoken chunk carries the tags written before it
+    raw_chunks = sentences(re.sub(r"\s+", " ", body.text).strip())
+    chunks, pending = [], {}
+    for rc in raw_chunks:
+        t, tg = parse_tags(rc)
+        pending.update(tg)
+        if t:
+            chunks.append((t, resolve(pending))); pending = {}
+    first = dict(chunks[0][1]) if chunks else {}
+    if body.emote: first["emote"] = body.emote
+    if body.expression: first["expr"] = body.expression
+    if chunks and (body.emote or body.expression):
+        chunks[0] = (chunks[0][0], resolve(first))
+    tags = chunks[0][1] if chunks else resolve(pending)
     utt_id = uuid.uuid4().hex[:10]
     await broadcast({"type": "thinking", "on": bool(body.thinking)})   # a real answer ends the thinking bubble
     if chunks and body.ack:          # speak right away, beside the queue (the page plays acks first); returns once the clip is made
@@ -302,7 +309,7 @@ async def say(body: SayIn):
     elif chunks:
         await queue.put((generation, utt_id, chunks, body.voice or None, body.speed or 1.0, tags))
     else:
-        await broadcast({"type": "react", "tags": tags})   # tags only, no speech (stage 3 acts on these)
+        await broadcast({"type": "react", "emote_url": tags.get("emote_url"), "expr": tags.get("expr"), "hold_ms": 4000})   # tags only, no speech
     return {"ok": True, "id": utt_id, "chunks": len(chunks), "tags": tags, "pages": len(clients)}
 
 

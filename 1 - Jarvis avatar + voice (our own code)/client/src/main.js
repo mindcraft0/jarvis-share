@@ -245,7 +245,7 @@ function setLowPower(on) {
 // ---- server messages that drive moves + faces
 function onServerMessage(m) {
   if (J.lowPower && ['speak', 'react', 'thinking', 'mouth'].includes(m.type) && !m.idle) setLowPower(false);   // wake up for anything real
-  if (m.type === 'speak' && m.seq === 0 && m.tags) {
+  if (m.type === 'speak' && m.tags && (m.tags.emote_url || m.tags.expr)) {   // per sentence (12/17: was first sentence only)
     if (m.tags.emote_url) play(m.tags.emote_url).catch((e) => console.warn(e));
     if (m.tags.expr) face.set(m.tags.expr, { whileTalking: true });
   } else if (m.type === 'react') {
