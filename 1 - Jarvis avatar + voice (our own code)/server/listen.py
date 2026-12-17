@@ -99,7 +99,10 @@ class Listener:
     """One mic stream. feed() gets raw int16 bytes; returns a list of UI events to broadcast.
     UI states (same as the old talk loop, so the voice pill looks the same): standby -> wake (blue bar: start talking)
     -> listening (+ live transcript) -> countdown (green bar drains while you pause) -> thinking -> claude/offline."""
-    START_S, PAUSE_S, END_S = 6.0, 0.3, 1.2   # seconds: to start talking / pause before the send bar / pause = send
+    # seconds, matched to the old talk loop Alex used every day (wake_recorder: COUNTDOWN_AFTER_S 0.2, silence 1.5, max 45;
+    # push-to-talk: 15 s to start, 6 s pauses allowed so thinking mid-sentence doesn't send early, max 120)
+    START_S, PAUSE_S, END_S, MAX_S = 6.0, 0.2, 1.5, 45.0
+    PTT_START_S, PTT_END_S, PTT_MAX_S = 15.0, 6.0, 120.0
 
     def __init__(self, server):
         self.srv = server                 # needs: .speaking(), .last_said(), .followup_until, .barge()
@@ -109,6 +112,7 @@ class Listener:
         self.heard_speech = False; self.quiet_s = 0.0; self.listen_t = 0.0
         self.noise = 0.006; self.wake_hits = 0; self.ptt = False
         self.countdown_sent = False; self.partial_t = 0.0; self.partial_busy = False; self.transcript_live = ""
+        self.lim = (self.START_S, self.END_S, self.MAX_S)
 
     # -------- helpers
     def _ui(self, state, **kw):
@@ -142,6 +146,7 @@ class Listener:
                 if self.wake_hits >= 2:
                     woke = True; self.wake_hits = 0
             follow = time.time() < self.srv.followup_until and not self.srv.speaking() and rms > max(0.015, self.noise * 4)
+            was_ptt = self.ptt
             if woke or self.ptt or follow:
                 if woke and self.srv.speaking():
                     self.srv.barge(); events += [{"type": "voice_ui", "state": "barge"}]   # "Hey Jarvis" cuts her off
@@ -149,10 +154,11 @@ class Listener:
                 self.ptt = False; self.rec = [x] if follow else []; self.heard_speech = follow
                 self.quiet_s = 0.0; self.listen_t = time.time()
                 self.countdown_sent = False; self.partial_t = time.time(); self.partial_busy = False
+                self.lim = (self.PTT_START_S, self.PTT_END_S, self.PTT_MAX_S) if (was_ptt and not woke) else (self.START_S, self.END_S, self.MAX_S)
                 if follow:
                     events += self._ui("followup", ms=int(self.START_S * 1000))
                 else:
-                    events += self._ui("wake", who="claude", ms=int(self.START_S * 1000))
+                    events += self._ui("wake", who="claude", ms=int(self.lim[0] * 1000))
             return events
 
         if self.state in ("wake", "followup", "listening", "countdown"):
@@ -166,13 +172,18 @@ class Listener:
                 self.quiet_s += dt
                 if self.heard_speech and not self.countdown_sent and self.quiet_s > self.PAUSE_S:   # paused: the send bar drains
                     self.countdown_sent = True
-                    events += self._ui("countdown", ms=int((self.END_S - self.PAUSE_S) * 1000))
+                    events += self._ui("countdown", ms=int((self.lim[1] - self.PAUSE_S) * 1000))
             took = time.time() - self.listen_t
-            if (self.heard_speech and self.quiet_s > self.END_S) or took > 20:
+            if self.ptt:                                                # 2nd push-to-talk press: send now (or cancel if nothing said yet)
+                self.ptt = False
+                if not self.heard_speech:
+                    self.rec = []; return events + self._ui("standby")
+                took = self.lim[2] + 1
+            if (self.heard_speech and self.quiet_s > self.lim[1]) or took > self.lim[2]:
                 audio = np.concatenate(self.rec).astype(np.float32) / 32768
                 self.rec = []; self.transcript_live = ""
                 return events + self._ui("thinking", audio=audio)                # app.py transcribes off the audio thread
-            if not self.heard_speech and took > self.START_S:           # woke but nobody spoke
+            if not self.heard_speech and took > self.lim[0]:            # woke but nobody spoke
                 return self._ui("standby")
         return events
 
