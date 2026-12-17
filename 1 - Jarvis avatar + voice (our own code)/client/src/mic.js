@@ -22,7 +22,11 @@ export class Mic {
   }
   async sync() {
     this.paint();
-    if (this.wanted && !this.ws) await this.start().catch((e) => { console.warn('[mic]', e); this.stop(); });
+    if (this.wanted && !this.ws) await this.start().catch((e) => {
+      console.warn('[mic]', e); this.stop();
+      try { new Image().src = `${location.protocol}//${location.hostname}${location.port === '5173' && location.hostname === '127.0.0.1' ? ':8130' : ''}/api/beacon?m=${encodeURIComponent('mic start failed: ' + (e && (e.name || e.message) || e))}`; } catch {}
+      clearTimeout(this.retry); this.retry = setTimeout(() => this.sync(), 5000);   // keep trying (server restarting, device busy...)
+    });
     else if (!this.wanted && this.ws) this.stop();
   }
   async start() {
@@ -36,7 +40,7 @@ export class Mic {
     ws.binaryType = 'arraybuffer';
     this.node.port.onmessage = (e) => { if (ws.readyState === 1) ws.send(e.data); };
     ws.onopen = () => { setMicStatus('on'); };
-    ws.onclose = () => { if (this.ws === ws) { this.stop(); setTimeout(() => this.sync(), 3000); } };
+    ws.onclose = () => { if (this.ws === ws) { this.stop(); clearTimeout(this.retry); this.retry = setTimeout(() => this.sync(), 3000); } };
   }
   stop() {
     try { this.ws?.close(); } catch {} this.ws = null;

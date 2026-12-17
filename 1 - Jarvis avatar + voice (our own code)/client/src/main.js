@@ -122,6 +122,7 @@ async function loadAvatar() {
   voice.onClip = (text, on) => { J.onClip(text, on); if (on) voiceOverlaySpeaking('claude'); else setTimeout(() => { if (!voice.playing) voiceOverlayIdle(); }, 600); };
   const mic = (J.mic = new Mic(J, { server: SERVER, ctx: voice.ctx }));
   J.onMicSleep = (asleep) => { mic.asleep = asleep; mic.sync(); };
+  voice.onReconnect = () => { if (!params.has('nomic')) setTimeout(() => mic.sync(), 1500); };   // server came back: grab the mic again
   mic.btn.className = 'tb'; J.toolbar.appendChild(mic.btn); mic.paint();
   if (!params.has('nomic')) voice.ctx.addEventListener('statechange', () => voice.unlocked && mic.sync());
   // adapters so the wardrobe's sleepy mode can trigger moves + faces in this system

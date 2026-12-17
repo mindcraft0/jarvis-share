@@ -32,7 +32,7 @@ export class Voice {
   connect() {
     const url = this.server.replace(/^http/, 'ws') + '/ws';
     const ws = (this.ws = new WebSocket(url));
-    ws.onopen = () => { this.connected = true; console.log('[voice] connected', url); };
+    ws.onopen = () => { this.connected = true; console.log('[voice] connected', url); this.onReconnect?.(); };
     ws.onclose = () => { this.connected = false; setTimeout(() => this.connect(), 2000); };
     ws.onmessage = (e) => this.onMessage(JSON.parse(e.data));
   }
