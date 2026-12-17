@@ -4390,7 +4390,8 @@ async function padTalk() {
 
 // 🤖 Jarvis avatar (the same 3D page as the home screen) in the side column; 🤖 button summons / hides it.
 // Served over https by `tailscale serve --https=5173 5173` (+ 8100 for her voice/animation socket).
-const AVATAR_URL = 'https://YOUR-PC.YOUR-TAILNET.ts.net:5173/' + (['127.0.0.1', 'localhost'].includes(location.hostname) ? '?home=1' : '');   // ?home=1 = this avatar is on the home PC (follow-me)
+const AVATAR_URL = (['127.0.0.1', 'localhost'].includes(location.hostname) ? 'http://127.0.0.1:5173/?home=1'   // PC-only setup: the local avatar (no Tailscale needed)
+  : 'https://YOUR-PC.YOUR-TAILNET.ts.net:5173/');   // iPad / other devices: your Tailscale address (fix from Sonia's Jarvis, 12/17)
 function avatarToggle(on) {
   const box = $('avatar'), show = on === undefined ? box.hidden : on;
   if (show && !box.querySelector('iframe')) {

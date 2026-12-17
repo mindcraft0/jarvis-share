@@ -496,8 +496,9 @@ async def _live_transcript(lst, audio):
 @app.websocket("/mic")
 async def mic_ws(ws: WebSocket):
     await ws.accept()
-    if mic["ws"]:                          # newest device wins
-        try: await mic["ws"].close()
+    if mic["ws"]:                          # newest page wins; the old one is told to STEP BACK (not retry) until it's clicked/looked at again
+        try:
+            await mic["ws"].send_json({"yield": True}); await mic["ws"].close()
         except Exception: pass
     mic["ws"], mic["listener"] = ws, listen.Listener(_SrvView())
     lst = mic["listener"]
