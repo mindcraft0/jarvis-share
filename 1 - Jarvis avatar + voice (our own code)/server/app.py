@@ -482,6 +482,17 @@ async def _handle_events(events):
             await broadcast(ev)
 
 
+async def _live_transcript(lst, audio):
+    """Words appear in the voice pill while he's still talking (the old talk loop did this too)."""
+    try:
+        text = await asyncio.get_running_loop().run_in_executor(None, listen.transcribe, audio)
+        if text and lst.state == "listening" and mic["listener"] is lst:   # not during the pause countdown (would restart its bar)
+            lst.transcript_live = text
+            await broadcast({"type": "voice_ui", "state": lst.state, "transcript": text})
+    finally:
+        lst.partial_busy = False
+
+
 @app.websocket("/mic")
 async def mic_ws(ws: WebSocket):
     await ws.accept()
@@ -495,8 +506,11 @@ async def mic_ws(ws: WebSocket):
         while True:
             msg = await ws.receive()
             if msg.get("bytes"):
-                if lst.state in ("standby", "listening"):
+                if lst.state in ("standby", "wake", "followup", "listening", "countdown"):
                     await _handle_events(lst.feed(msg["bytes"]))
+                    part = lst.partial_audio()
+                    if part is not None:
+                        asyncio.create_task(_live_transcript(lst, part))
             elif msg.get("text"):
                 d = json.loads(msg["text"])
                 if d.get("ptt"): lst.push_to_talk()
@@ -529,7 +543,7 @@ async def voice_cancel():
 async def voice_state():
     lst = mic["listener"]
     st = lst.state if lst else "off"
-    return {"busy": st in ("listening", "thinking") or time.time() < speaking_until, "speaking": time.time() < speaking_until,
+    return {"busy": st in ("wake", "followup", "listening", "countdown", "thinking") or time.time() < speaking_until, "speaking": time.time() < speaking_until,
             "state": st, "transcript": lst.transcript if lst else "", "models_ready": bool(listen._models["stt"])}
 
 

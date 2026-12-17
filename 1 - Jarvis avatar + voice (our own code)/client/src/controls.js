@@ -71,27 +71,9 @@ html.ui-hidden #toolbar > :not(#hideBtn), html.ui-hidden #voice-overlay { visibi
 #chatBar .jv-att[hidden] { display: none } #chatBar .jv-att img { max-height: 56px; max-width: 90px; border-radius: 8px; }
 #chatBar .jv-attx { width: 26px; height: 26px; border: 0; border-radius: 50%; background: rgba(255,255,255,.12); color: #fff; cursor: pointer; }
 html.embedded #chatBar { bottom: 8px } html.ui-hidden ~ * #caption, html.ui-hidden #caption { bottom: 6% } html.ui-hidden #chatBar { visibility: hidden }
-html.bubble #toolbar, html.bubble .voice-transcript, html.bubble .voice-status { display: none !important }
-html.bubble #voice-overlay { top: 0; width: 100vw }
-html.bubble .voice-turn-progress:not([hidden]) { position: fixed; top: 1px; left: 3px; right: 3px; width: auto; height: 4px }
+html.bubble #toolbar { display: none !important }
 html.bubble #chatBar { bottom: 4px; width: calc(100vw - 8px) } html.bubble #chatBar .jv-talk { display: none }
 html.bubble #chatBar .jv-bar { padding: 3px 3px 3px 5px } html.bubble #chatBar .jv-btn { width: 32px; height: 32px } html.bubble #chatBar textarea { min-height: 32px; padding: 6px 4px; font: 14px/20px system-ui, sans-serif } html.bubble #chatBar textarea::placeholder { white-space: nowrap; overflow: hidden; text-overflow: ellipsis }
-/* voice pill + live transcript (ported old look) */
-#voice-overlay { position: fixed; top: 12px; left: 50%; transform: translateX(-50%); z-index: 940; display: flex; flex-direction: column; align-items: center; gap: 8px; pointer-events: none; width: min(560px, 80vw) }
-.voice-status { display: flex; align-items: center; gap: 9px; padding: 7px 16px; border-radius: 999px; background: rgba(22,25,38,.78);
-  border: 1px solid rgba(255,255,255,.14); color: #e8ecf5; font: 500 14px system-ui, sans-serif; backdrop-filter: blur(6px) }
-.voice-status-dot { width: 9px; height: 9px; border-radius: 50%; background: #6b7280 }
-.voice-status[data-state="standby"] .voice-status-dot { background: #4f8cff }
-.voice-status[data-state="listening"] .voice-status-dot, .voice-status[data-state="wake"] .voice-status-dot { background: #3ddc84; box-shadow: 0 0 12px #3ddc84 }
-.voice-status[data-state="thinking"] .voice-status-dot { background: #b388ff; animation: vo-pulse 1s infinite }
-.voice-status[data-state="claude"] .voice-status-dot { background: #f59e0b; box-shadow: 0 0 16px rgba(245,158,11,.9); animation: vo-pulse 1.2s ease-in-out infinite }
-.voice-status[data-state="offline"] .voice-status-dot { background: #ef4444 }
-@keyframes vo-pulse { 50% { opacity: .35 } }
-.voice-transcript { max-width: 100%; padding: 8px 14px; border-radius: 14px; background: rgba(22,25,38,.82); color: #fff; font: 500 15px/1.4 system-ui, sans-serif; text-align: center }
-.voice-transcript.wake-word-active { box-shadow: 0 0 0 2px #3ddc84, 0 0 22px rgba(61,220,132,.45) }
-.voice-turn-progress { width: 60%; height: 4px; border-radius: 2px; background: rgba(255,255,255,.15); overflow: hidden }
-.voice-turn-progress-bar { height: 100%; width: 100%; background: #3ddc84 } .voice-turn-progress[data-kind="send"] .voice-turn-progress-bar { background: #f59e0b }
-html.embedded #voice-overlay { top: 8px } html.embedded .voice-status { font-size: 12px; padding: 5px 12px }
 /* page background: dark (default) or light, behind the see-through 3D canvas; the season layer draws on top of it */
 body { background: #f5f6fa; transition: background .35s } body.theme-dark { background: radial-gradient(ellipse at 50% 40%, #23263a 0%, #12131c 70%) }
 `;

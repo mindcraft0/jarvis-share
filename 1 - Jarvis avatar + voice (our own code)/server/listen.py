@@ -88,7 +88,10 @@ def similar(a: str, b: str) -> float:
 
 
 class Listener:
-    """One mic stream. feed() gets raw int16 bytes; returns a list of UI events to broadcast."""
+    """One mic stream. feed() gets raw int16 bytes; returns a list of UI events to broadcast.
+    UI states (same as the old talk loop, so the voice pill looks the same): standby -> wake (blue bar: start talking)
+    -> listening (+ live transcript) -> countdown (green bar drains while you pause) -> thinking -> claude/offline."""
+    START_S, PAUSE_S, END_S = 6.0, 0.3, 1.2   # seconds: to start talking / pause before the send bar / pause = send
 
     def __init__(self, server):
         self.srv = server                 # needs: .speaking(), .last_said(), .followup_until, .barge()
@@ -97,6 +100,7 @@ class Listener:
         self.rec: list[np.ndarray] = []                  # what we're recording
         self.heard_speech = False; self.quiet_s = 0.0; self.listen_t = 0.0
         self.noise = 0.006; self.wake_hits = 0; self.ptt = False
+        self.countdown_sent = False; self.partial_t = 0.0; self.partial_busy = False; self.transcript_live = ""
 
     # -------- helpers
     def _ui(self, state, **kw):
@@ -136,24 +140,42 @@ class Listener:
                 _models["wake"].reset()
                 self.ptt = False; self.rec = [x] if follow else []; self.heard_speech = follow
                 self.quiet_s = 0.0; self.listen_t = time.time()
-                events += self._ui("listening", why="wake" if woke else "ptt" if not follow else "followup")
+                self.countdown_sent = False; self.partial_t = time.time(); self.partial_busy = False
+                if follow:
+                    events += self._ui("followup", ms=int(self.START_S * 1000))
+                else:
+                    events += self._ui("wake", who="claude", ms=int(self.START_S * 1000))
             return events
 
-        if self.state == "listening":
+        if self.state in ("wake", "followup", "listening", "countdown"):
             self.rec.append(x)
             loud = rms > max(0.012, self.noise * 3)
             if loud:
-                self.heard_speech = True; self.quiet_s = 0.0
+                if not self.heard_speech or self.state == "countdown":   # started talking / talking again after a pause
+                    events += self._ui("listening", transcript=self.transcript_live or None)
+                self.heard_speech = True; self.quiet_s = 0.0; self.countdown_sent = False
             else:
                 self.quiet_s += dt
+                if self.heard_speech and not self.countdown_sent and self.quiet_s > self.PAUSE_S:   # paused: the send bar drains
+                    self.countdown_sent = True
+                    events += self._ui("countdown", ms=int((self.END_S - self.PAUSE_S) * 1000))
             took = time.time() - self.listen_t
-            if (self.heard_speech and self.quiet_s > 0.9) or took > 20:
+            if (self.heard_speech and self.quiet_s > self.END_S) or took > 20:
                 audio = np.concatenate(self.rec).astype(np.float32) / 32768
-                self.rec = []
-                return self._ui("thinking", audio=audio)                # app.py transcribes off the audio thread
-            if not self.heard_speech and took > 6:                      # woke but nobody spoke
+                self.rec = []; self.transcript_live = ""
+                return events + self._ui("thinking", audio=audio)                # app.py transcribes off the audio thread
+            if not self.heard_speech and took > self.START_S:           # woke but nobody spoke
                 return self._ui("standby")
         return events
+
+    def partial_audio(self):
+        """Audio so far, if it's time for a live-transcript update (every ~0.8 s while talking), else None."""
+        if self.state not in ("listening", "countdown") or not self.heard_speech or self.partial_busy:
+            return None
+        if time.time() - self.partial_t < 0.8 or sum(len(r) for r in self.rec) < SR * 0.6:
+            return None
+        self.partial_t = time.time(); self.partial_busy = True
+        return np.concatenate(self.rec).astype(np.float32) / 32768
 
     def finish(self, text: str) -> list[dict]:
         """After transcription: drop echoes/empties, write the inbox line."""

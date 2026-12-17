@@ -179,7 +179,6 @@ export function setMicStatus(s) {
   micIcon.dataset.state = s;
   micIcon.dataset.tip = `${MIC_TEXT[s] || s} · click to talk without the wake word (Esc cancels)`;
   micIcon.setAttribute('aria-label', micIcon.dataset.tip);
-  micIcon.title = micIcon.dataset.tip;   // hover tooltip (12/17)
 }
 
 const ICON_MIC = `<svg class="icon" viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>`;
@@ -237,7 +236,7 @@ export function initVoicePill() {
   soundHint.type = 'button';
   soundHint.className = 'toggle-button status-icon status-sound';
   soundHint.dataset.tip = 'Beeps are off: click here (or anywhere) to turn them on';
-  soundHint.setAttribute('aria-label', soundHint.dataset.tip); soundHint.title = soundHint.dataset.tip;
+  soundHint.setAttribute('aria-label', soundHint.dataset.tip);
   soundHint.innerHTML = ICON_SOUND_OFF;
   soundHint.hidden = true;
   document.body.appendChild(soundHint);

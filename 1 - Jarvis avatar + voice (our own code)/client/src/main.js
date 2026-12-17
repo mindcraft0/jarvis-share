@@ -48,6 +48,8 @@ renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
 renderer.setSize(innerWidth, innerHeight);
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 document.body.appendChild(renderer.domElement);
+renderer.domElement.style.opacity = '0';   // hidden until she's in her idle pose (no T-pose flash on load)
+renderer.domElement.style.transition = 'opacity .5s ease';
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(28, innerWidth / innerHeight, 0.1, 50);
@@ -102,6 +104,7 @@ async function loadAvatar() {
   idleAction = mixer.clipAction(idle); idleAction.play();
   // settle into the idle pose BEFORE hair physics starts, so the hair doesn't fly up on load
   mixer.update(0); vrm.update(0); vrm.springBoneManager?.reset();
+  requestAnimationFrame(() => requestAnimationFrame(() => { renderer.domElement.style.opacity = '1'; }));   // fade in once posed
   voice = new Voice(vrm, { server: SERVER, onCaption: (text, done, secs) => {
     showCaption(text, done, secs);
     J.padCap?.('jarvis', text, !done && !!text);
@@ -266,7 +269,6 @@ function onServerMessage(m) {
     if (J.mic) { J.mic.deviceOn = J.pad.mic; if (!params.has('nomic')) J.mic.sync(); }
   } else if (m.type === 'voice_ui') {
     if (m.state === 'barge') voice.stop();
-    if (m.state === 'listening' && m.why === 'wake') handleVoiceUi({ state: 'wake', who: 'claude' });
     handleVoiceUi(m);
     if (J.lowPower) setLowPower(false);
     J.mic?.show(m);
@@ -297,5 +299,5 @@ function tick(now) {
   if (J.pad) J.pad.frames++;
 }
 tick();
-loadAvatar().catch((e) => { status('ERROR: ' + e.message); console.error(e); });
+loadAvatar().catch((e) => { status('ERROR: ' + e.message); console.error(e); renderer.domElement.style.opacity = '1'; });
 if (params.get('anim')) addEventListener('load', () => setTimeout(() => J.ready && J.play(params.get('anim')), 2500));
