@@ -1,13 +1,13 @@
-"""Stage 5c: the "Hey Jarvis" listener (own code).
+﻿"""Stage 5c: the "Hey Jarvis" listener (own code).
 
 The avatar page streams its microphone here (16 kHz mono int16 over the /mic WebSocket, with the browser's echo
 cancellation on). Only ONE page streams at a time: the device follow-me says is "on".
 
-    standby ──"Hey Jarvis" (or push-to-talk, or speech right after she answered)──▶ listening
-    listening ──speech, then ~0.9 s of quiet──▶ transcribing (Whisper) ──▶ a line in the inbox ──▶ standby
+    standby â”€â”€"Hey Jarvis" (or push-to-talk, or speech right after she answered)â”€â”€â–¶ listening
+    listening â”€â”€speech, then ~0.9 s of quietâ”€â”€â–¶ transcribing (Whisper) â”€â”€â–¶ a line in the inbox â”€â”€â–¶ standby
 
 Whisper model: SPEECH_MODEL below. "large-v3" on the graphics card (same as the old Jarvis, best accuracy).
-  💡 If Jarvis ever feels too heavy for the PC (slow, laggy, fans loud), switch to the lighter model:
+  ðŸ’¡ If Jarvis ever feels too heavy for the PC (slow, laggy, fans loud), switch to the lighter model:
      SPEECH_MODEL = "small.en" (runs on the CPU, a bit less accurate) or "large-v3-turbo" (GPU, ~half the memory).
      Set it with the env var JARVIS_SPEECH_MODEL, no code change needed.
 Wake word: openWakeWord "hey_jarvis" model (free for personal, non-commercial use: CC BY-NC-SA 4.0).
@@ -189,4 +189,7 @@ class Listener:
             f.write(json.dumps(line, ensure_ascii=False) + "\n")
         alive = HEARTBEAT.exists() and time.time() - HEARTBEAT.stat().st_mtime < 20
         self.transcript = text
-        return self._ui("claude" if alive else "offline", transcript=text)
+        events = self._ui("claude" if alive else "offline", transcript=text)
+        self.state = "standby"        # the pill shows "Sent to Claude", but the ears go straight back to waiting for "Hey Jarvis"
+        _models["wake"].reset()       # (bug found by Sonia's Jarvis 12/17: it stayed in 'claude' and never listened again)
+        return events
