@@ -93,3 +93,15 @@ The listener uses **Whisper large-v3 on the graphics card**, the same model the 
 | `jarvis_art/` | Jarvis's Discord avatar pictures |
 | `keep_awake.py` | stop the PC sleeping during long jobs |
 `docs/` = the outfit + pose guides from the old build (file paths in them point at the old Riko folders; the code now lives in `client/src/outfit/wardrobe.js` and `client/src/poses.js`).
+
+## 🧭 Setup notes from the first friend install (Sonia, 12/17: thank you!)
+- **Your name:** "Alex" is the stand-in. Replace it **whole-word only** (regex `\bAlex\b`), or "Alexa" in old comments turns into "Yournamea".
+- **Reaction pack is a separate PRIVATE repo** (needs an invite). Without it she still works (stands still, Kenney sounds); run `Get reaction pack.bat` once you're invited.
+- **No NVIDIA graphics card?** The listener now detects that and uses the CPU model (`small.en`) by itself. To force it: `set "JARVIS_SPEECH_MODEL=small.en"` in `Start Jarvis.bat`.
+- **Claude listener:** in the desktop app's Code tab, Claude loads the Monitor tool with ToolSearch (`select:Monitor`). If your app doesn't have Monitor, run the `claude` terminal app in this folder instead and tell it to keep `helpers/claude_listen.sh` running (put that rule in a `CLAUDE.md`).
+- **Fresh installs** (winget Git/Node/Claude): open a NEW terminal or restart before they're on the PATH.
+- **Jarvis Doctor:** turn off parts you don't use with the switches at the top (`$UseDiscord`, `$UseLaptopBridge`, `$UseTailscale`, `$UsePad`).
+- **Jarvis Pad:** the PDF folder (`ROOT`) is set in `pad_server.py`, `pad_goto.py` and `pad_relink.py`; change all three to your course folder.
+- **Discord:** Developer Portal → Bot → turn ON **Message Content Intent**. Put your channel id in `helpers/discord_bridge.py` (`COACH_CHANNEL`). If "Public Bot" won't stay off, set Installation → Install Link to "None" first.
+- **Keys:** put `OPENROUTER_API_KEY=...` in a `.env` next to the scripts that need it (never commit it; it's git-ignored).
+- **PowerShell 5.1** reads UTF-8 files wrong unless they have a BOM; the `.ps1` files here are saved with one.

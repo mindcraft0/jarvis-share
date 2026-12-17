@@ -1,4 +1,4 @@
-# 🎵 Keep music going (Alex 11/5, after the alarm: "keep the music playing with the disco lights, just not crazy loud").
+﻿# 🎵 Keep music going (Alex 11/5, after the alarm: "keep the music playing with the disco lights, just not crazy loud").
 # Plays random songs from Music\classical (never "X songs") back to back until "stop_music" appears next to this file or -Minutes pass.
 param([int]$Minutes = 90, [int]$Volume = 30, [string]$Folder = "classical")   # -Folder mp3 = his pop library (never "X songs")
 if ($Folder -match "X songs") { exit }

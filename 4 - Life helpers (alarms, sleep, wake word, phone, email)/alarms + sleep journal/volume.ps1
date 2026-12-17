@@ -1,4 +1,4 @@
-# 🔊 PC sound check / set (Claude for Alex, 2026-10-29: "get a feel for the land: computer, and each app").
+﻿# 🔊 PC sound check / set (Claude for Alex, 2026-10-29: "get a feel for the land: computer, and each app").
 #   volume.ps1                     -> master volume %, mute, and EVERY app playing sound: its own mixer volume + how loud it is right now
 #   volume.ps1 -Set 80             -> master volume to 80% (and unmute)
 #   volume.ps1 -App chrome -To 40  -> that app's mixer volume to 40% (name = part of the process name, e.g. chrome, msedge, python, ffplay)

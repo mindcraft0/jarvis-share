@@ -96,7 +96,9 @@ async function loadAvatar() {
   life = new Life(vrm, camera);
 
   status('loading idle…');
-  const idle = await loadMixamoClip(IDLE, vrm, 'idle');
+  // the idle comes from the (separate, private) reaction pack: without it she stands still, but everything else still works
+  let idle; try { idle = await loadMixamoClip(IDLE, vrm, 'idle'); }
+  catch (e) { console.warn('[jarvis] no idle animation (run "Get reaction pack.bat"):', e.message); idle = new THREE.AnimationClip('idle', 1, []); }
   idleAction = mixer.clipAction(idle); idleAction.play();
   // settle into the idle pose BEFORE hair physics starts, so the hair doesn't fly up on load
   mixer.update(0); vrm.update(0); vrm.springBoneManager?.reset();

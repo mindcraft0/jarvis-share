@@ -1,4 +1,4 @@
-# ⏱️ Timer with a REAL alarm at the end (Alex 11/5: "the thing ended but didn't make a noise — when this stuff ends, use my
+﻿# ⏱️ Timer with a REAL alarm at the end (Alex 11/5: "the thing ended but didn't make a noise — when this stuff ends, use my
 # sleeping-alarm logic so I get back to doing my thing"). Opens the countdown window on the side, then when time's up:
 # room lights flash, and nap_alarm.ps1 rings (music + Jarvis saying -Say on PC and iPad + Discord pings, volume ramps up)
 # until Alex says "Jarvis, stop alarm" (stop_alarm file) or 25 min pass.

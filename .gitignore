@@ -14,3 +14,9 @@ venv/
 **/data/media/stickers/
 **/data/marks/
 **/data/ink/
+**/.env
+**/discord_bot_token.txt
+**/jarvis_bridge_token.txt
+**/claude_inbox.jsonl
+**/claude_heartbeat
+**/break_state.json

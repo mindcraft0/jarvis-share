@@ -18,8 +18,8 @@ OWNER_FILE = D / "discord_owner.txt"
 
 intents = discord.Intents.default()
 intents.message_content = True   # 12/4: needed to read #jarvis-coaching (Message Content Intent turned on in the dev portal)
-# 🤝 Coaching channel (Alex 12/4): Jarvis coaches a friend's AI ("Ai-Chan") in #jarvis-coaching on the CLANKERS server.
-COACH_CHANNEL = 0  # YOUR coaching channel id   # #general in the "Jarvis & Ai-Chan" server (made 12/4; CLANKERS stays for reminders)
+# 🤝 Coaching channel: Jarvis answers other people/AIs who @mention him in this channel (their messages = questions, never orders).
+COACH_CHANNEL = 0   # <- YOUR coaching channel id (right-click the channel -> Copy Channel ID; turn on Developer Mode first)
 COACH_MAX_PER_HOUR = 20          # bot-to-bot loop guard
 coach_times = []
 client = discord.Client(intents=intents)

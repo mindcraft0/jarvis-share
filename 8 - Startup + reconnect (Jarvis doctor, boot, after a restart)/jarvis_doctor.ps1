@@ -1,10 +1,12 @@
-# Jarvis Doctor (Claude, 2026-10-20): checks every piece of Alex's Jarvis setup and restarts ONLY what is down or stuck.
+﻿# Jarvis Doctor (Claude, 2026-10-20): checks every piece of Alex's Jarvis setup and restarts ONLY what is down or stuck.
 #   Double-click "Fix Jarvis.bat"            -> check + fix
 #   Fix Jarvis.bat -All                       -> restart the pad server even if it looks fine
 # Pieces: Jarvis Pad server (8130), Jarvis server = voice + moves + Hey Jarvis (8100), avatar page (5173) [old Riko Jarvis: + talk loop 8101],
 #         Discord bridge (process discord_bridge.py), Jarvis laptop bridge (8110), Tailscale https (auto-fix: starts the app + re-adds the 4 private serve links).
 # The Anki mirror (8132) is started by the pad server by itself. Tailscale serve settings are saved and survive reboots.
 param([switch]$All)
+# ---- turn parts you don't use OFF here ($false = skip the check, no restart attempts)
+$UsePad = $true; $UseDiscord = $true; $UseLaptopBridge = $true; $UseTailscale = $true
 $ErrorActionPreference = 'SilentlyContinue'
 $NEWJ0 = 'D:\Projects\jarvis-avatar'   # <- where you put folder 1 (renamed to jarvis-avatar)
 $PAD  = 'D:\Projects\study-pad'
@@ -27,6 +29,7 @@ function Report($name, $ok) { if ($ok) { Write-Host "  OK    $name" -ForegroundC
 Write-Host "`n=== Jarvis Doctor ===`n" -ForegroundColor Cyan
 $fixed = @()
 
+if ($UsePad) {
 # 1. Jarvis Pad server (the iPad page, slides, quizzes, music stream)
 $padOk = (Up 8130) -and (Http 'http://127.0.0.1:8130/api/voice')
 Report 'Jarvis Pad server (8130)' $padOk
@@ -37,6 +40,7 @@ if (-not $padOk -or $All) {
   $fixed += 'Jarvis Pad server'
 }
 
+}
 # 2-4. Jarvis voice/avatar/ears. NEW (default): one server on 8100 (voice + moves + 'Hey Jarvis' listener) + page on 5173.
 #      OLD (use_old_jarvis.flag): the Riko server 8100 + page 5173 + talk loop 8101.
 if (-not $OLDJ) {
@@ -78,6 +82,7 @@ if (-not $OLDJ) {
   }
 }
 
+if ($UseDiscord) {
 # 5. Discord bridge (Alex's Discord DMs to "Jarvis" -> Claude's inbox; no port, so look for the process)
 $dcOk = [bool](Get-CimInstance Win32_Process | Where-Object { $_.CommandLine -match 'discord_bridge\.py' })
 Report 'Discord bridge (DMs to Jarvis)' $dcOk
@@ -86,6 +91,8 @@ if (-not $dcOk) {
   $fixed += 'Discord bridge'
 }
 
+}
+if ($UseLaptopBridge) {
 # 6. Jarvis bridge (laptop link, Tailscale-only, port 8110)
 $jbOk = Up 8110
 Report 'Jarvis laptop bridge (8110)' $jbOk
@@ -94,6 +101,7 @@ if (-not $jbOk) {
   $fixed += 'Jarvis laptop bridge'
 }
 
+}
 # wait for restarted pieces
 if ($fixed) {
   Write-Host "`nRestarting: $($fixed -join ', ') ..." -ForegroundColor Yellow
@@ -108,6 +116,7 @@ if ($fixed) {
   Report 'Jarvis laptop bridge (8110)' (Up 8110)
 }
 
+if ($UseTailscale) {
 # 7. Tailscale (the iPad's https address). Auto-fix added 2026-12-17:
 #    a) Tailscale app not running -> 'tailscale serve' says 'unexpected state: NoState' -> start the tray app and wait
 #    b) serve settings missing -> turn the 4 tailnet-only (private, NOT public funnel) https mappings back on
@@ -137,4 +146,5 @@ if (-not $tsOk) {
   Write-Host '     tailscale serve --bg --https=8101 http://127.0.0.1:8101'
 }
 
+}
 Write-Host "`niPad: https://YOUR-PC.YOUR-TAILNET.ts.net  (then refresh the pad and tap Jarvis once)`n" -ForegroundColor Cyan

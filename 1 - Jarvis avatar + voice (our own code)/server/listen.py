@@ -61,6 +61,9 @@ def load_models():
         try:
             if SPEECH_MODEL == "small.en":
                 raise RuntimeError("CPU model requested")
+            import ctranslate2
+            if ctranslate2.get_cuda_device_count() == 0:   # no NVIDIA GPU (Intel/AMD graphics): go straight to the CPU model
+                raise RuntimeError("no CUDA GPU found")
             _models["stt"] = WhisperModel(SPEECH_MODEL, device="cuda", compute_type="float16")
         except Exception as e:      # no GPU / out of memory -> the light CPU model
             print(f"[listen] {SPEECH_MODEL} on GPU unavailable ({e}); using small.en on CPU")
