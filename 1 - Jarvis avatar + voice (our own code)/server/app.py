@@ -14,7 +14,7 @@ API (kept compatible with the old Jarvis so callers can switch by changing the p
   WS   /mic   the page's microphone (16 kHz int16) -> "Hey Jarvis" listener -> inbox  (see listen.py)
   POST /ptt  /voice_cancel     push-to-talk / stop listening      GET /voice_state
   POST /break_answer {"answer": "yes|no"}   GET /break_state   POST /annoy {} | {"stop": true}   (study breaks, breaks.py)
-  GET/POST /settings  ⚙️ gear (voice, sounds, fx, lights, idle moves, Anki reactions, follow-up, captions); POST /settings/preview
+  GET/POST /settings  âš™ï¸ gear (voice, sounds, fx, lights, idle moves, Anki reactions, follow-up, captions); POST /settings/preview
   POST /send_message {"text": "..."}   the page's typing box -> Claude's inbox      GET /claude_status
   POST /squeak  (audio/wav body, from squeak-recorder.html) -> her click sound = Alex's own squeaky toy
   POST /play_sfx {"audio_path": "/sfx/kenney/pepSound1.ogg", "volume"?: 0.3}
@@ -63,7 +63,7 @@ def _legacy_copy(name: str, audio, sr):
 MODEL_DIR = Path("D:/Local voice/kokoro")
 DEFAULT_VOICE = "af_heart"
 
-# ---------------------------------------------------------------- settings (the page's ⚙️ gear)
+# ---------------------------------------------------------------- settings (the page's âš™ï¸ gear)
 SETTINGS_FILE = HERE / "settings.json"
 DEFAULTS = {"voice": DEFAULT_VOICE, "reaction_sounds": "mix", "reaction_fx": "on", "reaction_lights": "on",
             "idle_moves": "on", "anki_reactions": "on", "followup_s": 0, "captions": "on"}
@@ -129,7 +129,7 @@ def parse_tags(text: str):
 
 def sentences(text: str, min_len: int = 40):
     """Split into speakable chunks. The FIRST chunk is kept short so she starts talking fast."""
-    parts = [p.strip() for p in re.split(r"(?<=[.!?…])\s+", text) if p.strip()]
+    parts = [p.strip() for p in re.split(r"(?<=[.!?â€¦])\s+", text) if p.strip()]
     out, buf = [], ""
     for p in parts:
         buf = f"{buf} {p}".strip()
@@ -485,10 +485,10 @@ async def _handle_events(events):
 async def _live_transcript(lst, audio):
     """Words appear in the voice pill while he's still talking (the old talk loop did this too)."""
     try:
-        text = await asyncio.get_running_loop().run_in_executor(None, listen.transcribe, audio)
-        if text and lst.state == "listening" and mic["listener"] is lst:   # not during the pause countdown (would restart its bar)
-            lst.transcript_live = text
-            await broadcast({"type": "voice_ui", "state": lst.state, "transcript": text})
+        text = await asyncio.get_running_loop().run_in_executor(None, lambda: listen.transcribe(audio, partial=True))
+        if text and lst.state in ("listening", "countdown") and mic["listener"] is lst:
+            lst.transcript_live = text   # partial=True: the page only updates the words (the countdown bar keeps draining)
+            await broadcast({"type": "voice_ui", "state": lst.state, "transcript": text, "partial": True})
     finally:
         lst.partial_busy = False
 
@@ -630,7 +630,7 @@ async def preview(body: dict):
     return {"ok": True}
 
 
-DROP = Path("D:/Projects/study-pad/data/drop")   # same folder the pad's 📎 uses, so Claude finds attachments in one place
+DROP = Path("D:/Projects/study-pad/data/drop")   # same folder the pad's ðŸ“Ž uses, so Claude finds attachments in one place
 
 
 @app.post("/send_message")
@@ -658,7 +658,7 @@ async def send_message(body: dict):
                 return JSONResponse({"ok": False, "error": "file over 25 MB"}, 400)
             name = re.sub(r"[^\w.\- ]+", "_", str(f.get("name") or "file"))[:80]
             p = DROP / f"{stamp}_{name}"; p.write_bytes(raw); line["file"] = str(p)
-            text = (text or "[Alex attached a file: look at it]") + f"  [📎 FILE he attached: {p}]"
+            text = (text or "[Alex attached a file: look at it]") + f"  [ðŸ“Ž FILE he attached: {p}]"
     except (ValueError, OSError) as e:
         return JSONResponse({"ok": False, "error": f"attachment failed ({e})"}, 400)
     if not text:

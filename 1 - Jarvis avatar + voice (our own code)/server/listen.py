@@ -1,4 +1,4 @@
-﻿"""Stage 5c: the "Hey Jarvis" listener (own code).
+"""Stage 5c: the "Hey Jarvis" listener (own code).
 
 The avatar page streams its microphone here (16 kHz mono int16 over the /mic WebSocket, with the browser's echo
 cancellation on). Only ONE page streams at a time: the device follow-me says is "on".
@@ -33,7 +33,7 @@ INBOX = Path(os.environ.get("JARVIS_INBOX", HERE / "inbox.jsonl"))         # sta
 HEARTBEAT = Path(os.environ.get("JARVIS_HEARTBEAT", HERE / "claude_heartbeat"))   # Claude's listener touches this
 SR = 16000
 
-_models = {"stt": None, "wake": None, "error": None}
+_models = {"stt": None, "wake": None, "error": None, "live": None, "cpu": False}
 _load_lock = threading.Lock()
 
 
@@ -68,15 +68,23 @@ def load_models():
         except Exception as e:      # no GPU / out of memory -> the light CPU model
             print(f"[listen] {SPEECH_MODEL} on GPU unavailable ({e}); using small.en on CPU")
             _models["stt"] = WhisperModel("small.en", device="cpu", compute_type="int8")
+            _models["cpu"] = True
+            try:   # CPU-only PC: a tiny model just for the live words in the voice pill (the final text still uses small.en)
+                _models["live"] = WhisperModel("tiny.en", device="cpu", compute_type="int8")
+            except Exception as e2:
+                print("[listen] no tiny.en for live words:", e2)
         print(f"[listen] ready: wake word + {SPEECH_MODEL}")
 
 
 HALLUCINATIONS = {"thank you", "thanks for watching", "thank you for watching", "you", "bye", ""}
 
 
-def transcribe(audio: np.ndarray) -> str:
-    segs, _ = _models["stt"].transcribe(audio, language="en", vad_filter=True, beam_size=5,
-                                        initial_prompt="Jarvis, Claude, Anki, osteopathic, OPP, TBL, CVP.")
+def transcribe(audio: np.ndarray, partial: bool = False) -> str:
+    """Final text: best settings. partial=True (live words while talking): greedy + no VAD = much faster."""
+    model = (_models["live"] or _models["stt"]) if partial else _models["stt"]
+    segs, _ = model.transcribe(audio, language="en", vad_filter=not partial, beam_size=1 if partial else 5,
+                               condition_on_previous_text=False,
+                               initial_prompt="Jarvis, Claude, Anki, osteopathic, OPP, TBL, CVP.")
     parts = [s.text for s in segs if s.no_speech_prob < 0.6]
     text = " ".join(p.strip() for p in parts).strip()
     return "" if re.sub(r"[^a-z ]", "", text.lower()).strip() in HALLUCINATIONS else text
@@ -172,7 +180,7 @@ class Listener:
         """Audio so far, if it's time for a live-transcript update (every ~0.8 s while talking), else None."""
         if self.state not in ("listening", "countdown") or not self.heard_speech or self.partial_busy:
             return None
-        if time.time() - self.partial_t < 0.8 or sum(len(r) for r in self.rec) < SR * 0.6:
+        if time.time() - self.partial_t < (0.5 if _models["cpu"] else 0.6) or sum(len(r) for r in self.rec) < SR * 0.4:
             return None
         self.partial_t = time.time(); self.partial_busy = True
         return np.concatenate(self.rec).astype(np.float32) / 32768

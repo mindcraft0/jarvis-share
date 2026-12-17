@@ -50,11 +50,11 @@ function sfx(name, { loop = false, volume = 0.5 } = {}) {
   const a = audio[name];
   if (!a) return;
   a.loop = loop;
-  if (volume > 1) {   // 🔊 louder than 100% (Alex 11/5: "make the wake word sound louder"): Web Audio gain can boost past the file's level
+  if (volume > 1) {   // ðŸ”Š louder than 100% (Alex 11/5: "make the wake word sound louder"): Web Audio gain can boost past the file's level
     sfxWebAudio(name, loop, volume).then(ok => { if (!ok) { a.volume = window.jarvisMuted ? 0 : 1; try { a.currentTime = 0; } catch (e) {} a.play().catch(() => {}); } });
     return;
   }
-  a.volume = window.jarvisMuted ? 0 : volume;   // 🔇 per-device mute covers the dings/cues too
+  a.volume = window.jarvisMuted ? 0 : volume;   // ðŸ”‡ per-device mute covers the dings/cues too
   try { a.currentTime = 0; } catch (e) {}
   a.play().catch(async () => { if (!(await sfxWebAudio(name, loop, volume)) && soundHint) soundHint.hidden = false; });
 }
@@ -106,6 +106,7 @@ function setState(next, text) {
 
 export function handleVoiceUi(msg) {
   if (!root) return;
+  if (msg.partial) { if (msg.transcript) setTranscript(msg.transcript, { glow: true }); return; }   // live words only: don't touch the bars
   const s = msg.state;
   switch (s) {
     case 'standby':
@@ -177,7 +178,7 @@ let micIcon;
 export function setMicStatus(s) {
   if (!micIcon) return;
   micIcon.dataset.state = s;
-  micIcon.dataset.tip = `${MIC_TEXT[s] || s} · click to talk without the wake word (Esc cancels)`;
+  micIcon.dataset.tip = `${MIC_TEXT[s] || s} Â· click to talk without the wake word (Esc cancels)`;
   micIcon.setAttribute('aria-label', micIcon.dataset.tip);
 }
 
