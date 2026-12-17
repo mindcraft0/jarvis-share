@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Jarvis Avatar (new)</title>
+  <style>
+    html, body { margin: 0; height: 100%; overflow: hidden; }
+    canvas { position: relative; z-index: 1; }
+    canvas { display: block; }
+    /* Captions = our Oct style: Ballmain handwriting (Alex's pick; personal-use font, kept in local-only/), white with a navy
+       outline (her hair colour) on a soft dark backing. Words appear in time with her voice. */
+    @font-face { font-family: 'Ballmain'; src: url('/local-only/Ballmain.otf') format('opentype'); font-display: swap; }
+    #caption { position: fixed; z-index: 955; bottom: 92px; left: 0; right: 0; margin: 0 auto; width: fit-content; max-width: 70%;
+      text-align: center; font-family: 'Ballmain', 'M PLUS Rounded 1c', 'Segoe UI', sans-serif; font-weight: 400; font-size: 38px;
+      line-height: 1.2; letter-spacing: .2px; color: #fff; padding: 8px 18px 10px; border-radius: 16px; pointer-events: none;
+      text-shadow: 0 2px 0 #1c2a5e, 0 -2px 0 #1c2a5e, 2px 0 0 #1c2a5e, -2px 0 0 #1c2a5e, 0 3px 8px rgba(12,18,48,.55);
+      background: rgba(16,20,44,.38); opacity: 0; transition: opacity .3s ease-in-out; }
+    #caption.show { opacity: 1; }
+    #caption .w { opacity: 0; transition: opacity .12s } #caption .w.on { opacity: 1 }
+    @media (max-width: 700px) { #caption { max-width: 92%; font-size: 27px; padding: 6px 12px 8px; bottom: 84px; } }
+    html.embedded #caption { font-size: 26px; bottom: 70px; max-width: 92%; }
+    #tap { position: fixed; top: 14px; left: 50%; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px;
+      background: #2b6cff; color: #fff; font: 600 14px system-ui, sans-serif; display: none; cursor: pointer; }
+    #tap.show { display: block; }
+    /* 🫧 pad PiP / quiz bubble (FaceTime-style corner bubble): she stays visible; her buttons + caption box hide
+       (the pad shows captions on its own screen via padCap); the listening timer becomes a thin strip at the top */
+    html.bubble #caption { display: none !important; }
+    #status { position: fixed; left: 10px; bottom: 8px; font: 12px system-ui, sans-serif; color: #8a90a0; pointer-events: none; }
+  </style>
+</head>
+<body>
+  <div id="status">loading…</div>
+  <div id="caption"></div>
+  <div id="tap">🔊 Tap to turn on her voice</div>
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>

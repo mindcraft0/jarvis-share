@@ -1,0 +1,9 @@
+<!doctype html><meta charset="utf-8"><title>pad test</title>
+<style>body{margin:0;display:flex;font:13px system-ui;background:#111;color:#ddd}iframe{width:420px;height:640px;border:0}pre{flex:1;padding:8px;white-space:pre-wrap}</style>
+<iframe id="av" src="/?home=1" allow="autoplay; microphone"></iframe><pre id="log"></pre>
+<script>
+// Dev tool: pretends to be the Jarvis Pad. window.got = messages from the avatar; send(msg) = post to it.
+window.got = []; const log = document.getElementById('log');
+addEventListener('message', e => { got.push(e.data); log.textContent = got.slice(-25).map(x => JSON.stringify(x)).join('\n'); });
+window.send = m => document.getElementById('av').contentWindow.postMessage(m, '*');
+</script>

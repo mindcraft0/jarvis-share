@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Today's Plan</title>
+<style>
+  :root { --bg:#14151a; --card:#1e2028; --fg:#f2f2f5; --mut:#9aa0ad; --acc:#b36bff; --ok:#43c463; --warn:#ffb347; --bad:#ff5c6c; --line:#2c2f3a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.45 -apple-system,"Segoe UI",sans-serif; padding:18px 22px; }
+  h1 { margin:0 0 4px; font-size:26px; } .sub { color:var(--mut); margin-bottom:16px; }
+  .grid { display:grid; grid-template-columns: 1.15fr 1fr; gap:18px; } @media (max-width:900px){ .grid{ grid-template-columns:1fr; } }
+  .card { background:var(--card); border-radius:16px; padding:16px 18px; }
+  h2 { margin:0 0 12px; font-size:19px; }
+  .now { border:2px solid var(--acc); border-radius:14px; padding:12px 14px; margin-bottom:14px; background:#b36bff14; }
+  .now .t { font-size:22px; font-weight:800; } .now .left { color:var(--acc); font-weight:700; } .now .how { color:#d6d8e0; margin-top:4px; }
+  .blk { display:flex; gap:12px; padding:9px 4px; border-bottom:1px solid var(--line); align-items:baseline; }
+  .blk .tm { width:110px; color:var(--mut); font-variant-numeric:tabular-nums; flex:none; }
+  .blk.break .ti { color:var(--mut); } .blk.done { opacity:.42; } .blk.cur { background:#b36bff22; border-radius:10px; }
+  .blk.cur .ti { font-weight:800; } .opt { font-size:12px; color:var(--warn); margin-left:6px; }
+  .tbl { display:flex; align-items:center; gap:12px; padding:12px 6px; border-bottom:1px solid var(--line); }
+  .box { width:30px; height:30px; border-radius:8px; border:2px solid #555; display:flex; align-items:center; justify-content:center; font-size:19px; flex:none; }
+  .tbl.pass .box { background:var(--ok); border-color:var(--ok); }
+  .tbl .nm { flex:1; } .tbl .nm b { font-size:17px; } .tbl .runs { color:var(--mut); font-size:13px; }
+  .pct { font-weight:800; font-size:20px; width:62px; text-align:right; font-variant-numeric:tabular-nums; }
+  .go { border:0; border-radius:10px; padding:8px 12px; background:var(--acc); color:#fff; font-weight:700; cursor:pointer; }
+  .go:disabled { background:#444; cursor:default; }
+  .bar { height:12px; background:#2c2f3a; border-radius:8px; overflow:hidden; margin:6px 0 14px; } .bar i { display:block; height:100%; background:linear-gradient(90deg,#43c463,#9be15d); }
+  .exam { color:var(--warn); font-weight:700; }
+</style></head><body>
+<h1>📅 Today's plan</h1>
+<div class="sub"><span id="goal"></span> · <span class="exam" id="exam"></span></div>
+<div class="grid">
+  <div class="card"><div class="now" id="now"></div><h2>Schedule</h2><div id="blocks"></div></div>
+  <div class="card"><h2>✅ TBL practice exams: goal ≥ 90%</h2><div id="prog"></div><div class="bar"><i id="barf"></i></div><div id="tbls"></div>
+    <div class="sub" style="margin-top:12px">“Open” jumps the pad to that lecture's last page and pops the 20-Q exam open. Your best score updates here by itself.</div></div>
+</div>
+<script>
+const NAMES = {1:'Intro + functional anatomy',2:'Embryology + congenital defects',3:'Electrophysiology',4:'Cardiac electrophysiology',5:'Cardiac cycle',6:'Cardiac contraction'};
+const mins = s => { const [h,m] = s.split(':').map(Number); return h*60+m; };
+const fmt = s => { let [h,m] = s.split(':').map(Number); const ap = h>=12?'pm':'am'; h = h%12||12; return `${h}:${String(m).padStart(2,'0')} ${ap}`; };
+async function tick() {
+  let d; try { d = await (await fetch('/api/plan')).json(); } catch { return; }
+  const p = d.plan, now = new Date(), nm = now.getHours()*60+now.getMinutes();
+  document.getElementById('goal').textContent = p.goal; document.getElementById('exam').textContent = p.exam;
+  let cur = null;
+  document.getElementById('blocks').innerHTML = p.blocks.map(b => {
+    const s = mins(b.start), e = mins(b.end), isCur = nm >= s && nm < e, done = nm >= e; if (isCur) cur = b;
+    return `<div class="blk ${b.kind} ${isCur?'cur':''} ${done?'done':''}"><div class="tm">${fmt(b.start)} – ${fmt(b.end)}</div><div class="ti">${b.title}${b.optional?'<span class="opt">optional</span>':''}</div></div>`; }).join('');
+  const nw = document.getElementById('now');
+  if (cur) { const left = mins(cur.end) - nm; nw.innerHTML = `<div class="left">NOW · ${left} min left</div><div class="t">${cur.title}</div><div class="how">${cur.how||''}</div>`; }
+  else { const nx = p.blocks.find(b => mins(b.start) > nm); nw.innerHTML = nx ? `<div class="left">NEXT at ${fmt(nx.start)}</div><div class="t">${nx.title}</div>` : `<div class="t">All done 🎉</div>`; }
+  let pass = 0;
+  document.getElementById('tbls').innerHTML = [1,2,3,4,5,6].map(n => {
+    const t = d.tbl[n], ok = t.best != null && t.best >= 90; if (ok) pass++;
+    const col = t.best == null ? 'var(--mut)' : t.best >= 90 ? 'var(--ok)' : t.best >= 75 ? 'var(--warn)' : 'var(--bad)';
+    const runs = t.runs.length ? 'tries: ' + t.runs.map(r => r.pct + '%').join(' → ') : 'not taken yet';
+    return `<div class="tbl ${ok?'pass':''}"><div class="box">${ok?'✓':''}</div><div class="nm"><b>TBL-${n}</b> · ${NAMES[n]}<div class="runs">${runs}</div></div>
+      <div class="pct" style="color:${col}">${t.best==null?'–':t.best+'%'}</div><button class="go" ${t.ready?'':'disabled'} onclick="openT(${n},this)">${t.ready?'Open':'…'}</button></div>`; }).join('');
+  document.getElementById('prog').innerHTML = `<b>${pass} / 6</b> passed`; document.getElementById('barf').style.width = (pass/6*100)+'%';
+}
+async function openT(n, b) { b.textContent = '⏳'; try { await fetch('/api/plan_open?n=' + n); b.textContent = '✓ on pad'; } catch { b.textContent = 'retry'; } setTimeout(tick, 1500); }
+tick(); setInterval(tick, 15000);
+</script></body></html>

@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI Providers</title>
+<style>
+  :root { --bg:#120f1d; --card:#1c1730; --card2:#241d3d; --fg:#f3f0ff; --mut:#a79fc4; --acc:#8b5cf6; --acc2:#a855f7; --ok:#3fcf6e; --bad:#ff5c7a; --warn:#ffb547; --line:#342b55; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:radial-gradient(1200px 600px at 70% -10%, #2a1650 0%, var(--bg) 60%); color:var(--fg); font:15px/1.45 -apple-system,"Segoe UI",sans-serif; padding:18px; min-height:100vh; }
+  .top { display:flex; align-items:center; gap:14px; background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px 18px; max-width:1180px; margin:0 auto 16px; }
+  .logo { width:46px; height:46px; border-radius:12px; background:linear-gradient(135deg,#a855f7,#6d28d9); display:flex; align-items:center; justify-content:center; font-size:24px; }
+  .top h1 { margin:0; font-size:19px; } .top .s { color:var(--mut); font-size:12.5px; } .sp { flex:1; }
+  button { border:0; border-radius:12px; padding:9px 14px; font:700 14px -apple-system,"Segoe UI",sans-serif; cursor:pointer; color:#fff; background:#2e2650; }
+  button.pri { background:linear-gradient(135deg,var(--acc2),var(--acc)); } button.sm { padding:6px 10px; font-size:13px; } button:disabled { opacity:.5; cursor:default; }
+  .wrap { max-width:1180px; margin:0 auto; }
+  .help { color:var(--mut); font-size:13.5px; margin:0 4px 12px; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(360px,1fr)); gap:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:14px 16px; position:relative; }
+  .card.off { opacity:.55; }
+  .ch { display:flex; align-items:center; gap:8px; margin-bottom:10px; }
+  .rank { width:28px; height:28px; border-radius:50%; background:var(--acc); display:flex; align-items:center; justify-content:center; font-weight:800; font-size:14px; flex:none; }
+  .ch input.lab { flex:1; background:transparent; border:0; color:var(--fg); font:800 16px -apple-system,"Segoe UI",sans-serif; min-width:0; }
+  .badge { font-size:11px; padding:2px 8px; border-radius:20px; background:#3b2f6b; color:#d8ccff; white-space:nowrap; }
+  .badge.free { background:#1e4d33; color:#9ff0bb; }
+  .row { display:flex; gap:8px; margin:6px 0; align-items:center; flex-wrap:wrap; }
+  label.f { display:block; font-size:12px; color:var(--mut); margin:8px 0 3px; }
+  input.t, textarea { width:100%; background:#100c1c; border:1px solid var(--line); border-radius:10px; color:var(--fg); padding:8px 10px; font:14px -apple-system,"Segoe UI",sans-serif; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .three { display:grid; grid-template-columns:1fr 1fr 1fr; gap:8px; }
+  .use { background:var(--card2); border-radius:12px; padding:8px 10px; font-size:13px; color:#d6cff2; margin-top:10px; }
+  .use b { color:#fff; } .err { color:var(--bad); font-size:12px; margin-top:4px; word-break:break-word; }
+  .res { font-size:13px; margin-top:6px; } .res.ok { color:var(--ok); } .res.bad { color:var(--bad); }
+  .tog { display:flex; align-items:center; gap:6px; font-size:13px; color:var(--mut); cursor:pointer; }
+  details { margin-top:10px; } summary { cursor:pointer; color:#cbb8ff; font-weight:700; font-size:13.5px; }
+  .adds { display:flex; gap:10px; flex-wrap:wrap; margin:16px 0; }
+  .toast { position:fixed; bottom:18px; left:50%; transform:translateX(-50%); background:#2e2650; padding:10px 16px; border-radius:12px; box-shadow:0 6px 20px #0008; display:none; }
+</style></head><body>
+<div class="top"><div class="logo">🔌</div><div><h1>Jarvis Pad · AI Providers</h1><div class="s">Top → bottom = the order Jarvis tries. If one fails or hits its free-tier limit, the next one takes over.</div></div>
+  <div class="sp"></div><button class="pri" id="save">💾 Save settings</button></div>
+<div class="wrap">
+  <div class="help">🔒 Keys are saved in <b>Windows Credential Manager</b> (never in a file, never shown again: only the last 4 characters). The OpenRouter slot uses Jarvis's existing key automatically. Used right now by: 🎓 lesson grading, 🧠 lesson quizzes, ✏️ Draw It grading (vision).</div>
+  <div class="card" style="margin-bottom:16px"><div class="ch"><div class="rank">🧭</div><b style="font-size:17px;flex:1">Jobs: what each task tries first</b><button class="pri sm" id="saveJobs">💾 Save jobs</button></div>
+    <div class="help" style="margin:0 0 8px">Each study task walks its own order. <b>Free first</b> = your Gemini keys → paid → this PC. <b>Quality first</b> = the best paid model first. Jarvis set these with a reason; change anything.</div>
+    <div id="jobs"></div></div>
+  <div class="grid" id="grid"></div>
+  <div class="adds"><button id="addGemini">＋ Gemini key</button><button id="addOpenai">＋ OpenAI key</button><button id="addOR">＋ OpenRouter key</button><button id="addLocal">＋ Local model (Ollama)</button></div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let cfg = { providers: [] }, dirty = false; const testRes = {};   // slot id → last test result (survives re-renders)
+const $ = id => document.getElementById(id);
+const toast = (t, ms = 2200) => { const e = $('toast'); e.textContent = t; e.style.display = 'block'; clearTimeout(e._t); e._t = setTimeout(() => e.style.display = 'none', ms); };
+const api = async (u, body) => { const r = await fetch(u, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {}); return r.json(); };
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const TYPE = { openrouter: 'OpenRouter', gemini: 'Gemini', openai: 'OpenAI', ollama: 'Local · Ollama' };
+async function load() { cfg = await api('/api/providers'); render(); }
+function renderJobs() {
+  const J = cfg.jobs || {}, P = cfg.presets || {}, lab = id => (cfg.providers.find(p => p.id === id) || {}).label || id;
+  $('jobs').innerHTML = Object.entries(J).map(([j, v]) => {
+    const order = v.preset === 'custom' ? (v.order && v.order.length ? v.order : v.resolved) : v.resolved;
+    const chips = order.map((id, k) => `<span class="badge" style="font-size:12.5px;padding:4px 9px;display:inline-flex;gap:4px;align-items:center">${k + 1}. ${esc(lab(id))}${v.preset === 'custom' ? ` <a data-mv="${j}|${k}|-1" style="cursor:pointer">◀</a><a data-mv="${j}|${k}|1" style="cursor:pointer">▶</a>` : ''}</span>`).join(' → ');
+    const m = v.models || {};
+    return `<div style="border-top:1px solid var(--line);padding:10px 2px">
+      <div class="row" style="justify-content:space-between"><b>${esc(v.label)}</b><span class="badge">${v.used_today || 0} calls today${v.vision ? ' · 🖼 pictures' : ''}</span></div>
+      <div class="row"><select data-job="${j}" class="t" style="width:auto">${Object.entries(P).map(([k, d]) => `<option value="${k}" ${v.preset === k ? 'selected' : ''}>${esc(d)}</option>`).join('')}</select></div>
+      <div class="row" style="gap:6px">${chips || '<span class="err">no enabled provider can do this job</span>'}</div>
+      <details><summary style="font-size:12.5px">Model overrides + why</summary>
+        <div class="two"><div><label class="f">OpenRouter model for this job</label><input class="t" data-jm="${j}|openrouter" value="${esc(m.openrouter || '')}" placeholder="slot default"></div>
+          <div><label class="f">OpenRouter vision model</label><input class="t" data-jm="${j}|openrouter_vision" value="${esc(m.openrouter_vision || '')}" placeholder="slot default"></div>
+          <div><label class="f">Gemini model for this job</label><input class="t" data-jm="${j}|gemini" value="${esc(m.gemini || '')}" placeholder="slot default"></div>
+          <div><label class="f">Local model for this job</label><input class="t" data-jm="${j}|ollama" value="${esc(m.ollama || '')}" placeholder="slot default"></div></div>
+        <label class="f">Why (Jarvis's reasoning)</label><input class="t" data-jw="${j}" value="${esc(v.why || '')}"></details>
+      <div class="help" style="margin:6px 0 0;font-size:12.5px">💡 ${esc(v.why || '')}</div></div>`; }).join('');
+}
+$('jobs').addEventListener('change', e => { const s = e.target.closest('[data-job]'); if (!s) return; const v = cfg.jobs[s.dataset.job]; v.preset = s.value;
+  if (s.value === 'custom' && !(v.order && v.order.length)) v.order = v.resolved.slice(); dirty = true; previewJobs(); });
+$('jobs').addEventListener('input', e => { const t = e.target;
+  if (t.dataset.jm) { const [j, k] = t.dataset.jm.split('|'); const v = cfg.jobs[j]; v.models = v.models || {}; if (t.value.trim()) v.models[k] = t.value.trim(); else delete v.models[k]; dirty = true; }
+  if (t.dataset.jw) { cfg.jobs[t.dataset.jw].why = t.value; dirty = true; } });
+$('jobs').addEventListener('click', e => { const a = e.target.closest('[data-mv]'); if (!a) return; const [j, k, d] = a.dataset.mv.split('|'); const v = cfg.jobs[j], o = v.order, i = +k, n = i + +d;
+  if (n < 0 || n >= o.length) return; [o[i], o[n]] = [o[n], o[i]]; dirty = true; renderJobs(); });
+async function previewJobs() { await saveJobs(true); }
+async function saveJobs(quiet) { const jobs = {}; for (const [j, v] of Object.entries(cfg.jobs || {})) jobs[j] = { preset: v.preset, order: v.order || [], models: v.models || {}, why: v.why || '' };
+  const r = await api('/api/provider_jobs', { jobs }); cfg.jobs = r.jobs; cfg.presets = r.presets; renderJobs(); if (!quiet) toast('🧭 Jobs saved'); }
+$('saveJobs').onclick = () => saveJobs();
+function render() {
+  renderJobs();
+  $('grid').innerHTML = '';
+  cfg.providers.forEach((p, i) => {
+    const u = p.usage || {}, c = document.createElement('div'); c.className = 'card' + (p.enabled ? '' : ' off');
+    const keyUI = p.type === 'ollama' ? `<div class="res">🖥️ Runs on this PC's graphics card. No key needed, free, private.</div>` : `
+      <label class="f">API key ${p.has_key ? `· saved ✓ (…${esc(p.last4)})${p.key_from_env ? ' · from Jarvis .env' : ''}` : '· none yet'}</label>
+      <div class="row"><input class="t" type="password" placeholder="${p.has_key ? 'paste a new key to replace' : 'paste key'}" data-k="${i}" style="flex:1">
+        <button class="sm" data-act="key" data-i="${i}">Save key</button>${p.has_key && !p.key_from_env ? `<button class="sm" data-act="delkey" data-i="${i}">✕</button>` : ''}</div>`;
+    c.innerHTML = `
+      <div class="ch"><div class="rank">${i + 1}</div><input class="lab" value="${esc(p.label)}" data-f="label" data-i="${i}">
+        <span class="badge ${p.free ? 'free' : ''}">${TYPE[p.type]}${p.free ? ' · free tier' : ''}</span></div>
+      <div class="row"><label class="tog"><input type="checkbox" data-f="enabled" data-i="${i}" ${p.enabled ? 'checked' : ''}> enabled</label><div class="sp" style="flex:1"></div>
+        <button class="sm" data-act="up" data-i="${i}" ${i ? '' : 'disabled'}>↑</button><button class="sm" data-act="down" data-i="${i}" ${i < cfg.providers.length - 1 ? '' : 'disabled'}>↓</button>
+        <button class="sm" data-act="del" data-i="${i}">✕</button></div>
+      ${keyUI}
+      <div class="row"><button class="sm" data-act="test" data-i="${i}">🧪 Test API</button><button class="sm" data-act="models" data-i="${i}">📋 List models</button><div class="res ${testRes[p.id] ? (testRes[p.id].ok ? 'ok' : 'bad') : ''}" id="res${i}">${testRes[p.id] ? esc(testRes[p.id].text) : ''}</div></div>
+      <div class="two"><div><label class="f">Model</label><input class="t" list="ml${i}" value="${esc(p.model)}" data-f="model" data-i="${i}"><datalist id="ml${i}"></datalist></div>
+        <div><label class="f">Vision model (for pictures)</label><input class="t" list="ml${i}" value="${esc(p.vision_model)}" placeholder="${p.vision ? 'same model' : 'none'}" data-f="vision_model" data-i="${i}"></div></div>
+      <div class="three"><div><label class="f">Temperature</label><input class="t" type="number" step="0.1" value="${p.temperature}" data-f="temperature" data-i="${i}"></div>
+        <div><label class="f">Cost / 1M tokens ($)</label><input class="t" type="number" step="0.01" value="${p.costPer1M}" data-f="costPer1M" data-i="${i}"></div>
+        <div><label class="f">Model can see images</label><label class="tog" style="margin-top:8px"><input type="checkbox" data-f="vision" data-i="${i}" ${p.vision ? 'checked' : ''}> vision</label></div></div>
+      <div class="three"><div><label class="f">Free tier</label><label class="tog" style="margin-top:8px"><input type="checkbox" data-f="free" data-i="${i}" ${p.free ? 'checked' : ''}> free</label></div>
+        <div><label class="f">Requests / minute (0 = no limit)</label><input class="t" type="number" value="${p.rpm || 0}" data-f="rpm" data-i="${i}"></div>
+        <div><label class="f">Requests / day</label><input class="t" type="number" value="${p.rpd || 0}" data-f="rpd" data-i="${i}"></div></div>
+      <div class="use">Today: <b>${u.req || 0}</b> requests (${u.ok || 0} ✓, ${u.fail || 0} ✗) · ~${(u.tokens || 0).toLocaleString()} tokens · ~$${(u.cost || 0).toFixed(4)}
+        ${p.rpd ? ` · ${Math.max(0, p.rpd - (u.req || 0))} left today` : ''}${u.last_err ? ((u.last_ok_t || 0) > (u.last_err_t || 0) ? `<div class="help" style="margin:4px 0 0;font-size:12px">✅ working again since ${new Date(u.last_ok_t * 1000).toLocaleTimeString()} (older error hidden)</div>` : `<div class="err">last error${u.last_err_t ? ' at ' + new Date(u.last_err_t * 1000).toLocaleTimeString() : ''}: ${esc(u.last_err)}</div>`) : ''}</div>
+      <details><summary>🤖 Ask ChatGPT for recommendations</summary>
+        <div class="help" style="margin:8px 0">Copies a question (with this provider's model list) and opens ChatGPT. It researches the best free tier + cheapest models. Paste its JSON below and click Apply.</div>
+        <button class="sm" data-act="ask" data-i="${i}">🤖 Copy question + open ChatGPT</button>
+        <textarea rows="4" placeholder='{"model": "...", "temperature": 0.2, "costPer1M": "$0.07", "vision": true, "freeTier": {"requestsPerMinute": 15, "requestsPerDay": 1500}}' id="js${i}" style="margin-top:8px"></textarea>
+        <button class="sm pri" data-act="apply" data-i="${i}" style="margin-top:6px">Apply</button></details>`;
+    $('grid').append(c);
+  });
+}
+$('grid').addEventListener('input', e => { const t = e.target, i = t.dataset.i, f = t.dataset.f; if (i == null || !f) return;
+  const p = cfg.providers[i]; p[f] = t.type === 'checkbox' ? t.checked : (t.type === 'number' ? Number(t.value) : t.value); dirty = true;
+  if (f === 'enabled') t.closest('.card').classList.toggle('off', !t.checked); });
+$('grid').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b || b.dataset.i == null) return; const i = +b.dataset.i, p = cfg.providers[i], act = b.dataset.act;
+  if (act === 'up' || act === 'down') { const j = act === 'up' ? i - 1 : i + 1; [cfg.providers[i], cfg.providers[j]] = [cfg.providers[j], cfg.providers[i]]; dirty = true; render(); return; }
+  if (act === 'del') { if (!confirm(`Remove "${p.label}"? (its saved key is removed too)`)) return; if (p.has_key && !p.key_from_env) await api('/api/provider_key', { id: p.id, key: '' }); cfg.providers.splice(i, 1); await save(); return; }
+  if (act === 'key' || act === 'delkey') { const inp = document.querySelector(`input[data-k="${i}"]`); const key = act === 'delkey' ? '' : inp.value.trim();
+    if (act === 'key' && !key) { toast('Paste a key first'); return; } await save(true); cfg = await api('/api/provider_key', { id: p.id, key }); render(); toast(key ? '🔒 Key saved in Credential Manager' : 'Key removed'); return; }
+  if (act === 'test') { if (dirty) await save(true); const r = $('res' + i); r.className = 'res'; r.textContent = '⏳ testing…'; const t = await api('/api/provider_test', { id: p.id });
+    testRes[p.id] = { ok: t.ok, text: (t.ok ? `✅ works: ${t.model} said "${t.reply.trim()}" in ${t.ms} ms` : `❌ ${t.error}`) + ` · ${new Date().toLocaleTimeString()}` };
+    r.className = 'res ' + (t.ok ? 'ok' : 'bad'); r.textContent = testRes[p.id].text; toast(t.ok ? '✅ ' + p.label + ' works' : '❌ ' + p.label + ' failed', 2500); load(); return; }
+  if (act === 'models') { const r = $('res' + i); r.textContent = '⏳'; const m = await api('/api/provider_models?id=' + encodeURIComponent(p.id));
+    if (m.error) { r.className = 'res bad'; r.textContent = '❌ ' + m.error; return; } $('ml' + i).innerHTML = m.models.map(x => `<option value="${esc(x)}">`).join('');
+    r.className = 'res ok'; r.textContent = `📋 ${m.models.length} models: click the Model box to pick one`; p._models = m.models; return; }
+  if (act === 'ask') { const m = p._models || (await api('/api/provider_models?id=' + encodeURIComponent(p.id))).models || [];
+    const month = new Date().toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+    const q = `I'm configuring "${TYPE[p.type]}" as an AI provider for my personal study app (Jarvis Pad). It runs short jobs: grading my spoken answers (JSON out), writing small multiple-choice quizzes, and grading hand drawings (needs VISION). Today is ${month}.
+${m.length ? `Models my API key can use:\n${m.slice(0, 150).join(', ')}\n` : ''}Please research (official docs + recent forum/Reddit reports) and recommend the model with the BEST FREE TIER first, then the cheapest good paid option. Check:
+- free-tier requests per minute and per day
+- price per 1M tokens (input+output blended)
+- whether it accepts images (vision)
+${p.type === 'gemini' ? 'Check https://ai.google.dev/gemini-api/docs/rate-limits and https://ai.google.dev/gemini-api/docs/pricing' : p.type === 'openai' ? 'Check https://platform.openai.com/docs/guides/rate-limits and https://openai.com/api/pricing/' : p.type === 'openrouter' ? 'Check https://openrouter.ai/models (free variants end in :free)' : ''}
+Use 0 for limits that don't exist. Answer FIRST with this JSON in a code block, then explain:
+\`\`\`json
+{"model": "model-name", "vision_model": "model-name-that-sees-images-or-empty", "vision": true, "temperature": 0.3, "costPer1M": "$0.00",
+ "freeTier": {"requestsPerMinute": 0, "requestsPerDay": 0}, "notes": ["caveats to verify"]}
+\`\`\``;
+    try { await navigator.clipboard.writeText(q); toast('📋 Question copied. Paste it into ChatGPT', 3000); } catch { prompt('Copy this question:', q); }
+    window.open('https://chatgpt.com/', '_blank'); return; }
+  if (act === 'apply') { let j; try { const raw = $('js' + i).value; j = JSON.parse(raw.slice(raw.indexOf('{'), raw.lastIndexOf('}') + 1)); } catch { toast('❌ That isn’t valid JSON'); return; }
+    if (j.model) p.model = j.model; if (j.vision_model != null) p.vision_model = j.vision_model; if (j.vision != null) p.vision = !!j.vision;
+    if (j.temperature != null) p.temperature = Number(j.temperature); if (j.costPer1M != null) p.costPer1M = parseFloat(String(j.costPer1M).replace(/[^0-9.]/g, '')) || 0;
+    const ft = j.freeTier; if (ft) { p.free = true; p.rpm = Number(ft.requestsPerMinute) || 0; p.rpd = Number(ft.requestsPerDay) || 0; } else if (ft === null) p.free = false;
+    await save(); toast('✅ Applied' + (j.notes && j.notes.length ? ': ' + j.notes[0] : ''), 4000); return; }
+});
+function add(type) { const n = cfg.providers.filter(p => p.type === type).length + 1, id = (type === 'ollama' ? 'local' : type) + '-' + Date.now().toString(36);
+  const d = { gemini: { model: 'gemini-3.5-flash-lite', vision: true, temperature: 0.2, costPer1M: 0.07, rpm: 15, rpd: 1500, free: true },
+              openai: { model: 'gpt-5-nano', vision: true, temperature: 1, costPer1M: 0.05, rpm: 0, rpd: 0, free: false },
+              openrouter: { model: 'deepseek/deepseek-v4-flash', vision_model: 'google/gemini-3.8-flash', temperature: 0.3, costPer1M: 0.3, rpm: 0, rpd: 0, free: false },
+              ollama: { model: 'bonsai-2:27b', vision: true, temperature: 0.3, costPer1M: 0, rpm: 0, rpd: 0, free: true } }[type];
+  cfg.providers.push({ id, type, label: `${TYPE[type].replace(' · Ollama', '')} ${type === 'ollama' ? 'model' : 'key'} ${n}`, enabled: true, vision_model: '', ...d }); dirty = true; render(); }
+$('addGemini').onclick = () => add('gemini'); $('addOpenai').onclick = () => add('openai'); $('addOR').onclick = () => add('openrouter'); $('addLocal').onclick = () => add('ollama');
+async function save(quiet) { cfg = await api('/api/providers', { providers: cfg.providers.map(({ _models, ...p }) => p) }); dirty = false; render(); if (!quiet) toast('💾 Saved'); }
+$('save').onclick = () => save();
+addEventListener('beforeunload', e => { if (dirty) { e.preventDefault(); e.returnValue = ''; } });
+load();
+</script></body></html>

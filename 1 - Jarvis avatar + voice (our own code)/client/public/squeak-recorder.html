@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🎙 Record Jarvis's squeak</title>
+<style>
+  body { margin: 0; padding: 22px; font: 16px system-ui, sans-serif; color: #eef; min-height: 100vh; box-sizing: border-box;
+         background: radial-gradient(ellipse at 50% 30%, #23263a, #12131c 70%) }
+  h1 { margin: 0 0 4px; font-size: 24px } .sub { opacity: .75 }
+  .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 16px; margin: 14px 0; max-width: 760px }
+  .step { font-weight: 700; color: #9cc3ff; margin-bottom: 8px }
+  button { font: 600 16px system-ui; border: 0; border-radius: 12px; padding: 12px 18px; margin: 4px 8px 4px 0; cursor: pointer; background: #2b6cff; color: #fff }
+  button:disabled { opacity: .35; cursor: default } button.alt { background: #3a3f55 } button.go { background: #23a35a } button.rec { background: #d33 }
+  button.rec.on { animation: pulse 1s infinite } @keyframes pulse { 50% { background: #f55 } }
+  #wave { width: 100%; height: 150px; display: block; background: #0d0f16; border-radius: 12px; touch-action: none; cursor: ew-resize }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: 4px }
+  label { display: flex; align-items: center; gap: 8px; font-size: 14px; margin: 6px 0 }
+  #status { margin-top: 8px; min-height: 22px; font-weight: 600 } .ok { color: #7ee2a8 } .bad { color: #ff8a8a }
+</style></head><body>
+<h1>🎙 Record Jarvis's squeak</h1>
+<div class="sub">Squeeze your squeaky toy, trim it to one squeak, and send it. Clicking Jarvis will then play YOUR squeak.</div>
+
+<div class="card"><div class="step">1 · Record</div>
+  <div class="sub" style="margin-bottom:8px">Hold the toy near the mic. Press record, squeeze it a few times, press stop.</div>
+  <div class="row"><button id="rec" class="rec">● Record</button><span id="timer" class="sub"></span></div></div>
+
+<div class="card"><div class="step">2 · Trim (drag the green and red edges, or use Auto-trim)</div>
+  <canvas id="wave" width="1400" height="300"></canvas>
+  <div class="row" style="margin-top:8px">
+    <button id="auto" class="alt" disabled>✂ Auto-trim to the best squeak</button>
+    <button id="play" disabled>▶ Play trimmed</button>
+    <button id="playAll" class="alt" disabled>▶ Play everything</button>
+    <span id="len" class="sub"></span></div>
+  <label><input id="norm" type="checkbox" checked> Make it a good loudness (normalize)</label>
+  <label><input id="fade" type="checkbox" checked> Tiny fade in/out (no clicks)</label></div>
+
+<div class="card"><div class="step">3 · Send to Jarvis</div>
+  <div class="row"><button id="send" class="go" disabled>📨 Send squeak to Jarvis</button>
+  <button id="test" class="alt" disabled>👆 Hear it as her click sound</button></div>
+  <div id="status"></div></div>
+
+<script>
+// Server: the live Jarvis (page 5173 -> server 8100; test copy 5273 -> 8200). Works on the iPad too (Tailscale https).
+const SERVER = `${location.protocol}//${location.hostname}:${location.port === '5273' ? 8200 : 8100}`;
+const $ = (id) => document.getElementById(id);
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+let buf = null, a = 0, b = 0, drag = null, rec = null, chunks = [], t0 = 0, tick = null, sent = null;
+
+// ---------- 1. record
+$('rec').onclick = async () => {
+  await ctx.resume();
+  if (rec && rec.state === 'recording') { rec.stop(); return; }
+  let stream;
+  try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } }); }
+  catch (e) { status('Mic blocked: allow the microphone for this page (address bar), then try again.', 'bad'); return; }
+  chunks = []; rec = new MediaRecorder(stream);
+  rec.ondataavailable = (e) => chunks.push(e.data);
+  rec.onstop = async () => {
+    stream.getTracks().forEach((t) => t.stop()); clearInterval(tick); $('rec').classList.remove('on'); $('rec').textContent = '● Record again';
+    buf = await ctx.decodeAudioData(await new Blob(chunks).arrayBuffer());
+    a = 0; b = buf.length; autoTrim(); for (const id of ['auto', 'play', 'playAll', 'send']) $(id).disabled = false;
+    status('Got it! Check the trim, then send.', 'ok');
+  };
+  rec.start(); t0 = Date.now(); $('rec').classList.add('on'); $('rec').textContent = '■ Stop';
+  tick = setInterval(() => { const s = (Date.now() - t0) / 1000; $('timer').textContent = s.toFixed(1) + ' s'; if (s > 20) rec.stop(); }, 100);
+};
+
+// ---------- 2. waveform + trim
+const cv = $('wave'), g = cv.getContext('2d');
+function mono(i0 = 0, i1 = buf.length) {             // mixes to mono
+  const out = new Float32Array(i1 - i0);
+  for (let c = 0; c < buf.numberOfChannels; c++) { const d = buf.getChannelData(c); for (let i = i0; i < i1; i++) out[i - i0] += d[i] / buf.numberOfChannels; }
+  return out;
+}
+function draw() {
+  if (!buf) return; const W = cv.width, H = cv.height, d = mono(), step = d.length / W;
+  g.clearRect(0, 0, W, H);
+  const xa = a / buf.length * W, xb = b / buf.length * W;
+  g.fillStyle = 'rgba(43,108,255,.18)'; g.fillRect(xa, 0, xb - xa, H);
+  g.strokeStyle = '#9cc3ff'; g.beginPath();
+  for (let x = 0; x < W; x++) { let mx = 0; for (let i = Math.floor(x * step); i < Math.floor((x + 1) * step); i++) mx = Math.max(mx, Math.abs(d[i] || 0)); g.moveTo(x, H / 2 - mx * H / 2); g.lineTo(x, H / 2 + mx * H / 2); }
+  g.stroke();
+  g.fillStyle = '#3ddc84'; g.fillRect(xa - 3, 0, 6, H); g.fillStyle = '#ff5d5d'; g.fillRect(xb - 3, 0, 6, H);
+  $('len').textContent = `Trimmed: ${((b - a) / buf.sampleRate).toFixed(2)} s`;
+}
+const xToI = (e) => { const r = cv.getBoundingClientRect(); return Math.round(Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)) * buf.length); };
+cv.onpointerdown = (e) => { if (!buf) return; const i = xToI(e); drag = Math.abs(i - a) < Math.abs(i - b) ? 'a' : 'b'; cv.setPointerCapture(e.pointerId); move(e); };
+cv.onpointermove = (e) => drag && move(e);
+cv.onpointerup = () => (drag = null);
+function move(e) { const i = xToI(e), gap = buf.sampleRate * 0.03; if (drag === 'a') a = Math.min(i, b - gap); else b = Math.max(i, a + gap); draw(); }
+
+// auto-trim: find the loudest squeak, then grow to where it fades out
+function autoTrim() {
+  const d = mono(), sr = buf.sampleRate, win = Math.round(sr * 0.01), env = [];
+  for (let i = 0; i < d.length; i += win) { let s = 0; for (let j = i; j < Math.min(d.length, i + win); j++) s += d[j] * d[j]; env.push(Math.sqrt(s / win)); }
+  let peak = 0; env.forEach((v, i) => { if (v > env[peak]) peak = i; });
+  const thr = Math.max(env[peak] * 0.12, 0.004); let s = peak, t = peak;
+  while (s > 0 && env[s - 1] > thr) s--; while (t < env.length - 1 && env[t + 1] > thr) t++;
+  a = Math.max(0, (s - 2) * win); b = Math.min(d.length, (t + 4) * win); draw();
+}
+$('auto').onclick = autoTrim;
+
+// the trimmed clip (normalized + tiny fades) as a mono Float32Array
+function clip() {
+  const d = mono(a, b);
+  if ($('norm').checked) { let mx = 0; for (const v of d) mx = Math.max(mx, Math.abs(v)); if (mx > 0) for (let i = 0; i < d.length; i++) d[i] *= 0.89 / mx; }
+  if ($('fade').checked) { const f = Math.min(Math.round(buf.sampleRate * 0.006), d.length >> 2); for (let i = 0; i < f; i++) { d[i] *= i / f; d[d.length - 1 - i] *= i / f; } }
+  return d;
+}
+function playData(d) { const ab = ctx.createBuffer(1, d.length, buf.sampleRate); ab.copyToChannel(d, 0); const s = ctx.createBufferSource(); s.buffer = ab; s.connect(ctx.destination); s.start(); }
+$('play').onclick = () => playData(clip());
+$('playAll').onclick = () => playData(mono());
+
+// ---------- 3. send (16-bit mono WAV)
+function wav(d, sr) {
+  const v = new DataView(new ArrayBuffer(44 + d.length * 2)), w = (o, s) => [...s].forEach((c, i) => v.setUint8(o + i, c.charCodeAt(0)));
+  w(0, 'RIFF'); v.setUint32(4, 36 + d.length * 2, true); w(8, 'WAVE'); w(12, 'fmt '); v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, sr, true); v.setUint32(28, sr * 2, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true); w(36, 'data'); v.setUint32(40, d.length * 2, true);
+  d.forEach((x, i) => v.setInt16(44 + i * 2, Math.max(-1, Math.min(1, x)) * 0x7fff, true)); return new Blob([v], { type: 'audio/wav' });
+}
+$('send').onclick = async () => {
+  const d = clip();
+  if (d.length / buf.sampleRate > 3) { status('That\'s longer than 3 seconds: trim it down to one squeak first.', 'bad'); return; }
+  status('Sending…');
+  try {
+    const r = await (await fetch(SERVER + '/squeak', { method: 'POST', headers: { 'Content-Type': 'audio/wav' }, body: wav(d, buf.sampleRate) })).json();
+    if (!r.ok) throw new Error(r.error || 'failed');
+    sent = d; $('test').disabled = false;
+    status(`✅ Sent! Jarvis will squeak with YOUR toy now (${r.seconds}s). Try clicking her.`, 'ok');
+  } catch (e) { status('Couldn\'t reach Jarvis: is she running? (' + e.message + ')', 'bad'); }
+};
+$('test').onclick = () => sent && playData(sent);
+function status(t, cls = '') { $('status').textContent = t; $('status').className = cls; }
+</script></body></html>

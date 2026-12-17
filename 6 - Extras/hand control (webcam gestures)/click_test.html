@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Click Test</title>
+<style>
+/* Big targets for testing hand-control clicks: each pad reports exactly what Windows delivered. */
+:root { --bg: #12161b; --card: #1b2229; --ink: #e8eef2; --muted: #93a1ad; --line: #2c3742;
+  --ok: #3ecf8e; --bad: #f2695e; --warn: #f0b44c; --accent: #5aa9f0; }
+* { box-sizing: border-box }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.4 "Segoe UI", system-ui, sans-serif; padding: 20px }
+h1 { margin: 0 0 4px; font-size: 22px } .sub { margin: 0 0 16px; color: var(--muted) }
+.task { background: var(--card); border: 2px solid var(--accent); border-radius: 14px; padding: 14px 18px; margin-bottom: 16px;
+  display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap }
+.task b { font-size: 22px } .score { font: 600 18px Consolas, monospace }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px }
+.pad { background: var(--card); border: 2px solid var(--line); border-radius: 16px; min-height: 170px; display: grid; place-content: center;
+  text-align: center; gap: 6px; user-select: none; cursor: pointer; transition: border-color .15s, background .15s }
+.pad .big { font-size: 40px } .pad .name { font-weight: 700; font-size: 18px } .pad .got { color: var(--muted); font: 14px Consolas, monospace }
+.pad.want { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(90,169,240,.25) }
+.pad.ok { border-color: var(--ok); background: rgba(62,207,142,.12) } .pad.bad { border-color: var(--bad); background: rgba(242,105,94,.12) }
+.row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 14px }
+@media (max-width: 700px) { .row2 { grid-template-columns: 1fr } }
+.box { background: var(--card); border: 2px solid var(--line); border-radius: 16px; padding: 14px; min-height: 200px; position: relative }
+.box h2 { margin: 0 0 8px; font-size: 16px }
+#drag { position: absolute; left: 20px; top: 60px; width: 90px; height: 60px; border-radius: 10px; background: var(--warn); color: #111;
+  display: grid; place-items: center; font-weight: 700; cursor: grab; user-select: none }
+#drop { position: absolute; right: 20px; top: 50px; width: 130px; height: 90px; border: 3px dashed var(--muted); border-radius: 12px;
+  display: grid; place-items: center; color: var(--muted); text-align: center; font-size: 13px }
+#drop.hit { border-color: var(--ok); color: var(--ok) }
+.para { color: var(--ink); line-height: 1.6 }
+.sel { margin-top: 8px; font: 14px Consolas, monospace }
+#log { margin-top: 14px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 10px 14px;
+  font: 13px Consolas, monospace; max-height: 220px; overflow: auto; color: var(--muted) }
+#log div.ok { color: var(--ok) } #log div.bad { color: var(--bad) }
+button { font: inherit; background: var(--card); color: var(--ink); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; cursor: pointer }
+</style>
+</head>
+<body>
+<h1>Hand control click test</h1>
+<p class="sub">Do what the blue box asks on the glowing pad. Each pad shows what Windows actually received (1 = single, 2 = double, 3 = triple).</p>
+
+<div class="task"><span>Do this: <b id="ask">…</b></span><span class="score" id="score">0 / 0</span><button id="skip">Skip</button></div>
+
+<div class="grid">
+  <div class="pad" data-k="single"><span class="big">👆</span><span class="name">Single click</span><span class="got">—</span></div>
+  <div class="pad" data-k="double"><span class="big">👆👆</span><span class="name">Double click</span><span class="got">—</span></div>
+  <div class="pad" data-k="triple"><span class="big">👆👆👆</span><span class="name">Triple click</span><span class="got">—</span></div>
+  <div class="pad" data-k="right"><span class="big">🖱️</span><span class="name">Right click</span><span class="got">—</span></div>
+</div>
+
+<div class="row2">
+  <div class="box" id="dragBox"><h2>Drag test: hold the button, drag the yellow block into the box</h2>
+    <div id="drag">drag me</div><div id="drop">drop here</div></div>
+  <div class="box"><h2>Accidental-select test: single click anywhere in this text</h2>
+    <p class="para" id="para">A clean single click should NOT turn any of these words blue. If a word or a stretch of text lights up, the cursor moved while the button was down, or Windows saw a double click.</p>
+    <div class="sel" id="sel">selected: (nothing)</div></div>
+</div>
+
+<div id="log"></div>
+
+<script>
+const ORDER = ["single", "double", "triple", "right", "single", "double", "triple", "drag"];
+let want = null, good = 0, tries = 0, wait = null;
+const $ = s => document.querySelector(s);
+const pads = [...document.querySelectorAll(".pad")];
+const NAMES = { single: "Single click", double: "Double click", triple: "Triple click", right: "Right click", drag: "Drag the block into the box" };
+function log(msg, cls) { const d = document.createElement("div"); d.className = cls || ""; d.textContent = new Date().toLocaleTimeString() + "  " + msg; $("#log").prepend(d) }
+function next() {
+  want = ORDER[Math.floor(Math.random() * ORDER.length)];
+  $("#ask").textContent = NAMES[want] + (want === "drag" ? "" : " the glowing pad");
+  pads.forEach(p => { p.classList.remove("ok", "bad"); p.classList.toggle("want", p.dataset.k === want) });
+  $("#dragBox").style.borderColor = want === "drag" ? "var(--accent)" : "";
+}
+function judge(kind, detail) {
+  if (!want) return;
+  const ok = kind === want;
+  tries++; if (ok) good++;
+  $("#score").textContent = `${good} / ${tries}`;
+  log(`asked ${want}, got ${kind}${detail ? " (" + detail + ")" : ""}`, ok ? "ok" : "bad");
+  if (ok) setTimeout(next, 700);
+}
+// click counts arrive one at a time (1, then 2, then 3), so wait a beat for the final count before judging
+pads.forEach(p => {
+  const got = p.querySelector(".got");
+  p.addEventListener("click", e => {
+    if (p.dataset.k === "right") return;
+    got.textContent = "got: " + e.detail;
+    clearTimeout(wait);
+    wait = setTimeout(() => {
+      const kind = { 1: "single", 2: "double", 3: "triple" }[e.detail] || `${e.detail} clicks`;
+      p.classList.toggle("ok", p.dataset.k === kind); p.classList.toggle("bad", p.dataset.k !== kind);
+      if (p.dataset.k === want) judge(kind, "on " + p.dataset.k + " pad"); else log(`${kind} on the ${p.dataset.k} pad`);
+    }, 550);
+  });
+  p.addEventListener("contextmenu", e => {
+    e.preventDefault(); got.textContent = "got: right";
+    p.classList.toggle("ok", p.dataset.k === "right"); p.classList.toggle("bad", p.dataset.k !== "right");
+    if (p.dataset.k === want) judge("right"); else log(`right click on the ${p.dataset.k} pad`);
+  });
+});
+// drag: the block follows the pointer only while the button is held
+const drag = $("#drag"), drop = $("#drop"), box = $("#dragBox");
+let dragging = null, moved = 0;
+drag.addEventListener("pointerdown", e => { dragging = { x: e.clientX - drag.offsetLeft, y: e.clientY - drag.offsetTop }; moved = 0; drag.setPointerCapture(e.pointerId) });
+drag.addEventListener("pointermove", e => {
+  if (!dragging) return;
+  const r = box.getBoundingClientRect();
+  drag.style.left = Math.max(0, Math.min(r.width - 90, e.clientX - dragging.x)) + "px";
+  drag.style.top = Math.max(30, Math.min(r.height - 60, e.clientY - dragging.y)) + "px"; moved++;
+});
+drag.addEventListener("pointerup", () => {
+  if (!dragging) return; dragging = null;
+  const a = drag.getBoundingClientRect(), b = drop.getBoundingClientRect();
+  const inside = a.left + a.width / 2 > b.left && a.left + a.width / 2 < b.right && a.top + a.height / 2 > b.top && a.top + a.height / 2 < b.bottom;
+  drop.classList.toggle("hit", inside);
+  if (want === "drag") judge(inside ? "drag" : "drag missed the box", `${moved} moves`); else log(`drag ${inside ? "into the box" : "(not in box)"}`);
+  if (inside) setTimeout(() => { drag.style.left = "20px"; drag.style.top = "60px"; drop.classList.remove("hit") }, 900);
+});
+// accidental selection
+document.addEventListener("selectionchange", () => {
+  const t = String(getSelection()).trim();
+  $("#sel").textContent = "selected: " + (t ? `"${t.slice(0, 60)}"  ⚠️ text got highlighted` : "(nothing)");
+  $("#sel").style.color = t ? "var(--bad)" : "";
+});
+$("#para").addEventListener("mouseup", () => setTimeout(() => {
+  const t = String(getSelection()).trim();
+  log(t ? `text highlighted on click: "${t.slice(0, 40)}"` : "clean click in text (nothing highlighted)", t ? "bad" : "ok");
+}, 50));
+$("#skip").onclick = next;
+next();
+</script>
+</body>
+</html>

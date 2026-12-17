@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="680" viewBox="0 0 1200 680" font-family="Segoe UI, Arial, sans-serif">
+  <rect width="1200" height="680" fill="#6f8fd6"/>
+  <text x="40" y="70" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="44" fill="#fff8d6" letter-spacing="2">ANKI REMOTE - BUTTON MAPPING</text>
+  <text x="42" y="104" font-size="20" fill="#eef2ff">8BitDo Zero 2 · letters as printed on the remote</text>
+
+  <!-- shoulders -->
+  <rect x="400" y="214" width="110" height="34" rx="14" fill="#c9c9c9" stroke="#888" stroke-width="2"/>
+  <rect x="690" y="214" width="110" height="34" rx="14" fill="#c9c9c9" stroke="#888" stroke-width="2"/>
+  <text x="455" y="237" text-anchor="middle" font-weight="700" font-size="18" fill="#444">L</text>
+  <text x="745" y="237" text-anchor="middle" font-weight="700" font-size="18" fill="#444">R</text>
+
+  <!-- body -->
+  <rect x="380" y="250" width="440" height="230" rx="70" fill="#f2c94c" stroke="#b8902a" stroke-width="3"/>
+  <text x="600" y="455" text-anchor="middle" font-weight="800" font-size="20" fill="#6b5212">8BitDo</text>
+
+  <!-- dpad -->
+  <g fill="#3a3a3a">
+    <rect x="452" y="318" width="30" height="94" rx="5"/>
+    <rect x="420" y="350" width="94" height="30" rx="5"/>
+  </g>
+  <g fill="#ddd" font-size="12" text-anchor="middle"><text x="467" y="336">▲</text><text x="467" y="406">▼</text><text x="432" y="370">◀</text><text x="502" y="370">▶</text></g>
+
+  <!-- select / start -->
+  <rect x="555" y="300" width="36" height="14" rx="7" fill="#555"/>
+  <rect x="609" y="300" width="36" height="14" rx="7" fill="#555"/>
+  <text x="573" y="332" text-anchor="middle" font-size="11" fill="#6b5212">SELECT</text>
+  <text x="627" y="332" text-anchor="middle" font-size="11" fill="#6b5212">START</text>
+
+  <!-- face buttons -->
+  <g font-weight="700" font-size="20" text-anchor="middle" fill="#fff">
+    <circle cx="735" cy="318" r="20" fill="#d64545"/><text x="735" y="325">X</text>
+    <circle cx="777" cy="360" r="20" fill="#d64545"/><text x="777" y="367">A</text>
+    <circle cx="735" cy="402" r="20" fill="#d64545"/><text x="735" y="409">B</text>
+    <circle cx="693" cy="360" r="20" fill="#d64545"/><text x="693" y="367">Y</text>
+  </g>
+
+  <!-- leader lines -->
+  <g stroke="#fff8d6" stroke-width="2.5" fill="none">
+    <polyline points="430,226 330,190 300,190"/>
+    <polyline points="467,320 330,250 300,250"/>
+    <polyline points="467,410 330,470 300,470"/>
+    <polyline points="420,365 300,330"/>
+    <polyline points="512,372 512,430 330,430 300,400"/>
+    <polyline points="573,300 560,150 300,150" stroke-dasharray="0"/>
+    <polyline points="770,226 870,190 900,190"/>
+    <polyline points="627,300 640,140 900,140"/>
+    <polyline points="735,298 870,240 900,240"/>
+    <polyline points="797,360 900,330"/>
+    <polyline points="735,422 870,470 900,470"/>
+    <polyline points="680,378 690,540 900,540"/>
+  </g>
+
+  <!-- label boxes -->
+  <g font-size="19" fill="#fff">
+    <!-- left -->
+    <rect x="20" y="132" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="32" y="157"><tspan font-weight="700">Select</tspan> · Talk to Jarvis 🎤</text>
+    <rect x="20" y="172" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="32" y="197"><tspan font-weight="700">L</tspan> · Bury card</text>
+    <rect x="20" y="232" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="32" y="257"><tspan font-weight="700">▲</tspan> · Scroll up</text>
+    <rect x="20" y="312" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="32" y="337"><tspan font-weight="700">◀</tspan> · Zoom out</text>
+    <rect x="20" y="382" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="32" y="407"><tspan font-weight="700">▶</tspan> · Zoom in</text>
+    <rect x="20" y="452" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="32" y="477"><tspan font-weight="700">▼</tspan> · Scroll down</text>
+    <!-- right -->
+    <rect x="900" y="122" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="912" y="147"><tspan font-weight="700">Start</tspan> · Suspend card</text>
+    <rect x="900" y="172" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="912" y="197"><tspan font-weight="700">R</tspan> · Undo</text>
+    <rect x="900" y="222" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="912" y="247"><tspan font-weight="700">X</tspan> · Flip card, then Good</text>
+    <rect x="900" y="312" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="912" y="337"><tspan font-weight="700">A</tspan> · More Time (P)</text>
+    <rect x="900" y="452" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="912" y="477"><tspan font-weight="700">B</tspan> · Again</text>
+    <rect x="900" y="522" width="280" height="36" rx="5" fill="#2b2f3a"/><text x="912" y="547"><tspan font-weight="700">Y</tspan> · 🚩 Flag card (red)</text>
+  </g>
+
+  <text x="600" y="640" text-anchor="middle" font-size="17" fill="#eef2ff">Select: press, talk, press again to send · Hold ▲▼ to keep scrolling · Keys only go to Anki when it's in front</text>
+</svg>

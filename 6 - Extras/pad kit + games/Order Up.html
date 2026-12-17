@@ -1,0 +1,163 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Order Up!</title>
+<style>
+/* 🔢 Order Up! (Jarvis Pad sticky type, Alex 2026-10-27). One engine for every sequence: data/quizzes/<f> = {type:'order', title, prompt, steps, whys?}
+   Upgrades (Alex: "put them all in"): 👀 peek, 🔁 fix my misses, ↩️ reverse mode, ⏱️ speed timer + personal best, 💡 tap a placed step for why. */
+:root{--bg:#14171c;--card:#1e232b;--ink:#e8edf3;--muted:#9aa6b4;--line:#323a46;--acc:#2fc4a5;--acc2:#8b7cff;--good:#3fcf8e;--good2:#163a2a;--bad:#ff6b6b;--bad2:#3d1a1d;--gold:#e0b04a;--gold2:#3a2f14}
+*{box-sizing:border-box;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.35 -apple-system,"Segoe UI",system-ui,sans-serif;padding:12px max(14px,env(safe-area-inset-right)) 24px max(14px,env(safe-area-inset-left))}
+h1{font-size:20px;margin:2px 0 2px;text-wrap:balance}.sub{color:var(--muted);margin:0 0 10px;font-size:14px}
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.tools button{font:inherit;font-size:14px;font-weight:700;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;padding:8px 12px}
+.tools button.on{background:var(--acc);border-color:var(--acc);color:#05261f}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:12px;font-size:14px;color:var(--muted)}.bar b{color:var(--ink)}
+.prog{flex:1;height:8px;background:var(--line);border-radius:6px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--acc2),var(--good));transition:width .3s}
+.tag{font-size:12px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--line);color:var(--ink)}.tag.peek{background:var(--gold2);color:var(--gold)}
+.wrap{display:grid;grid-template-columns:1fr 1fr;gap:14px}@media(max-width:560px){.wrap{grid-template-columns:1fr}}
+.col h2{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+.slot{display:flex;align-items:center;gap:10px;min-height:48px;border:2px dashed var(--line);border-radius:12px;padding:6px 10px;margin-bottom:7px;transition:all .15s;position:relative}
+.slot .n{flex:none;width:26px;height:26px;border-radius:50%;background:var(--line);display:grid;place-items:center;font-weight:700;font-size:13px}
+.slot.next{border-color:var(--acc);box-shadow:0 0 0 3px #2fc4a533}.slot.hot{background:#2fc4a522}
+.slot.done{border-style:solid;border-color:var(--good);background:var(--good2);cursor:pointer}.slot.done .n{background:var(--good);color:#0c2318}
+.slot.done.miss{border-color:var(--gold);background:var(--gold2)}.slot.done.miss .n{background:var(--gold);color:#2b1f00}
+.slot .why{display:none;font-size:13px;color:var(--muted);font-weight:500;margin-top:3px}.slot.showwhy .why{display:block}
+.slot .t{flex:1}.slot.done:not(.nowhy) .t::after{content:" 💡";opacity:.55;font-size:12px}
+.tile{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:7px;font-weight:600;cursor:grab;touch-action:none;transition:transform .12s,background .2s}
+.tile:active{transform:scale(.98)}
+.tile.wrong{background:var(--bad2);border-color:var(--bad);animation:shake .35s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.ghost{position:fixed;pointer-events:none;z-index:9;opacity:.92;box-shadow:0 10px 30px #0008;transform:rotate(2deg)}
+.toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);padding:10px 16px;border-radius:12px;font-weight:700;opacity:0;transition:opacity .2s;z-index:10;max-width:90vw;text-align:center}
+.toast.show{opacity:1}.toast.g{background:var(--good);color:#0c2318}.toast.b{background:var(--bad);color:#2a0b0b}
+.peekbox{position:fixed;inset:0;background:#0b0d10ee;z-index:15;display:none;align-items:center;justify-content:center;padding:20px}
+.peekbox.show{display:flex}.peekbox ol{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 16px 16px 40px;margin:0;max-width:520px;width:100%;font-weight:600;line-height:1.9}
+.peekbox .bar2{position:absolute;top:0;left:0;height:5px;background:var(--gold);animation:drain 3s linear forwards}@keyframes drain{from{width:100%}to{width:0}}
+.end{display:none;text-align:center;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);margin-top:10px}
+.end.show{display:block}.end .big{font-size:40px;font-weight:800}.end .row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:10px}
+.end button{font:inherit;font-weight:700;background:var(--acc2);color:#fff;border:0;border-radius:10px;padding:10px 16px}.end button.fix{background:var(--gold);color:#2b1f00}
+.hint{color:var(--muted);font-size:13px;margin-top:6px}
+.conf{position:fixed;top:-10px;width:9px;height:14px;z-index:20;animation:fall linear forwards}@keyframes fall{to{transform:translateY(105vh) rotate(720deg)}}
+</style></head><body>
+<h1 id="h1">🔢 Order Up!</h1><p class="sub" id="sub"></p>
+<div class="tools"><button id="bPeek">👀 Peek</button><button id="bRev">↩️ Reverse</button><button id="bNew">↻ Restart</button></div>
+<div class="bar"><span id="mode" class="tag">→ Forward</span><span>Step <b id="st">1</b>/<b id="nn"></b></span><div class="prog"><i id="pg"></i></div><span>❌ <b id="ms">0</b></span><span>⏱️ <b id="tm">0.0</b>s</span></div>
+<div class="wrap"><div class="col"><h2 id="ordH">Order</h2><div id="slots"></div></div>
+<div class="col"><h2>Drag (or tap) the next step</h2><div id="pool"></div><div class="hint">Wrong picks bounce back right away. Tap a finished step for 💡 why. A run with a peek can't earn the ⭐.</div></div></div>
+<div class="end" id="end"><div class="big" id="sc"></div><div id="msg"></div><div id="pb" class="hint"></div><div class="row" id="endRow"></div></div>
+<div class="peekbox" id="peek"><div class="bar2"></div><ol id="peekList"></ol></div>
+<div class="toast" id="toast"></div>
+<script>
+const $ = id => document.getElementById(id);
+const F = new URLSearchParams(location.search).get('f');
+let D = { title: 'Order Up!', steps: [], whys: [] };
+let reverse = false;
+// run state: order = step indices in the order to place; slotsTodo = positions still empty (fix-my-misses pre-fills the rest)
+let order = [], todo = [], pos = 0, missed = new Set(), misses = 0, peeked = false, isFix = false, t0 = 0, tick = null;
+
+function beep(ok) { try { const c = beep.c || (beep.c = new (window.AudioContext || window.webkitAudioContext)()); const o = c.createOscillator(), g = c.createGain();
+  o.frequency.value = ok ? 880 : 180; o.type = ok ? 'sine' : 'square'; g.gain.setValueAtTime(.08, c.currentTime); g.gain.exponentialRampToValueAtTime(.001, c.currentTime + .18);
+  o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime + .2) } catch (e) {} }
+function toast(t, ok, ms) { const e = $('toast'); e.textContent = t; e.className = 'toast show ' + (ok ? 'g' : 'b'); clearTimeout(toast.t); toast.t = setTimeout(() => e.className = 'toast', ms || (ok ? 650 : 1200)) }
+const esc = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' })[c]);
+const bestKey = () => 'orderup.best.' + F + (reverse ? '.rev' : '');
+function getBest() { try { return parseFloat(localStorage.getItem(bestKey())) || 0 } catch { return 0 } }
+function setBest(v) { try { localStorage.setItem(bestKey(), v) } catch {} }
+
+function start(fixList) {             // fixList = positions to redo (🔁 fix my misses); everything else is pre-filled
+  isFix = !!fixList; order = D.steps.map((s, i) => i); if (reverse) order.reverse();
+  todo = fixList ? [...fixList].sort((a, b) => a - b) : order.map((_, p) => p);
+  pos = 0; missed = new Set(); misses = 0; peeked = false; t0 = 0; clearInterval(tick); $('tm').textContent = '0.0';
+  $('end').classList.remove('show'); $('ms').textContent = 0; $('nn').textContent = todo.length;
+  $('mode').textContent = (isFix ? '🔁 Fix my misses · ' : '') + (reverse ? '↩️ Reverse' : '→ Forward'); $('mode').classList.remove('peek');
+  $('ordH').textContent = reverse ? 'Order (LAST step first)' : 'Order';
+  $('bRev').classList.toggle('on', reverse);
+  $('slots').innerHTML = order.map((si, p) => `<div class="slot" data-p="${p}"><span class="n">${reverse ? order.length - p : p + 1}</span><div class="t"><div class="lbl"></div><div class="why"></div></div></div>`).join('');
+  order.forEach((si, p) => { if (!todo.includes(p)) fill(p, false) });
+  const pool = todo.map(p => order[p]).sort(() => Math.random() - .5);
+  $('pool').innerHTML = pool.map(si => `<div class="tile" data-s="${si}">${esc(D.steps[si])}</div>`).join('');
+  paint();
+}
+function fill(p, missedIt) {
+  const s = document.querySelector(`.slot[data-p="${p}"]`), si = order[p], why = (D.whys || [])[si];
+  s.querySelector('.lbl').textContent = D.steps[si]; s.querySelector('.why').textContent = why ? '💡 ' + why : '';
+  s.classList.add('done'); s.classList.toggle('miss', !!missedIt); s.classList.toggle('nowhy', !why);
+}
+function paint() {
+  const cur = todo[pos];
+  document.querySelectorAll('.slot').forEach(s => s.classList.toggle('next', +s.dataset.p === cur));
+  $('st').textContent = Math.min(pos + 1, todo.length); $('pg').style.width = (pos / todo.length * 100) + '%';
+}
+function startClock() { if (t0) return; t0 = performance.now(); tick = setInterval(() => $('tm').textContent = ((performance.now() - t0) / 1000).toFixed(1), 100) }
+function wrong(tile) {
+  startClock(); misses++; missed.add(todo[pos]); $('ms').textContent = misses;
+  tile.classList.remove('wrong'); void tile.offsetWidth; tile.classList.add('wrong'); beep(false);
+  const n = reverse ? order.length - todo[pos] : todo[pos] + 1; toast('❌ Not step ' + n + ' yet', false);
+}
+function tryPlace(tile) {
+  startClock(); const si = +tile.dataset.s, p = todo[pos];
+  if (order[p] !== si) return wrong(tile);
+  fill(p, missed.has(p)); tile.remove(); pos++; beep(true);
+  toast(pos === todo.length ? '🎉 Done!' : '✅ Yes!', true); paint();
+  if (pos === todo.length) finish();
+}
+function finish() {
+  clearInterval(tick); const secs = (performance.now() - t0) / 1000, total = todo.length, first = total - missed.size, perfect = first === total;
+  $('tm').textContent = secs.toFixed(1);
+  $('sc').textContent = (perfect && !peeked ? '⭐ ' : '') + first + ' / ' + total;
+  $('msg').textContent = isFix ? (perfect ? 'Misses fixed! Now try a full run for the star.' : 'Still a couple of slips, run the fix again.')
+    : peeked ? 'Nice! You peeked this time, so no star. Try once without peeking.'
+    : perfect ? 'Perfect, first try on every step!' : 'Gold steps = the ones you missed first.';
+  let pbTxt = '';
+  if (!isFix && !peeked && perfect) { const b = getBest(); if (!b || secs < b) { setBest(secs.toFixed(1)); pbTxt = '🏁 New personal best: ' + secs.toFixed(1) + 's' + (reverse ? ' (reverse)' : '') }
+    else pbTxt = '⏱️ ' + secs.toFixed(1) + 's · best ' + b + 's' }
+  else { const b = getBest(); pbTxt = b ? '⏱️ Best perfect run: ' + b + 's' + (reverse ? ' (reverse)' : '') : '' }
+  $('pb').textContent = pbTxt;
+  const row = $('endRow'); row.innerHTML = '';
+  if (missed.size) { const b = document.createElement('button'); b.className = 'fix'; b.textContent = '🔁 Fix my misses (' + missed.size + ')'; const list = [...missed]; b.onclick = () => start(list); row.append(b) }
+  const a = document.createElement('button'); a.textContent = '↻ Full run again'; a.onclick = () => start(); row.append(a);
+  const r = document.createElement('button'); r.textContent = reverse ? '→ Try forward' : '↩️ Try it reversed'; r.onclick = () => { reverse = !reverse; start() }; row.append(r);
+  $('end').classList.add('show'); $('end').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  if (perfect && !peeked) confetti();
+  if (!isFix) {                       // the sticky's ⭐ comes from full runs only; a peek caps it below 100%
+    const score = peeked ? Math.min(first, total - 1) : first;
+    try { parent.postMessage({ padGame: 'done', title: D.title + (reverse ? ' (reverse)' : ''), score, total, missed: [...missed].map(p => 'Step ' + (reverse ? order.length - p : p + 1) + ': ' + D.steps[order[p]]) }, '*') } catch (e) {}
+  }
+}
+function confetti() { const c = ['#2fc4a5', '#3fcf8e', '#ffd166', '#8b7cff', '#4cc9f0']; for (let k = 0; k < 70; k++) { const d = document.createElement('div'); d.className = 'conf';
+  d.style.left = Math.random() * 100 + 'vw'; d.style.background = c[k % 5]; d.style.animationDuration = (1.4 + Math.random() * 1.6) + 's'; d.style.animationDelay = Math.random() * .4 + 's';
+  document.body.append(d); setTimeout(() => d.remove(), 3600) } }
+
+// 👀 peek: the right order for 3 s (in the current direction); this run can't earn the star
+$('bPeek').onclick = () => {
+  peeked = true; $('mode').classList.add('peek'); $('mode').textContent = '👀 Peeked · ' + (reverse ? '↩️ Reverse' : '→ Forward');
+  $('peekList').innerHTML = order.map(si => `<li>${esc(D.steps[si])}</li>`).join('');
+  const box = $('peek'); box.classList.remove('show'); void box.offsetWidth; box.classList.add('show');
+  clearTimeout(box.t); box.t = setTimeout(() => box.classList.remove('show'), 3000);
+};
+$('peek').onclick = () => $('peek').classList.remove('show');
+$('bRev').onclick = () => { reverse = !reverse; start() };
+$('bNew').onclick = () => start();
+// 💡 tap a finished step for why
+$('slots').addEventListener('click', e => { const s = e.target.closest('.slot.done'); if (s && !s.classList.contains('nowhy')) s.classList.toggle('showwhy') });
+
+// drag with pointer events (iPad finger, Pencil, mouse); a plain tap also places the tile
+let drag = null;
+$('pool').addEventListener('pointerdown', e => { const t = e.target.closest('.tile'); if (!t) return; e.preventDefault(); drag = { t, x: e.clientX, y: e.clientY, g: null } });
+addEventListener('pointermove', e => { if (!drag) return;
+  if (!drag.g && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 8) { const r = drag.t.getBoundingClientRect(), g = drag.g = drag.t.cloneNode(true);
+    g.classList.add('ghost'); g.style.width = r.width + 'px'; g.ox = drag.x - r.left; g.oy = drag.y - r.top; document.body.append(g); drag.t.style.opacity = .35 }
+  if (drag.g) { drag.g.style.left = (e.clientX - drag.g.ox) + 'px'; drag.g.style.top = (e.clientY - drag.g.oy) + 'px';
+    document.querySelectorAll('.slot').forEach(s => s.classList.remove('hot')); const s = slotAt(e.clientX, e.clientY); if (s && !s.classList.contains('done')) s.classList.add('hot') } });
+function slotAt(x, y) { return [...document.querySelectorAll('.slot')].find(s => { const r = s.getBoundingClientRect(); return x >= r.left && x <= r.right && y >= r.top - 6 && y <= r.bottom + 6 }) }
+addEventListener('pointerup', e => { if (!drag) return; const d = drag; drag = null; document.querySelectorAll('.slot').forEach(s => s.classList.remove('hot'));
+  if (!d.g) return tryPlace(d.t);
+  d.g.remove(); d.t.style.opacity = ''; const s = slotAt(e.clientX, e.clientY); if (!s || s.classList.contains('done')) return;
+  if (+s.dataset.p !== todo[pos]) return wrong(d.t); tryPlace(d.t) });
+addEventListener('pointercancel', () => { if (drag) { drag.g && drag.g.remove(); drag.t.style.opacity = ''; drag = null } });
+
+(async () => {
+  try { D = await (await fetch('/api/quizfile?name=' + encodeURIComponent(F))).json(); if (!D.steps) throw 0;
+    document.title = 'Order Up! · ' + D.title; $('h1').textContent = '🔢 ' + D.title; $('sub').textContent = D.prompt || 'Drag the steps into order.'; start() }
+  catch (e) { $('sub').textContent = 'Could not load this Order Up (' + F + ').' }
+})();
+</script></body></html>

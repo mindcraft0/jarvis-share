@@ -1,0 +1,559 @@
+<section class="intro"><h2>🗺️ The big picture</h2>
+<p>Air travels down a tree of tubes (the <b>conducting zone</b>, which does no exchange and is called "dead space") until it reaches millions of tiny balloons (the <b>alveoli</b>, the respiratory zone). Each balloon sits right against a capillary, separated by a wall only ~0.3 µm thick. O₂ and CO₂ cross that wall by plain diffusion, driven by <b>partial pressure differences</b> (Dalton, Henry, Fick). How much O₂ gets across depends on three things: how much O₂ is in the alveolus (alveolar gas equation), how easily it crosses the wall (diffusion: DLCO, thickness, area), and whether air and blood show up in the same place (V/Q matching). When any of these fails, arterial PO₂ drops, and the <b>A–a gradient</b> tells you which one failed.</p>
+<svg viewBox="0 0 640 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<rect x="10" y="40" width="120" height="70" rx="10" fill="none" stroke="#4fc3f7" stroke-width="2"/>
+<text x="70" y="70" fill="#eef0f4" text-anchor="middle">Air 760 mmHg</text><text x="70" y="90" fill="#4fc3f7" text-anchor="middle">PO₂ 160</text>
+<line x1="130" y1="75" x2="165" y2="75" stroke="#eef0f4" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="165" y="40" width="130" height="70" rx="10" fill="none" stroke="#ffd54f" stroke-width="2"/>
+<text x="230" y="62" fill="#eef0f4" text-anchor="middle">Conducting zone</text><text x="230" y="80" fill="#ffd54f" text-anchor="middle">dead space 150 mL</text><text x="230" y="98" fill="#eef0f4" text-anchor="middle">+H₂O → PO₂ 150</text>
+<line x1="295" y1="75" x2="330" y2="75" stroke="#eef0f4" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="330" y="40" width="130" height="70" rx="10" fill="none" stroke="#2fbf71" stroke-width="2"/>
+<text x="395" y="62" fill="#eef0f4" text-anchor="middle">Alveolus</text><text x="395" y="80" fill="#2fbf71" text-anchor="middle">PAO₂ 100</text><text x="395" y="98" fill="#eef0f4" text-anchor="middle">gas equation</text>
+<line x1="460" y1="75" x2="495" y2="75" stroke="#eef0f4" stroke-width="2" marker-end="url(#a0)"/>
+<rect x="495" y="40" width="135" height="70" rx="10" fill="none" stroke="#ff7a59" stroke-width="2"/>
+<text x="562" y="62" fill="#eef0f4" text-anchor="middle">Capillary blood</text><text x="562" y="80" fill="#ff7a59" text-anchor="middle">PaO₂ ~95–100</text><text x="562" y="98" fill="#eef0f4" text-anchor="middle">Fick / DLCO</text>
+<text x="395" y="140" fill="#c084fc" text-anchor="middle">Did air and blood meet? → V/Q matching</text>
+<text x="562" y="160" fill="#c084fc" text-anchor="middle">PAO₂ − PaO₂ = A–a gradient</text>
+<defs><marker id="a0" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#eef0f4"/></marker></defs>
+</svg>
+<p>🎯 Learning objectives: (1) conducting vs respiratory zones; (2) anatomic, alveolar, physiologic dead space; (3) Dalton's and Henry's laws; (4) structure of the respiratory membrane; (5) Fick's law (gradient, area, thickness); (6) DLCO and what changes it; (7) perfusion-limited vs diffusion-limited exchange; (8) exercise, membrane thickening, and low PAO₂ effects on O₂ uptake; (9) alveolar gas equation and ways to raise PAO₂; (10) V/Q in normal and diseased lungs.</p>
+</section>
+
+<section class="card">
+<h2>1. Conducting zone vs respiratory zone</h2>
+<p class="src">Slides p.4–8</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<text x="320" y="20" fill="#eef0f4" text-anchor="middle">Weibel airway generations (Z = 0 → 23)</text>
+<rect x="40" y="40" width="370" height="50" fill="none" stroke="#ffd54f" stroke-width="2"/>
+<text x="225" y="62" fill="#ffd54f" text-anchor="middle">Conducting zone, Z 0–16 (~150 mL)</text>
+<text x="225" y="80" fill="#eef0f4" text-anchor="middle">trachea → bronchi → bronchioles → terminal bronchioles</text>
+<rect x="410" y="40" width="200" height="50" fill="none" stroke="#2fbf71" stroke-width="2"/>
+<text x="510" y="62" fill="#2fbf71" text-anchor="middle">Respiratory zone, Z 17–23</text>
+<text x="510" y="80" fill="#eef0f4" text-anchor="middle">resp. bronchioles, ducts, alveoli</text>
+<line x1="40" y1="270" x2="610" y2="270" stroke="#eef0f4"/><line x1="40" y1="270" x2="40" y2="110" stroke="#eef0f4"/>
+<text x="325" y="292" fill="#eef0f4" text-anchor="middle">Airway generation (trachea → alveoli)</text>
+<text x="20" y="190" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 20 190)">Relative amount</text>
+<path d="M40,250 C300,248 380,230 430,120 L610,112" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<text x="520" y="135" fill="#4fc3f7">total cross-section ↑↑</text>
+<path d="M40,125 C200,140 330,200 430,262" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<text x="90" y="125" fill="#ff7a59">cartilage ↓ / gas velocity ↓</text>
+<text x="440" y="190" fill="#eef0f4">→ diffusion takes over;</text>
+<text x="440" y="208" fill="#eef0f4">dust settles near</text>
+<text x="440" y="226" fill="#eef0f4">terminal bronchioles</text>
+</svg></div>
+<p class="baby">🧸 Think of a drive-through: the long road in (conducting zone) only moves cars, nobody gets served there. The service windows (alveoli) are at the very end. The road warms, wets and filters the air; the windows do the business of gas exchange.</p>
+<table><tr><th></th><th>Conducting (Z 0–16)</th><th>Respiratory (Z 17–23)</th></tr>
+<tr><td>Job</td><td>Move, warm, humidify, filter (&gt;10 µm particles); no exchange = anatomic dead space ~150 mL</td><td>Gas exchange (acinus); ~2.5–3 L volume, ~5 mm long, ~70 m² surface</td></tr>
+<tr><td>Wall</td><td>Cartilage in trachea/bronchi, lost by terminal bronchioles; smooth muscle ↑ distally (to end of terminal bronchioles)</td><td>Resp. bronchioles: cuboidal, cilia end here; ducts/alveoli: simple squamous</td></tr>
+<tr><td>Epithelium</td><td>Pseudostratified ciliated columnar + goblet cells → terminal bronchioles: simple cuboidal, fewer cilia, no goblet cells</td><td>Alveolar macrophages clear debris</td></tr>
+<tr><td>Flow</td><td>Resistance highest in large–medium bronchi (small airways are many in parallel)</td><td>Forward velocity ≈ 0; diffusion is the main mode</td></tr></table>
+<p class="hook">🪝 "Acinus" = Latin for grape (the cluster of alveoli hanging off one terminal bronchiole). Mnemonic: "<b>16 drive, 7 thrive</b>": 16 generations just drive air, the last 7 do exchange.</p>
+<p class="bridge">🌉 Bridge: TBL-13 ventilation uses this 150 mL dead space to turn minute ventilation into alveolar ventilation (V̇A = (VT − VD) × RR).</p>
+<p class="star">⭐ How it's tested: "Where do cilia stop?" → respiratory bronchioles. "Where is airway resistance highest?" → medium-sized bronchi, not the tiny bronchioles. "Where does inhaled dust settle?" → around terminal/respiratory bronchioles, where gas velocity drops.</p>
+<p class="src">⚠️ Slide numbers vary: lung surface area is "~85 m² (tennis court)" on p.4, "70 m²" on p.7 and "50–100 m²" on p.28. Any of these means "huge"; use ~70 m² if forced to pick.</p>
+</section>
+
+<section class="card">
+<h2>2. Dead space: anatomic, alveolar, physiologic</h2>
+<p class="src">Slides p.6, 7, 9 (+ APP-2 Q1)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<rect x="20" y="30" width="180" height="60" rx="8" fill="none" stroke="#ffd54f" stroke-width="2"/>
+<text x="110" y="55" fill="#ffd54f" text-anchor="middle">Anatomic VD</text><text x="110" y="75" fill="#eef0f4" text-anchor="middle">conducting airways 150 mL</text>
+<text x="230" y="66" fill="#eef0f4" font-size="22">+</text>
+<rect x="255" y="30" width="180" height="60" rx="8" fill="none" stroke="#ff7a59" stroke-width="2"/>
+<text x="345" y="55" fill="#ff7a59" text-anchor="middle">Alveolar VD</text><text x="345" y="75" fill="#eef0f4" text-anchor="middle">ventilated, not perfused</text>
+<text x="455" y="66" fill="#eef0f4" font-size="22">=</text>
+<rect x="480" y="30" width="145" height="60" rx="8" fill="none" stroke="#c084fc" stroke-width="2"/>
+<text x="552" y="55" fill="#c084fc" text-anchor="middle">Physiologic VD</text><text x="552" y="75" fill="#eef0f4" text-anchor="middle">Bohr equation</text>
+<circle cx="110" cy="190" r="45" fill="none" stroke="#4fc3f7" stroke-width="2"/><text x="110" y="195" fill="#eef0f4" text-anchor="middle">air ✓</text>
+<line x1="50" y1="250" x2="170" y2="250" stroke="#ff7a59" stroke-width="5"/><text x="110" y="275" fill="#ff7a59" text-anchor="middle">blood ✓ normal</text>
+<circle cx="320" cy="190" r="45" fill="none" stroke="#4fc3f7" stroke-width="2"/><text x="320" y="195" fill="#eef0f4" text-anchor="middle">air ✓</text>
+<line x1="260" y1="250" x2="380" y2="250" stroke="#ff7a59" stroke-width="5" stroke-dasharray="6 14"/><text x="320" y="275" fill="#ff7a59" text-anchor="middle">B: reduced flow</text>
+<circle cx="530" cy="190" r="45" fill="none" stroke="#4fc3f7" stroke-width="2"/><text x="530" y="195" fill="#eef0f4" text-anchor="middle">air ✓</text>
+<text x="530" y="255" fill="#ff7a59" text-anchor="middle" font-size="18">✕ clot</text><text x="530" y="275" fill="#ff7a59" text-anchor="middle">A: no flow (V/Q = ∞)</text>
+<text x="320" y="125" fill="#eef0f4" text-anchor="middle">B and A = alveolar dead space</text>
+</svg></div>
+<p class="baby">🧸 Dead space is air you paid to breathe but that never met blood, like groceries left in the hallway that never made it to the fridge. The hallway itself (airways) always holds some (anatomic). Extra waste happens when a fridge is unplugged: an alveolus gets air but no blood (alveolar).</p>
+<table><tr><th>Item</th><th>Value / example</th></tr>
+<tr><td>Bohr equation</td><td>VD/VT = (PaCO₂ − PECO₂) / PaCO₂</td></tr>
+<tr><td>Worked (APP-2 Q1)</td><td>(47 − 27) / 47 = 0.43; × VT 400 mL ≈ 170 mL (&gt; 150 mL anatomic → alveolar dead space present)</td></tr>
+<tr><td>Healthy</td><td>Physiologic ≈ anatomic (alveolar VD minimal); apex (high V/Q) contributes more than base</td></tr>
+<tr><td>Disease ↑ physiologic VD</td><td>Pulmonary embolism, emphysema, low cardiac output</td></tr></table>
+<p class="hook">🪝 Bohr (Christian Bohr, Niels Bohr's father). Mnemonic: "<b>A + A = P</b>": Anatomic + Alveolar = Physiologic. Bohr: "arterial minus expired, over arterial".</p>
+<p class="bridge">🌉 Bridge: TBL-13 alveolar ventilation, where VD steals part of every tidal breath; also card 16 here (V/Q = ∞ is pure alveolar dead space).</p>
+<p class="star">⭐ How it's tested: given PaCO₂, mixed expired PCO₂ and VT → plug into Bohr. "PE patient, which dead space ↑?" → alveolar (so physiologic) dead space. Expired PCO₂ is a distractor in alveolar gas equation questions.</p>
+</section>
+
+<section class="card">
+<h2>3. Airway defenses: mucus, cilia, cough, sneeze</h2>
+<p class="src">Slides p.11–13</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<text x="320" y="22" fill="#eef0f4" text-anchor="middle">Cough reflex: 4 steps (afferent = vagus → medulla)</text>
+<line x1="60" y1="250" x2="610" y2="250" stroke="#eef0f4"/><line x1="60" y1="250" x2="60" y2="40" stroke="#eef0f4"/>
+<text x="335" y="285" fill="#eef0f4" text-anchor="middle">Time through the cough</text>
+<text x="25" y="150" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 25 150)">Lung pressure</text>
+<path d="M60,230 L190,240 L250,230 L330,60 L440,55 L480,240 L610,235" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<text x="125" y="225" fill="#4fc3f7" text-anchor="middle">1 Inspire</text><text x="125" y="205" fill="#eef0f4" text-anchor="middle">up to 2.5 L</text>
+<text x="230" y="205" fill="#4fc3f7" text-anchor="middle">2 Close</text><text x="230" y="185" fill="#eef0f4" text-anchor="middle">epiglottis+cords</text>
+<text x="385" y="45" fill="#4fc3f7" text-anchor="middle">3 Compress ≥100 mmHg</text>
+<text x="545" y="200" fill="#4fc3f7" text-anchor="middle">4 Expel</text><text x="545" y="220" fill="#eef0f4" text-anchor="middle">75–100 mph</text>
+</svg></div>
+<p class="baby">🧸 Your airways are a conveyor belt of flypaper: mucus is the sticky paper, cilia are the rollers moving it up to the throat to be swallowed. A cough is a pressure cooker you load, seal, pressurize, and then pop the lid.</p>
+<table><tr><th>Defense</th><th>Key facts</th></tr>
+<tr><td>Mucus</td><td>Goblet cells + submucosal glands; keeps surfaces moist, traps particles, keeps most out of alveoli</td></tr>
+<tr><td>Cilia</td><td>~200 per cell, beat 10–20×/s toward pharynx (lungs: upward; nose: down to pharynx)</td></tr>
+<tr><td>Cough</td><td>Larynx + carina most sensitive; vagus afferents → medulla; clears lower tract</td></tr>
+<tr><td>Sneeze</td><td>Nasal irritation → CN V (trigeminal) → medulla; uvula drops so air blasts out the nose</td></tr></table>
+<p class="hook">🪝 "Carina" = Latin for keel (the ridge where the trachea splits). Mnemonic: "<b>Cough = Ten (CN X), Sneeze = Five (CN V)</b>".</p>
+<p class="bridge">🌉 Bridge: TBL-13 airway resistance; mucus plugs here are what create V/Q ≈ 0 areas in chronic bronchitis (card 18).</p>
+<p class="star">⭐ How it's tested: "Afferent limb of sneeze?" → trigeminal (CN V). "Cough afferent?" → vagus. "Most sensitive cough sites?" → larynx and carina.</p>
+</section>
+
+<section class="card">
+<h2>4. Bronchiolar muscle control + asthma</h2>
+<p class="src">Slides p.14–16</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<circle cx="150" cy="150" r="80" fill="none" stroke="#2fbf71" stroke-width="10"/>
+<text x="150" y="145" fill="#2fbf71" text-anchor="middle">DILATED</text><text x="150" y="165" fill="#eef0f4" text-anchor="middle">epinephrine β₂</text>
+<text x="150" y="260" fill="#eef0f4" text-anchor="middle">Sympathetic (mostly adrenal)</text>
+<circle cx="470" cy="150" r="80" fill="none" stroke="#ff7a59" stroke-width="10"/>
+<circle cx="470" cy="150" r="35" fill="none" stroke="#ffd54f" stroke-width="3" stroke-dasharray="4 4"/>
+<text x="470" y="145" fill="#ff7a59" text-anchor="middle">NARROW</text><text x="470" y="165" fill="#eef0f4" text-anchor="middle">ACh (vagus)</text>
+<text x="470" y="260" fill="#eef0f4" text-anchor="middle">Parasympathetic / histamine / SRS-A</text>
+<text x="310" y="140" fill="#c084fc" text-anchor="middle">atropine</text><text x="310" y="160" fill="#c084fc" text-anchor="middle">blocks ACh</text>
+<text x="310" y="40" fill="#ffd54f" text-anchor="middle">asthma: mucus, eosinophils, thick BM,</text><text x="310" y="58" fill="#ffd54f" text-anchor="middle">smooth-muscle hypertrophy</text>
+</svg></div>
+<p class="baby">🧸 The bronchioles are garden hoses wrapped in rubber bands (smooth muscle). The vagus tightens the bands; adrenaline in the blood loosens them. In asthma the hose is also lined with gunk (mucus) and the walls are swollen.</p>
+<table><tr><th>Factor</th><th>Effect</th></tr>
+<tr><td>Sympathetic</td><td>Few direct fibers; circulating epinephrine (strong β) &gt; NE → bronchodilation</td></tr>
+<tr><td>Parasympathetic</td><td>Vagal ACh → mild–moderate constriction; triggered by dust, smoke, gases, infection, microemboli; atropine blocks</td></tr>
+<tr><td>Atopic asthma</td><td>Th2 + IgE; IL-4, IL-5, IL-13; eosinophils key; mast cells release histamine, SRS-A (early phase) → late phase by recruited leukocytes</td></tr>
+<tr><td>Nonatopic asthma</td><td>No sensitization; viral infection, pollutants</td></tr>
+<tr><td>Diagnosis</td><td>Methacholine challenge: stop when FEV₁ falls ≥20%</td></tr></table>
+<p class="hook">🪝 "Asthma" = Greek for panting. Mnemonic: Th2 cytokines "<b>4-5-13</b>": IL-4 (IgE switch), IL-5 (eosinophils), IL-13 (mucus).</p>
+<p class="bridge">🌉 Bridge: TBL-13 airway resistance (Poiseuille: radius⁴) and autonomic pharmacology (β₂ agonists, muscarinic antagonists).</p>
+<p class="star">⭐ How it's tested: "Cough at night, eosinophils, FEV₁ drops ≥20% with methacholine" → asthma (bronchial hyperresponsiveness). Irreversible part = airway remodeling (sub-BM fibrosis, gland hypertrophy, smooth-muscle hyperplasia).</p>
+</section>
+
+<section class="card">
+<h2>5. The respiratory membrane</h2>
+<p class="src">Slides p.17–19</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<text x="80" y="30" fill="#4fc3f7" text-anchor="middle">ALVEOLAR AIR</text>
+<text x="80" y="50" fill="#4fc3f7" text-anchor="middle">PO₂ 100</text>
+<rect x="150" y="40" width="40" height="230" fill="none" stroke="#2fbf71" stroke-width="2"/><text x="170" y="290" fill="#2fbf71" text-anchor="middle">1</text>
+<rect x="190" y="40" width="40" height="230" fill="none" stroke="#4fc3f7" stroke-width="2"/><text x="210" y="290" fill="#4fc3f7" text-anchor="middle">2</text>
+<rect x="230" y="40" width="40" height="230" fill="none" stroke="#ffd54f" stroke-width="2"/><text x="250" y="290" fill="#ffd54f" text-anchor="middle">3</text>
+<rect x="270" y="40" width="40" height="230" fill="none" stroke="#c084fc" stroke-width="2"/><text x="290" y="290" fill="#c084fc" text-anchor="middle">4</text>
+<rect x="310" y="40" width="40" height="230" fill="none" stroke="#ffd54f" stroke-width="2"/><text x="330" y="290" fill="#ffd54f" text-anchor="middle">5</text>
+<rect x="350" y="40" width="40" height="230" fill="none" stroke="#ff7a59" stroke-width="2"/><text x="370" y="290" fill="#ff7a59" text-anchor="middle">6</text>
+<text x="420" y="65" fill="#eef0f4">1 fluid + surfactant</text>
+<text x="420" y="90" fill="#eef0f4">2 alveolar epithelium</text>
+<text x="420" y="115" fill="#eef0f4">3 epithelial BM</text>
+<text x="420" y="140" fill="#eef0f4">4 interstitial space</text>
+<text x="420" y="165" fill="#eef0f4">5 capillary BM (often fused)</text>
+<text x="420" y="190" fill="#eef0f4">6 capillary endothelium</text>
+<text x="420" y="225" fill="#ff7a59">→ plasma → RBC</text>
+<text x="420" y="255" fill="#2fbf71">total ≈ 0.3 µm (thin spots)</text>
+<line x1="60" y1="150" x2="140" y2="150" stroke="#4fc3f7" stroke-width="3" marker-end="url(#a5)"/><text x="80" y="140" fill="#4fc3f7" text-anchor="middle">O₂</text>
+<line x1="140" y1="190" x2="60" y2="190" stroke="#ff7a59" stroke-width="3" marker-end="url(#a5)"/><text x="80" y="210" fill="#ff7a59" text-anchor="middle">CO₂</text>
+<defs><marker id="a5" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#eef0f4"/></marker></defs>
+</svg></div>
+<p class="baby">🧸 The membrane is six sheets of tissue paper stacked together, so thin you could read through it (~0.3 µm, about 1/30 of a red cell). O₂ walks through by itself, no door or transporter needed: simple diffusion.</p>
+<table><tr><th>Cell / term</th><th>Fact</th></tr>
+<tr><td>Ventilation</td><td>Two steps: air moves in/out of alveoli, then gas diffuses alveoli ↔ blood</td></tr>
+<tr><td>Perfusion</td><td>Blood flow through pulmonary capillaries; must match ventilation</td></tr>
+<tr><td>Type I pneumocyte</td><td>Squamous, ~97% of alveolar surface, gas exchange</td></tr>
+<tr><td>Type II pneumocyte</td><td>Cuboidal, makes surfactant, stem cell for repair</td></tr></table>
+<p class="hook">🪝 "Pneumo" = lung (Greek pneuma, breath) + "cyte" = cell. Mnemonic: "<b>Type I is thIn, Type II makes Two things</b>" (surfactant + new cells).</p>
+<p class="bridge">🌉 Bridge: DSA-5 surfactant/Laplace (APP-2 Q7: preterm NRDS → collapse → shunt) and TBL-10 Starling forces: fluid in the interstitium (layer 4) thickens the barrier in pulmonary edema.</p>
+<p class="star">⭐ How it's tested: "Which cell covers most of the alveolar surface?" → type I. "Preterm infant, low surfactant" → type II immaturity → atelectasis, shunt, ↑A–a gradient.</p>
+</section>
+
+<section class="card">
+<h2>6. Dalton's law and water vapor</h2>
+<p class="src">Slides p.21–22, 24</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<text x="170" y="22" fill="#eef0f4" text-anchor="middle">Dry air (760 mmHg)</text>
+<rect x="100" y="35" width="140" height="227" fill="none" stroke="#eef0f4"/>
+<rect x="100" y="35" width="140" height="48" fill="#4fc3f7" fill-opacity="0.35"/><text x="170" y="64" fill="#eef0f4" text-anchor="middle">O₂ 160</text>
+<rect x="100" y="83" width="140" height="179" fill="#c084fc" fill-opacity="0.25"/><text x="170" y="175" fill="#eef0f4" text-anchor="middle">N₂ ~600</text>
+<text x="470" y="22" fill="#eef0f4" text-anchor="middle">Humidified tracheal air (760)</text>
+<rect x="400" y="35" width="140" height="227" fill="none" stroke="#eef0f4"/>
+<rect x="400" y="35" width="140" height="14" fill="#ffd54f" fill-opacity="0.6"/><text x="560" y="47" fill="#ffd54f">H₂O 47</text>
+<rect x="400" y="49" width="140" height="45" fill="#4fc3f7" fill-opacity="0.35"/><text x="470" y="77" fill="#eef0f4" text-anchor="middle">O₂ 150</text>
+<rect x="400" y="94" width="140" height="168" fill="#c084fc" fill-opacity="0.25"/><text x="470" y="180" fill="#eef0f4" text-anchor="middle">N₂</text>
+<line x1="250" y1="150" x2="390" y2="150" stroke="#eef0f4" stroke-width="2" marker-end="url(#a6)"/>
+<text x="320" y="140" fill="#eef0f4" text-anchor="middle">warm 37 °C</text><text x="320" y="170" fill="#eef0f4" text-anchor="middle">+ water vapor</text>
+<text x="320" y="290" fill="#2fbf71" text-anchor="middle">Total stays 760; water squeezes everyone else down</text>
+<defs><marker id="a6" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#eef0f4"/></marker></defs>
+</svg></div>
+<p class="baby">🧸 A bus has exactly 760 seats. O₂ always gets 21% of the seats that are available. When water vapor climbs aboard and grabs 47 seats, O₂ still gets 21%, but of only 713 seats, so it ends up with fewer.</p>
+<table><tr><th>Step</th><th>Math</th></tr>
+<tr><td>Dalton</td><td>Ptotal = sum of partial pressures; Pgas = fraction × Ptotal</td></tr>
+<tr><td>Dry air</td><td>PO₂ = 0.21 × 760 ≈ 160 mmHg</td></tr>
+<tr><td>Humidified (PIO₂)</td><td>0.21 × (760 − 47) = 0.21 × 713 ≈ 150 mmHg</td></tr>
+<tr><td>Alveolar</td><td>CO₂ added from blood → PAO₂ ≈ 100 (slide p.24 says 104)</td></tr>
+<tr><td>Air composition</td><td>N₂ 78%, O₂ 21%, Ar 0.94%, CO₂ 0.04%</td></tr></table>
+<p class="hook">🪝 John Dalton (also described color blindness, "daltonism"). Mnemonic: "<b>Forty-seven at thirty-seven</b>": PH₂O = 47 mmHg at 37 °C.</p>
+<p class="bridge">🌉 Bridge: card 10 alveolar gas equation is just Dalton plus a CO₂ correction; altitude (card 15) drops Patm, so every partial pressure falls.</p>
+<p class="star">⭐ How it's tested: "PIO₂ at sea level?" → 150 (not 160: remember water). "At altitude, which falls: FiO₂ or PO₂?" → PO₂; FiO₂ stays 0.21.</p>
+<p class="src">⚠️ Slides list normal alveolar PO₂ as both 104 mmHg (p.24, Guyton) and ~100 mmHg (p.27, 29, 33). Same thing; use 100 for calculations.</p>
+</section>
+
+<section class="card">
+<h2>7. Henry's law: dissolving gas in blood</h2>
+<p class="src">Slide p.23 (+ practice Q13)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<line x1="70" y1="260" x2="600" y2="260" stroke="#eef0f4"/><line x1="70" y1="260" x2="70" y2="30" stroke="#eef0f4"/>
+<text x="335" y="290" fill="#eef0f4" text-anchor="middle">Partial pressure above the liquid (mmHg)</text>
+<text x="25" y="150" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 25 150)">Dissolved amount</text>
+<line x1="70" y1="260" x2="400" y2="40" stroke="#ff7a59" stroke-width="3"/><text x="410" y="45" fill="#ff7a59">CO₂ (solubility ~20× O₂)</text>
+<line x1="70" y1="260" x2="600" y2="225" stroke="#4fc3f7" stroke-width="3"/><text x="440" y="215" fill="#4fc3f7">O₂ (low solubility)</text>
+<text x="300" y="130" fill="#eef0f4">C = solubility × P</text>
+<text x="300" y="150" fill="#eef0f4">straight line; slope = solubility</text>
+</svg></div>
+<p class="baby">🧸 Think soda: more CO₂ pressure in the bottle = more fizz dissolved in the drink. Some gases are "sticky" with water (CO₂) and dissolve easily; O₂ is shy and barely dissolves, so it needs hemoglobin as a taxi.</p>
+<table><tr><th>Gas</th><th>Dissolved in plasma</th><th>Consequence</th></tr>
+<tr><td>O₂</td><td>~2% (0.003 mL/100 mL/mmHg)</td><td>Most rides on Hb (TBL-15); 100% O₂ adds only ~2 mL/100 mL dissolved</td></tr>
+<tr><td>CO₂</td><td>~5%</td><td>Higher solubility → diffuses faster (card 11)</td></tr>
+<tr><td>Rule</td><td colspan="2">Only DISSOLVED gas sets partial pressure; Hb-bound gas does not</td></tr></table>
+<p class="hook">🪝 William Henry, English chemist. Mnemonic: "<b>Henry = soda in the bottle</b>": pressure up, more dissolved.</p>
+<p class="bridge">🌉 Bridge: TBL-15 O₂ transport (dissolved vs Hb-bound; oxygen content equation).</p>
+<p class="star">⭐ How it's tested: "Why doesn't O₂ fix anemia much?" → Hb is already saturated and dissolved O₂ is tiny (practice Q13). "Most benefit from O₂ with normal lungs?" → high altitude (low PIO₂), not anemia or cyanide.</p>
+</section>
+
+<section class="card">
+<h2>8. The PO₂ cascade: air → alveolus → blood → cell</h2>
+<p class="src">Slides p.24, 33–35</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<line x1="70" y1="260" x2="620" y2="260" stroke="#eef0f4"/><line x1="70" y1="260" x2="70" y2="25" stroke="#eef0f4"/>
+<text x="25" y="150" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 25 150)">PO₂ (mmHg)</text>
+<text x="345" y="292" fill="#eef0f4" text-anchor="middle">Location</text>
+<polyline points="110,36 190,50 270,120 350,127 430,204 510,228 590,256" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<circle cx="110" cy="36" r="4" fill="#4fc3f7"/><text x="110" y="28" fill="#eef0f4" text-anchor="middle">160</text><text x="110" y="250" fill="#eef0f4" text-anchor="middle">dry air</text>
+<circle cx="190" cy="50" r="4" fill="#4fc3f7"/><text x="200" y="45" fill="#eef0f4">150</text><text x="190" y="235" fill="#eef0f4" text-anchor="middle">trachea</text>
+<circle cx="270" cy="120" r="4" fill="#2fbf71"/><text x="270" y="110" fill="#2fbf71" text-anchor="middle">100</text><text x="270" y="250" fill="#eef0f4" text-anchor="middle">alveolus</text>
+<circle cx="350" cy="127" r="4" fill="#ff7a59"/><text x="365" y="120" fill="#ff7a59">~95</text><text x="350" y="235" fill="#eef0f4" text-anchor="middle">artery</text>
+<circle cx="430" cy="204" r="4" fill="#c084fc"/><text x="440" y="198" fill="#c084fc">40</text><text x="430" y="250" fill="#eef0f4" text-anchor="middle">mixed venous</text>
+<circle cx="510" cy="228" r="4" fill="#ffd54f"/><text x="520" y="222" fill="#ffd54f">23</text><text x="510" y="210" fill="#eef0f4" text-anchor="middle">cell</text>
+<circle cx="590" cy="256" r="4" fill="#ffd54f"/><text x="590" y="244" fill="#ffd54f" text-anchor="middle">1–3</text><text x="590" y="228" fill="#eef0f4" text-anchor="middle">needed</text>
+<text x="300" y="75" fill="#eef0f4">PCO₂: venous 45 → alveolar/arterial 40</text>
+</svg></div>
+<p class="baby">🧸 O₂ is water flowing down a staircase of waterfalls: from the sky (160) to the lungs (100) to the arteries (~95), then down into the tissues (venous 40, inside cells ~23). It only flows downhill, and the cell only needs a puddle (1–3 mmHg) at the bottom.</p>
+<table><tr><th>Blood</th><th>PO₂</th><th>PCO₂</th></tr>
+<tr><td>Mixed venous (entering lung capillary)</td><td>40</td><td>45 (APP says 46)</td></tr>
+<tr><td>Alveolar gas</td><td>100</td><td>40</td></tr>
+<tr><td>Leaving capillary / arterial</td><td>~100 (slightly less, card 13)</td><td>40</td></tr>
+<tr><td>Gradients</td><td>O₂: 100 − 40 = 60</td><td>CO₂: 45 − 40 = 5</td></tr>
+<tr><td>Intracellular</td><td colspan="2">5–40 (avg 23); needs 1–3 → big safety margin. Tissue PO₂ = O₂ delivery vs O₂ use</td></tr></table>
+<p class="hook">🪝 "Cascade" = Italian for waterfall. Mnemonic: "<b>160-150-100-40</b>" sounds like a countdown; CO₂ is the tiny "<b>45 → 40</b>" step.</p>
+<p class="bridge">🌉 Bridge: TBL-15 O₂-Hb curve (PO₂ 100 = ~98% sat, 40 = ~75%) and cardiac output physiology (delivery = CO × content).</p>
+<p class="star">⭐ How it's tested: "PO₂/PCO₂ of blood entering vs leaving pulmonary capillary?" → in 40/45, out 100/40 (APP-1 Q2). "Why is PaCO₂ used for PACO₂?" → CO₂ equilibrates so fast they're equal and PaCO₂ is easy to measure.</p>
+<p class="src">⚠️ Mixed venous PCO₂ is 45 mmHg on slides p.29, 33 but 46 mmHg in the APP answer key (APP-1 Q2). Either is fine; the gradient is "~5–6 mmHg".</p>
+</section>
+
+<section class="card">
+<h2>9. What sets PAO₂ + respiratory quotient</h2>
+<p class="src">Slides p.25–26 (+ APP-2 Q10)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<rect x="230" y="110" width="180" height="70" rx="12" fill="none" stroke="#2fbf71" stroke-width="3"/>
+<text x="320" y="142" fill="#2fbf71" text-anchor="middle" font-size="16">PAO₂</text><text x="320" y="164" fill="#eef0f4" text-anchor="middle">alveolar O₂</text>
+<text x="110" y="50" fill="#4fc3f7" text-anchor="middle">↑ FiO₂</text><text x="110" y="70" fill="#eef0f4" text-anchor="middle">nasal cannula / mask</text>
+<line x1="150" y1="80" x2="240" y2="110" stroke="#4fc3f7" stroke-width="2"/>
+<text x="530" y="50" fill="#ffd54f" text-anchor="middle">↑ Patm</text><text x="530" y="70" fill="#eef0f4" text-anchor="middle">hyperbaric chamber</text>
+<line x1="490" y1="80" x2="400" y2="110" stroke="#ffd54f" stroke-width="2"/>
+<text x="110" y="235" fill="#ff7a59" text-anchor="middle">↓ PaCO₂</text><text x="110" y="255" fill="#eef0f4" text-anchor="middle">↑ ventilation (exercise)</text>
+<line x1="150" y1="220" x2="240" y2="180" stroke="#ff7a59" stroke-width="2"/>
+<text x="530" y="235" fill="#c084fc" text-anchor="middle">PH₂O = 47</text><text x="530" y="255" fill="#eef0f4" text-anchor="middle">constant (temp-fixed)</text>
+<line x1="490" y1="220" x2="400" y2="180" stroke="#c084fc" stroke-width="2" stroke-dasharray="5 5"/>
+<text x="320" y="290" fill="#eef0f4" text-anchor="middle">RQ = V̇CO₂ / V̇O₂: carbs 1.0, mixed 0.8, fat 0.7</text>
+</svg></div>
+<p class="baby">🧸 PAO₂ is how much O₂ is in your room. You can pump in O₂-rich air (↑FiO₂), squeeze the whole room harder (hyperbaric), or open the windows more so exhaled CO₂ leaves faster and makes room for O₂ (↑ventilation). Water vapor's 47 is the furniture that never moves.</p>
+<table><tr><th>Lever</th><th>Raise PAO₂?</th></tr>
+<tr><td>FiO₂ ↑</td><td>Yes (supplemental O₂)</td></tr>
+<tr><td>Patm ↑</td><td>Yes (hyperbaric O₂); altitude does the reverse</td></tr>
+<tr><td>Ventilation ↑ → PaCO₂ ↓</td><td>Yes, up to a limit (exercise)</td></tr>
+<tr><td>RQ</td><td>Carb-rich diet → RQ 1.0 → more CO₂ made → PACO₂ ↑ unless ventilation rises (APP-2 Q10)</td></tr></table>
+<p class="hook">🪝 "Quotient" = Latin quotiens, "how many times". Mnemonic: "<b>Carbs Make CO₂: RQ 1; Fat is Frugal: 0.7</b>".</p>
+<p class="bridge">🌉 Bridge: TBL-13 alveolar ventilation equation (PACO₂ ∝ V̇CO₂ / V̇A).</p>
+<p class="star">⭐ How it's tested: "Four ways to raise PAO₂" → FiO₂, barometric pressure, ventilation (lower PaCO₂); PH₂O doesn't change. "Patient on high-carb feeds, CO₂ rising" → RQ near 1.0.</p>
+</section>
+
+<section class="card">
+<h2>10. Alveolar gas equation</h2>
+<p class="src">Slide p.27 (+ APP-1 Q9)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<text x="340" y="20" fill="#ffd54f" text-anchor="middle">PAO₂ = FiO₂ (Patm − PH₂O) − PaCO₂ / RQ   (room air)</text>
+<line x1="60" y1="260" x2="620" y2="260" stroke="#eef0f4"/><line x1="60" y1="260" x2="60" y2="30" stroke="#eef0f4"/>
+<text x="340" y="292" fill="#eef0f4" text-anchor="middle">PaCO₂ (mmHg)</text>
+<text x="22" y="150" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 22 150)">PAO₂ (mmHg)</text>
+<text x="180" y="276" fill="#eef0f4" text-anchor="middle">20</text><text x="300" y="276" fill="#eef0f4" text-anchor="middle">40</text><text x="444" y="276" fill="#eef0f4" text-anchor="middle">64</text><text x="540" y="276" fill="#eef0f4" text-anchor="middle">80</text>
+<line x1="60" y1="20" x2="600" y2="164" stroke="#4fc3f7" stroke-width="3"/>
+<circle cx="300" cy="100" r="5" fill="#2fbf71"/><text x="310" y="92" fill="#2fbf71">normal: 150 − 40/0.8 = 100</text>
+<circle cx="444" cy="148" r="5" fill="#ff7a59"/><text x="454" y="140" fill="#ff7a59">opioid: 150 − 80 = 70</text>
+<circle cx="180" cy="60" r="5" fill="#ffd54f"/><text x="190" y="52" fill="#ffd54f">hyperventilate: 125</text>
+<text x="200" y="230" fill="#eef0f4">every +8 PaCO₂ → −10 PAO₂</text>
+</svg></div>
+<p class="baby">🧸 Start with the O₂ that arrives in the room (150). Every CO₂ molecule coming out of the blood takes a seat, and because the body swaps about 0.8 CO₂ per O₂, you subtract PaCO₂ ÷ 0.8. Hold your breath (CO₂ piles up) and O₂ in the room drops.</p>
+<table><tr><th>Step</th><th>Normal</th><th>Opioid overdose (APP-1 Q9)</th></tr>
+<tr><td>PIO₂ = 0.21 × (760 − 47)</td><td>150</td><td>150</td></tr>
+<tr><td>PaCO₂ / 0.8</td><td>40/0.8 = 50</td><td>64/0.8 = 80</td></tr>
+<tr><td>PAO₂</td><td>100</td><td>70</td></tr>
+<tr><td>A–a with PaO₂ 48</td><td>—</td><td>70 − 48 = 22 → hypoventilation is the main problem</td></tr></table>
+<p class="hook">🪝 "Alveolus" = Latin "small cavity". Mnemonic: "<b>150 minus 1.25 × CO₂</b>" (dividing by 0.8 = multiplying by 1.25).</p>
+<p class="bridge">🌉 Bridge: TBL-13 hypoventilation: PaCO₂ ↑ is the hallmark, and this equation shows why PAO₂ falls with it.</p>
+<p class="star">⭐ How it's tested: given FiO₂, Patm, PaCO₂ → compute PAO₂, then PAO₂ − PaO₂ = A–a gradient. Distractor: mixed expired PECO₂ (that is for the Bohr equation, not this one).</p>
+<p class="src">⚠️ APP-1 Q9 calls an A–a of 22 mmHg "normal or near-normal depending on age", but slide p.34's rule (age/4 + 4; under 60 → &lt;15) would make 22 high unless the patient is ~72+. On the exam, follow the slide formula and the question's age; the take-home (hypoventilation drives the hypoxemia) is the same.</p>
+</section>
+
+<section class="card">
+<h2>11. Fick's law of diffusion</h2>
+<p class="src">Slides p.28–29 (+ practice Q1, Q11; APP-1 Q1)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<text x="320" y="24" fill="#ffd54f" text-anchor="middle" font-size="16">V̇gas = A × D × (P₁ − P₂) / T      D ∝ solubility / √MW</text>
+<rect x="250" y="50" width="70" height="200" fill="#c084fc" fill-opacity="0.25" stroke="#c084fc"/>
+<text x="285" y="270" fill="#c084fc" text-anchor="middle">T (thickness)</text>
+<line x1="285" y1="45" x2="285" y2="45" stroke="#eef0f4"/>
+<text x="130" y="90" fill="#4fc3f7" text-anchor="middle">P₁ alveolus 100</text>
+<text x="450" y="90" fill="#ff7a59" text-anchor="middle">P₂ blood 40</text>
+<line x1="150" y1="150" x2="420" y2="150" stroke="#2fbf71" stroke-width="4" marker-end="url(#a11)"/>
+<text x="130" y="140" fill="#2fbf71" text-anchor="middle">O₂ ΔP 60</text>
+<line x1="420" y1="200" x2="150" y2="200" stroke="#ff7a59" stroke-width="2" marker-end="url(#a11)"/>
+<text x="470" y="205" fill="#ff7a59">CO₂ ΔP 5,</text><text x="470" y="223" fill="#ff7a59">but D ~20×</text>
+<text x="560" y="140" fill="#eef0f4" text-anchor="middle">A = 50–100 m²</text>
+<text x="130" y="250" fill="#eef0f4" text-anchor="middle">↑ in: A, ΔP, D</text>
+<text x="480" y="270" fill="#eef0f4" text-anchor="middle">↓ in: thickness</text>
+<defs><marker id="a11" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8z" fill="#eef0f4"/></marker></defs>
+</svg></div>
+<p class="baby">🧸 Fick is a crowd leaving a stadium. More people leave per minute if there are more gates (area), more pushing from behind (pressure gradient), skinnier people who slip through (low MW, high solubility), and short tunnels (thin wall). A long tunnel (fibrosis) or fewer gates (emphysema) slows everybody.</p>
+<table><tr><th>Term</th><th>Disease that hits it</th></tr>
+<tr><td>A (area) ↓</td><td>Emphysema, lung resection</td></tr>
+<tr><td>T (thickness) ↑</td><td>Fibrosis, pulmonary edema, ARDS</td></tr>
+<tr><td>ΔP ↓</td><td>High altitude</td></tr>
+<tr><td>Worked (practice Q1)</td><td>Gas X: 4× solubility, 4× MW → 4 / √4 = 2× faster than Y</td></tr></table>
+<p class="hook">🪝 Adolf Fick (also gave us the Fick cardiac output method). Mnemonic: "<b>Fick likes ADP over T</b>": Area × D × ΔP ÷ Thickness.</p>
+<p class="bridge">🌉 Bridge: TBL-10 Starling forces: excess filtration floods the interstitium, ↑T, slowing diffusion (pulmonary edema).</p>
+<p class="star">⭐ How it's tested: ratio problems with √MW; "Why does CO₂ diffuse ~20× faster than O₂ despite a tiny gradient?" → much higher solubility. "Highest O₂ transfer?" → biggest ΔP and area, thinnest barrier (practice Q11).</p>
+</section>
+
+<section class="card">
+<h2>12. DLCO: diffusing capacity for CO</h2>
+<p class="src">Slides p.29–32 (+ practice Q2, Q6, Q8; APP-2 Q2, Q6)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<text x="340" y="20" fill="#ffd54f" text-anchor="middle">DLCO = V̇CO / PACO   (capillary PCO ≈ 0)    normal 20–30 mL/min/mmHg</text>
+<line x1="60" y1="150" x2="620" y2="150" stroke="#eef0f4"/><line x1="60" y1="270" x2="60" y2="35" stroke="#eef0f4"/>
+<text x="22" y="150" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 22 150)">DLCO change</text>
+<text x="45" y="60" fill="#2fbf71" text-anchor="end">↑</text><text x="45" y="250" fill="#ff7a59" text-anchor="end">↓</text>
+<rect x="80" y="60" width="70" height="90" fill="#2fbf71" fill-opacity="0.6"/><text x="115" y="50" fill="#eef0f4" text-anchor="middle">alveolar</text><text x="115" y="34" fill="#eef0f4" text-anchor="middle">hemorrhage</text>
+<rect x="165" y="95" width="70" height="55" fill="#2fbf71" fill-opacity="0.6"/><text x="200" y="85" fill="#eef0f4" text-anchor="middle">exercise,</text><text x="200" y="69" fill="#eef0f4" text-anchor="middle">polycythemia</text>
+<rect x="260" y="150" width="70" height="100" fill="#ff7a59" fill-opacity="0.6"/><text x="295" y="268" fill="#eef0f4" text-anchor="middle">fibrosis</text>
+<rect x="345" y="150" width="70" height="90" fill="#ff7a59" fill-opacity="0.6"/><text x="380" y="268" fill="#eef0f4" text-anchor="middle">emphysema</text>
+<rect x="430" y="150" width="70" height="70" fill="#ff7a59" fill-opacity="0.6"/><text x="465" y="268" fill="#eef0f4" text-anchor="middle">anemia</text>
+<rect x="515" y="150" width="70" height="60" fill="#ff7a59" fill-opacity="0.6"/><text x="550" y="268" fill="#eef0f4" text-anchor="middle">PE/resection</text>
+<text x="200" y="185" fill="#eef0f4">asthma/chronic bronchitis ≈ normal</text>
+</svg></div>
+<p class="baby">🧸 CO is a perfect test sponge: hemoglobin grabs it 200–250× more tightly than O₂, so the blood side always stays "empty" (PCO ≈ 0). That means the only thing limiting how much CO gets in is the wall itself, so CO uptake measures the wall plus how much Hb is waiting on the other side.</p>
+<table><tr><th>Step / item</th><th>Value</th></tr>
+<tr><td>DL = A × D / T</td><td>Lumps area, diffusion constant, thickness into one number</td></tr>
+<tr><td>Worked (practice Q2)</td><td>30 mL/min ÷ 0.5 mmHg = 60 mL/min/mmHg</td></tr>
+<tr><td>↓ DLCO</td><td>Fibrosis (↑T, capillary loss: idiopathic, sarcoid, scleroderma, asbestos), emphysema (↓A, ↓Hb in capillaries), lung resection, anemia, PE</td></tr>
+<tr><td>↑ DLCO</td><td>Alveolar hemorrhage (RBCs in alveoli soak up CO), polycythemia, ↑ capillary blood volume (exercise, early left heart failure)</td></tr>
+<tr><td>Correction</td><td>Adjust for Hb and alveolar volume</td></tr></table>
+<p class="hook">🪝 "DL" = diffusing capacity of the Lung. Mnemonic: "<b>CO is a Hb magnet, so the wall is the only gatekeeper</b>". For ↑DLCO: "<b>Blood in the Bag</b>" (hemorrhage, polycythemia).</p>
+<p class="bridge">🌉 Bridge: TBL-13 spirometry: obstruction + ↓DLCO = emphysema; obstruction + normal DLCO = asthma/bronchitis; restriction + ↓DLCO = fibrosis.</p>
+<p class="star">⭐ How it's tested: "Smoker, barrel chest, FEV₁/FVC 55%, TLC 110%, DLCO 45%" → ↓ surface area (APP-2 Q2). "DLCO 10% above predicted" → alveolar hemorrhage (practice Q6). "Ibuprofen user with Hb 9" → ↓DLCO (practice Q8).</p>
+</section>
+
+<section class="card">
+<h2>13. A–a gradient: why PaO₂ &lt; PAO₂</h2>
+<p class="src">Slides p.33–34 (+ practice Q10)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<line x1="70" y1="260" x2="620" y2="260" stroke="#eef0f4"/><line x1="70" y1="260" x2="70" y2="30" stroke="#eef0f4"/>
+<text x="25" y="150" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 25 150)">PO₂ (mmHg)</text>
+<text x="345" y="292" fill="#eef0f4" text-anchor="middle">Cause of hypoxemia</text>
+<rect x="100" y="60" width="40" height="200" fill="#2fbf71" fill-opacity="0.6"/><rect x="145" y="70" width="40" height="190" fill="#ff7a59" fill-opacity="0.6"/>
+<text x="142" y="52" fill="#eef0f4" text-anchor="middle">normal: 100/95</text>
+<rect x="230" y="120" width="40" height="140" fill="#2fbf71" fill-opacity="0.6"/><rect x="275" y="140" width="40" height="120" fill="#ff7a59" fill-opacity="0.6"/>
+<text x="272" y="105" fill="#eef0f4" text-anchor="middle">hypoventilation</text><text x="272" y="90" fill="#2fbf71" text-anchor="middle">normal A–a</text>
+<rect x="360" y="140" width="40" height="120" fill="#2fbf71" fill-opacity="0.6"/><rect x="405" y="160" width="40" height="100" fill="#ff7a59" fill-opacity="0.6"/>
+<text x="402" y="125" fill="#eef0f4" text-anchor="middle">altitude</text><text x="402" y="110" fill="#2fbf71" text-anchor="middle">normal A–a</text>
+<rect x="490" y="60" width="40" height="200" fill="#2fbf71" fill-opacity="0.6"/><rect x="535" y="170" width="40" height="90" fill="#ff7a59" fill-opacity="0.6"/>
+<text x="532" y="52" fill="#eef0f4" text-anchor="middle">fibrosis / V/Q / shunt</text><text x="532" y="160" fill="#ff7a59" text-anchor="end">big gap</text>
+<rect x="460" y="22" width="12" height="12" fill="#2fbf71"/><text x="476" y="33" fill="#eef0f4">PAO₂</text>
+<rect x="530" y="22" width="12" height="12" fill="#ff7a59"/><text x="546" y="33" fill="#eef0f4">PaO₂</text>
+</svg></div>
+<p class="baby">🧸 Blood leaving the alveoli is like clean water from a filter (PO₂ ~100). But a little dirty water sneaks in through side pipes (bronchial veins, Thebesian veins) and some filters work poorly (low V/Q areas). Mix them together and the tap water (arterial blood) is a bit less pure than the filter output.</p>
+<table><tr><th>Cause of ↓PaO₂</th><th>A–a gradient</th></tr>
+<tr><td>Normal</td><td>(age/4) + 4; under 60 → &lt;15 mmHg</td></tr>
+<tr><td>Physiologic shunt (~2% bronchial + Thebesian blood, PO₂ ~40)</td><td>Small normal gap (venous admixture)</td></tr>
+<tr><td>Hypoventilation, high altitude</td><td>Normal (PaO₂ falls because PAO₂ falls)</td></tr>
+<tr><td>V/Q mismatch, shunt, diffusion limit (fibrosis)</td><td>↑ (PE, pneumonia, edema, COPD, fibrosis)</td></tr>
+<tr><td>Breathing 50–100% O₂, normal lungs</td><td>Normal (both rise)</td></tr></table>
+<p class="hook">🪝 "Admixture" = Latin admiscere, to mix in. Mnemonic: "<b>Big A, little a</b>": capital A = Alveolar, small a = arterial; "if the lungs are the problem, the gap grows".</p>
+<p class="bridge">🌉 Bridge: TBL-15 hypoxemia work-up (5 causes: low PIO₂, hypoventilation, diffusion, V/Q, shunt) and TBL-13 hypoventilation.</p>
+<p class="star">⭐ How it's tested: "Who has the largest A–a gradient: fibrosis, morphine overdose, 12,000 ft, 50% O₂, 100% O₂?" → fibrosis (practice Q10). Morphine/altitude = low PaO₂ with a normal gradient.</p>
+</section>
+
+<section class="card">
+<h2>14. Perfusion-limited vs diffusion-limited gas exchange</h2>
+<p class="src">Slides p.37–39 (+ practice Q4; APP-1 Q4–6)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<line x1="60" y1="260" x2="600" y2="260" stroke="#eef0f4"/><line x1="60" y1="260" x2="60" y2="30" stroke="#eef0f4"/>
+<text x="330" y="292" fill="#eef0f4" text-anchor="middle">Time in capillary (s)</text>
+<text x="22" y="150" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 22 150)">Capillary P / alveolar P</text>
+<text x="60" y="276" fill="#eef0f4" text-anchor="middle">0</text><text x="240" y="276" fill="#eef0f4" text-anchor="middle">0.25</text><text x="420" y="276" fill="#eef0f4" text-anchor="middle">0.50</text><text x="600" y="276" fill="#eef0f4" text-anchor="middle">0.75</text>
+<line x1="60" y1="50" x2="600" y2="50" stroke="#eef0f4" stroke-dasharray="6 5"/><text x="595" y="44" fill="#eef0f4" text-anchor="end">alveolar</text>
+<path d="M60,260 Q80,60 114,52 L600,50" fill="none" stroke="#4fc3f7" stroke-width="3"/><text x="125" y="75" fill="#4fc3f7">N₂O (equilibrates by 0.1 of the way)</text>
+<path d="M60,190 Q150,60 240,52 L600,50" fill="none" stroke="#ff7a59" stroke-width="3"/><text x="250" y="110" fill="#ff7a59">O₂ (done by 0.25 s, 1/3 of the way)</text>
+<path d="M60,258 L600,240" fill="none" stroke="#2fbf71" stroke-width="3"/><text x="330" y="232" fill="#2fbf71">CO (never equilibrates)</text>
+<text x="420" y="160" fill="#ffd54f">0.5 s reserve for O₂</text>
+</svg></div>
+<p class="baby">🧸 Pour sand (gas) into a bucket (blood). N₂O fills a tiny bucket instantly, so you get more only by bringing new buckets (more blood flow = perfusion-limited). CO pours into a bottomless bucket (Hb swallows it), so the only limit is how fast sand passes through the funnel (diffusion-limited). O₂ is in between but normally fills its bucket early.</p>
+<table><tr><th>Gas</th><th>Binds Hb?</th><th>Limited by</th></tr>
+<tr><td>N₂O (anesthetics, ether)</td><td>No; low blood solubility</td><td>Perfusion: equilibrates ~0.1 s; ↑ uptake only by ↑ blood flow</td></tr>
+<tr><td>CO</td><td>Yes, ~200–250× O₂</td><td>Diffusion: capillary PCO stays ≈ 0; gradient persists all the way</td></tr>
+<tr><td>O₂ at rest</td><td>Yes, less avidly</td><td>Perfusion (equilibrates at 0.25 s of 0.75 s)</td></tr>
+<tr><td>CO₂</td><td>—</td><td>Usually perfusion; diffusion-limited in fibrosis/emphysema</td></tr>
+<tr><td>Rule</td><td colspan="2">Only dissolved gas makes partial pressure; Hb-bound gas doesn't</td></tr></table>
+<p class="hook">🪝 "Perfusion" = Latin perfundere, to pour through. Mnemonic: "<b>Flat line = Fence-limited (diffusion); Fast rise = Flow-limited (perfusion)</b>".</p>
+<p class="bridge">🌉 Bridge: TBL-15 O₂-Hb binding: Hb acts as a "sink" for O₂ and CO, which is why their capillary partial pressure rises slowly.</p>
+<p class="star">⭐ How it's tested: graph with two gas curves: the one with a big alveolar–end-capillary gap is diffusion-limited (practice Q4, like CO). "How to increase N₂O uptake?" → increase pulmonary blood flow.</p>
+</section>
+
+<section class="card">
+<h2>15. When O₂ becomes diffusion-limited: fibrosis, exercise, altitude</h2>
+<p class="src">Slides p.39–41, 45 (+ practice Q3, Q5, Q7, Q9, case; APP-1 Q6–8, APP-2 Q3)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<line x1="60" y1="260" x2="600" y2="260" stroke="#eef0f4"/><line x1="60" y1="260" x2="60" y2="30" stroke="#eef0f4"/>
+<text x="330" y="292" fill="#eef0f4" text-anchor="middle">Time in capillary (s)</text>
+<text x="22" y="150" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 22 150)">Capillary PO₂ (mmHg)</text>
+<text x="60" y="276" fill="#eef0f4" text-anchor="middle">0</text><text x="240" y="276" fill="#eef0f4" text-anchor="middle">0.25</text><text x="420" y="276" fill="#eef0f4" text-anchor="middle">0.50</text><text x="600" y="276" fill="#eef0f4" text-anchor="middle">0.75</text>
+<text x="52" y="64" fill="#eef0f4" text-anchor="end">100</text><text x="52" y="184" fill="#eef0f4" text-anchor="end">40</text><text x="52" y="164" fill="#eef0f4" text-anchor="end">50</text>
+<line x1="60" y1="60" x2="600" y2="60" stroke="#eef0f4" stroke-dasharray="6 5"/>
+<path d="M60,180 Q140,62 240,60 L600,60" fill="none" stroke="#2fbf71" stroke-width="3"/><text x="250" y="52" fill="#2fbf71">normal</text>
+<path d="M60,180 Q300,90 600,85" fill="none" stroke="#ff7a59" stroke-width="3"/><text x="430" y="110" fill="#ff7a59">fibrosis (rest ~just short)</text>
+<line x1="240" y1="40" x2="240" y2="260" stroke="#ffd54f" stroke-width="2" stroke-dasharray="4 4"/><text x="246" y="250" fill="#ffd54f">exercise transit ends ~here</text>
+<line x1="60" y1="160" x2="600" y2="160" stroke="#c084fc" stroke-dasharray="3 6"/>
+<path d="M60,210 Q250,170 420,161 L600,160" fill="none" stroke="#c084fc" stroke-width="3"/><text x="440" y="180" fill="#c084fc">altitude: 25 → 50 (2/3 way)</text>
+</svg></div>
+<p class="baby">🧸 A red cell is a shopper with 0.75 s in the store, and normally finishes in 0.25 s. Fibrosis makes the aisles slow (thick wall), so the shopper barely finishes at rest. Exercise pushes the shopper out the door after ~0.25 s, so with fibrosis they leave half-empty. Altitude means the shelves are half-stocked (low PAO₂), so filling is slow too.</p>
+<table><tr><th>Condition</th><th>Gradient</th><th>Result</th></tr>
+<tr><td>Sea level</td><td>100 − 40 = 60</td><td>Equilibrates at 1/3 of capillary</td></tr>
+<tr><td>High altitude</td><td>50 − 25 = 25</td><td>Equilibrates at 2/3; extreme altitude/exercise → diffusion-limited; A–a and DLCO normal. Compensate: ↑ventilation, ↑EPO, ↑2,3-BPG</td></tr>
+<tr><td>Fibrosis at rest</td><td>Normal ΔP, ↑T</td><td>PaO₂ near normal (e.g., 88), ↓DLCO</td></tr>
+<tr><td>Fibrosis + exercise</td><td>Transit time ↓</td><td>End-capillary PO₂ &lt; PAO₂ → PaO₂ falls (e.g., 54; SpO₂ 96 → 84%); PaCO₂ normal or ↓</td></tr>
+<tr><td>Fibrosis + altitude</td><td>Both</td><td>PaO₂ as low as ~30</td></tr></table>
+<p class="hook">🪝 "Fibrosis" = Latin fibra (fiber) + -osis (condition). Mnemonic: "<b>Thick wall + fast walk = low O₂ on the walk</b>".</p>
+<p class="bridge">🌉 Bridge: TBL-15 oxygen delivery and altitude adaptation (2,3-BPG right-shift; EPO).</p>
+<p class="star">⭐ How it's tested: "Nonsmoker, Velcro crackles, reticular lower-zone opacities, ↓DLCO, normal PaO₂ at rest, drops with exercise" → diffusion limitation from shortened transit time. "Capillary PO₂ rises slower but alveolar PO₂ is the same" → thickened barrier (practice Q5; altitude/hypoventilation would lower alveolar PO₂). "Doubling DL helps when?" → max O₂ uptake at extreme altitude (practice Q3). Fix: raise inspired PO₂.</p>
+</section>
+
+<section class="card">
+<h2>16. The V/Q ratio and its extremes</h2>
+<p class="src">Slide p.43 (+ APP-2 Q9)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<line x1="60" y1="260" x2="600" y2="260" stroke="#eef0f4"/><line x1="60" y1="260" x2="60" y2="30" stroke="#eef0f4"/>
+<text x="330" y="292" fill="#eef0f4" text-anchor="middle">V/Q ratio: 0 → normal (~0.8–1) → ∞</text>
+<text x="22" y="150" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 22 150)">Alveolar P (mmHg)</text>
+<path d="M60,180 C200,170 280,70 340,60 S520,40 600,35" fill="none" stroke="#4fc3f7" stroke-width="3"/><text x="520" y="30" fill="#4fc3f7">PO₂ → 150 (inspired)</text>
+<path d="M60,170 C200,175 280,175 340,180 S520,250 600,258" fill="none" stroke="#ff7a59" stroke-width="3"/><text x="480" y="245" fill="#ff7a59">PCO₂ → 0</text>
+<text x="70" y="160" fill="#eef0f4">PO₂ 40 / PCO₂ 45</text><text x="70" y="210" fill="#c084fc">V/Q = 0: SHUNT</text><text x="70" y="228" fill="#eef0f4">atelectasis, pneumonia,</text><text x="70" y="244" fill="#eef0f4">obstruction, pneumothorax</text>
+<text x="340" y="100" fill="#2fbf71" text-anchor="middle">normal 100 / 40</text>
+<text x="450" y="130" fill="#c084fc">V/Q = ∞: DEAD SPACE</text><text x="450" y="148" fill="#eef0f4">pulmonary embolism</text>
+</svg></div>
+<p class="baby">🧸 Ventilation is the delivery truck, perfusion is the customers. V/Q = 0: customers show up but no truck came (they leave empty-handed = shunt; alveolar gas looks like venous blood). V/Q = ∞: truck arrives but no customers (gas looks like fresh inspired air = dead space). Either way, no business gets done.</p>
+<table><tr><th>V/Q</th><th>Alveolar gas</th><th>Name / example</th></tr>
+<tr><td>0</td><td>= mixed venous (40/45)</td><td>Shunt: atelectasis, pneumonia, airway obstruction, pneumothorax (APP-2 Q9)</td></tr>
+<tr><td>Normal</td><td>100 / 40</td><td>Matched</td></tr>
+<tr><td>∞</td><td>= inspired (150/0)</td><td>Dead space: pulmonary embolism</td></tr>
+<tr><td>Key</td><td colspan="2">Mismatch hurts gas exchange even when total ventilation and total blood flow are normal</td></tr></table>
+<p class="hook">🪝 "V" = ventilation, "Q" = flow (from the physics symbol for flow quantity). Mnemonic: "<b>Zero = Zip air (shunt); Infinity = Infinite air, no blood (dead space)</b>".</p>
+<p class="bridge">🌉 Bridge: card 2 (V/Q = ∞ = alveolar dead space) and TBL-15 shunt: 100% O₂ fails to correct a true shunt but does correct low V/Q.</p>
+<p class="star">⭐ How it's tested: "Right pneumothorax: V/Q?" → toward 0 (shunt) with ↑A–a gradient; lung volume ↓, chest wall springs out (APP-2 Q9). "Saddle embolus" → V/Q ∞, ↑ dead space.</p>
+</section>
+
+<section class="card">
+<h2>17. Regional V/Q (apex vs base) and exercise</h2>
+<p class="src">Slides p.44–45 (+ APP-1 Q3, Q10; APP-2 Q4)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<line x1="60" y1="260" x2="600" y2="260" stroke="#eef0f4"/><line x1="60" y1="260" x2="60" y2="30" stroke="#eef0f4"/>
+<text x="90" y="280" fill="#eef0f4">BASE (bottom)</text><text x="590" y="280" fill="#eef0f4" text-anchor="end">APEX (top)</text>
+<text x="22" y="150" fill="#eef0f4" text-anchor="middle" transform="rotate(-90 22 150)">Flow per unit lung</text>
+<line x1="80" y1="60" x2="580" y2="235" stroke="#ff7a59" stroke-width="3"/><text x="90" y="52" fill="#ff7a59">Q (blood) steep</text>
+<line x1="80" y1="110" x2="580" y2="190" stroke="#4fc3f7" stroke-width="3"/><text x="90" y="130" fill="#4fc3f7">V (air) gentle</text>
+<text x="190" y="190" fill="#c084fc">V/Q ≈ 0.6 (low)</text><text x="190" y="208" fill="#eef0f4">small physiologic shunt</text>
+<text x="400" y="150" fill="#c084fc">V/Q ≈ 3 (high)</text><text x="400" y="132" fill="#eef0f4">dead-space-like</text>
+<text x="340" y="30" fill="#2fbf71" text-anchor="middle">Exercise: apical capillaries recruited + distended → V/Q evens out</text>
+</svg></div>
+<p class="baby">🧸 Blood is heavy and pools at the bottom like water in a sponge; air is lighter and spreads more evenly. So the bottom gets extra blood (low V/Q) and the top gets extra air (high V/Q). During exercise the heart pumps harder, and blood finally reaches the top too.</p>
+<table><tr><th></th><th>Apex</th><th>Base</th></tr>
+<tr><td>V and Q</td><td>Both ↓, Q falls more</td><td>Both ↑, Q rises more</td></tr>
+<tr><td>V/Q</td><td>~3× ideal</td><td>~0.6× ideal</td></tr>
+<tr><td>Effect</td><td>Moderate physiologic dead space; higher PAO₂</td><td>Small physiologic shunt</td></tr>
+<tr><td>Exercise</td><td colspan="2">↑RR+VT, ↑CO (HR × SV) → recruitment (open closed capillaries) + distension (widen open ones) → ↑ area, ↓ PVR, ↑ ΔP (venous blood lower PO₂), more uniform V/Q, ↑DLCO</td></tr></table>
+<p class="hook">🪝 "Recruit" = French recrue, new growth (new vessels join). Mnemonic: "<b>Apex = Air-rich; Base = Blood-rich</b>".</p>
+<p class="bridge">🌉 Bridge: West zones and pulmonary vascular resistance (pulmonary circulation lecture); hypoxic vasoconstriction does NOT occur in normal exercise because alveolar O₂ is normal (APP-1 Q3).</p>
+<p class="star">⭐ How it's tested: "Which region has the highest V/Q / highest PAO₂?" → apex. "How does the lung handle ↑ CO in exercise without ↑ pulmonary pressure?" → recruitment and distension (↓ PVR).</p>
+</section>
+
+<section class="card">
+<h2>18. COPD: shunt and dead space together</h2>
+<p class="src">Slide p.46 (+ practice Q12, Q13; APP-2 Q5, Q6)</p>
+<div class="fig"><svg viewBox="0 0 640 300" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<text x="160" y="30" fill="#ff7a59" text-anchor="middle">A. Chronic bronchitis / plugged airway</text>
+<rect x="150" y="45" width="20" height="60" fill="none" stroke="#eef0f4"/><rect x="150" y="80" width="20" height="14" fill="#ffd54f"/><text x="180" y="92" fill="#ffd54f">mucus plug</text>
+<circle cx="160" cy="150" r="45" fill="none" stroke="#4fc3f7" stroke-width="2" stroke-dasharray="5 5"/><text x="160" y="155" fill="#eef0f4" text-anchor="middle">no air</text>
+<line x1="90" y1="210" x2="230" y2="210" stroke="#ff7a59" stroke-width="6"/><text x="160" y="235" fill="#ff7a59" text-anchor="middle">blood flows past</text>
+<text x="160" y="265" fill="#c084fc" text-anchor="middle">V/Q → 0 = physiologic SHUNT</text>
+<text x="480" y="30" fill="#ff7a59" text-anchor="middle">B. Emphysema / destroyed walls</text>
+<rect x="470" y="45" width="20" height="60" fill="none" stroke="#eef0f4"/>
+<path d="M420,150 a60,45 0 1,0 120,0 a60,45 0 1,0 -120,0" fill="none" stroke="#4fc3f7" stroke-width="2"/><text x="480" y="155" fill="#eef0f4" text-anchor="middle">big air sac</text>
+<line x1="410" y1="210" x2="550" y2="210" stroke="#ff7a59" stroke-width="2" stroke-dasharray="3 12"/><text x="480" y="235" fill="#ff7a59" text-anchor="middle">capillaries lost</text>
+<text x="480" y="265" fill="#c084fc" text-anchor="middle">V/Q ↑ = physiologic DEAD SPACE</text>
+<text x="320" y="292" fill="#eef0f4" text-anchor="middle">Severe COPD: exchange efficiency can fall to ~1/10 of normal</text>
+</svg></div>
+<p class="baby">🧸 COPD breaks the lung two ways at once. In some rooms, the door is jammed with mucus so no air gets in while blood keeps passing (shunt). In others, the walls have crumbled into one big empty hall with few blood vessels left, so air comes in but nobody's there to pick it up (dead space).</p>
+<table><tr><th>Feature</th><th>COPD / emphysema finding</th></tr>
+<tr><td>V/Q</td><td>Both low (shunt) and high (dead space) areas</td></tr>
+<tr><td>Diffusion area / DLCO</td><td>↓ (practice Q12; APP-2 Q2, Q6)</td></tr>
+<tr><td>Compliance</td><td>↑ (lost elastic recoil); fibrosis = ↓</td></tr>
+<tr><td>Blood gases</td><td>↓ PaO₂; PACO₂ tends ↑; pulmonary artery pressure ↑; cardiac output normal</td></tr>
+<tr><td>O₂ therapy caution</td><td>CO₂ retainers: extra O₂ can blunt hypoxic drive (practice Q13)</td></tr></table>
+<p class="hook">🪝 "Emphysema" = Greek "inflation" (blown up). Mnemonic: "<b>Bronchitis Blocks (shunt), Emphysema Empties (dead space)</b>".</p>
+<p class="bridge">🌉 Bridge: TBL-13 obstructive spirometry (↓FEV₁/FVC, ↑TLC, air trapping) and compliance; card 2's physiologic dead space and card 13's ↑A–a gradient.</p>
+<p class="star">⭐ How it's tested: "Smoker, diminished breath sounds, FEV₁/FVC 0.66, no bronchodilator response" → ↑ compliance + ↓ PaO₂ (APP-2 Q5). "What decreases with emphysema?" → diffusion area (not cardiac output).</p>
+</section>
+
+<section class="card"><h2>⚡ One-page cram</h2>
+<table>
+<tr><th>Fact</th><th>Number / rule</th></tr>
+<tr><td>Zones</td><td>Conducting Z 0–16 (no exchange); respiratory Z 17–23</td></tr>
+<tr><td>Anatomic dead space</td><td>~150 mL</td></tr>
+<tr><td>Physiologic VD</td><td>Anatomic + alveolar; Bohr VD/VT = (PaCO₂ − PECO₂)/PaCO₂</td></tr>
+<tr><td>Cilia stop</td><td>Respiratory bronchioles; goblet cells gone by terminal bronchioles</td></tr>
+<tr><td>Cough / sneeze afferent</td><td>Vagus (CN X) / trigeminal (CN V)</td></tr>
+<tr><td>Membrane</td><td>~0.3 µm, 6 layers; type I = 97% surface, type II = surfactant + repair</td></tr>
+<tr><td>Surface area</td><td>~70 m² (slides also say 85 and 50–100)</td></tr>
+<tr><td>Dalton</td><td>Dry PO₂ = 0.21 × 760 = 160; humidified 0.21 × 713 = 150</td></tr>
+<tr><td>PH₂O</td><td>47 mmHg at 37 °C, constant</td></tr>
+<tr><td>Henry</td><td>Dissolved ∝ P × solubility; O₂ ~2% dissolved, CO₂ ~5%; only dissolved gas sets P</td></tr>
+<tr><td>Alveolar gas eq.</td><td>PAO₂ = FiO₂(Patm − 47) − PaCO₂/0.8 = 150 − 50 = 100</td></tr>
+<tr><td>Raise PAO₂</td><td>↑FiO₂, ↑Patm (hyperbaric), ↑ventilation (↓PaCO₂)</td></tr>
+<tr><td>RQ</td><td>Carbs 1.0, mixed 0.8, fat 0.7</td></tr>
+<tr><td>Gradients</td><td>O₂ 100 − 40 = 60; CO₂ 45 − 40 = 5</td></tr>
+<tr><td>Fick</td><td>V̇ = A·D·ΔP/T; D ∝ solubility/√MW; CO₂ ~20× faster than O₂</td></tr>
+<tr><td>DLCO</td><td>V̇CO/PACO; normal 20–30 mL/min/mmHg</td></tr>
+<tr><td>↓ DLCO</td><td>Fibrosis, emphysema, anemia, PE, resection</td></tr>
+<tr><td>↑ DLCO</td><td>Alveolar hemorrhage, polycythemia, exercise</td></tr>
+<tr><td>A–a gradient</td><td>Normal (age/4)+4, &lt;15 if under 60; normal in hypoventilation and altitude; ↑ in V/Q, shunt, fibrosis</td></tr>
+<tr><td>Physiologic shunt</td><td>~2% (bronchial + Thebesian veins, PO₂ ~40)</td></tr>
+<tr><td>Capillary transit</td><td>0.75 s; O₂ equilibrates at 0.25 s (1/3); N₂O ~0.1 of the way; CO never</td></tr>
+<tr><td>Perfusion-limited</td><td>N₂O, O₂ and CO₂ normally → ↑ uptake only via ↑ blood flow</td></tr>
+<tr><td>Diffusion-limited</td><td>CO always; O₂ in fibrosis + exercise, extreme altitude</td></tr>
+<tr><td>Altitude</td><td>PAO₂ 50, venous 25, ΔP 25; equilibrates at 2/3; ↑ventilation, EPO, 2,3-BPG</td></tr>
+<tr><td>V/Q</td><td>0 = shunt (atelectasis, pneumonia, pneumothorax); ∞ = dead space (PE); apex ~3, base ~0.6</td></tr>
+<tr><td>Exercise</td><td>Recruitment + distension → ↑ area, ↓ PVR, more even V/Q</td></tr>
+<tr><td>Intracellular PO₂</td><td>5–40 (avg 23); cells need only 1–3</td></tr>
+</table>
+</section>

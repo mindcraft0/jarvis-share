@@ -1,0 +1,18 @@
+node_modules/
+**/public/animations/
+server/.venv/
+server/audio/
+__pycache__/
+# personal-use sounds (meme clips, songs): never share
+**/public/sfx/meme/
+**/public/sfx/dance/
+**/public/sfx/cry/
+server/device_mode.json
+server/inbox.jsonl
+server/claude_heartbeat
+server/discord_webhook.txt
+server/break_state.json
+server/annoy_stop
+server/settings.json
+use_old_jarvis.flag
+**/public/local-only/

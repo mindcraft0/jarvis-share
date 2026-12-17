@@ -1,0 +1,16 @@
+# keys + tokens never go in the repo
+.env
+*.token
+*token*.txt
+# installs + caches
+node_modules/
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# never share the user's signature or pad data
+*signature*.png
+**/data/media/stickers/
+**/data/marks/
+**/data/ink/

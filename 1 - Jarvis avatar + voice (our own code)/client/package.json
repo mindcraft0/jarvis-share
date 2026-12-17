@@ -1,0 +1,12 @@
+{
+  "name": "jarvis-avatar-client",
+  "private": true,
+  "type": "module",
+  "scripts": { "dev": "vite --host 127.0.0.1 --port 5273 --strictPort" },
+  "dependencies": {
+    "@pixiv/three-vrm": "^3.4.1",
+    "@pixiv/three-vrm-animation": "^3.4.1",
+    "three": "^0.179.1"
+  },
+  "devDependencies": { "vite": "^6.3.5" }
+}

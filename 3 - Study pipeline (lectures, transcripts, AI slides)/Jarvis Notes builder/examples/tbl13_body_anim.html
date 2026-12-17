@@ -1,0 +1,567 @@
+<section class="intro"><h2>🗺️ The big picture</h2>
+<p>Breathing is just a pump that works by changing <b>volume</b> to change <b>pressure</b> (Boyle): muscles make the chest bigger, pressure in the alveoli drops below the room, and air rushes in; muscles relax, the springy lung recoils, and air flows out. Two springs fight each other: the lung wants to <b>collapse</b>, the chest wall wants to <b>spring out</b>, and that tug-of-war makes the pleural pressure negative (about −5 cm H₂O), which holds the lung open (transpulmonary pressure = P<sub>alv</sub> − P<sub>pleural</sub> stays positive). How easily the lung stretches (<b>compliance</b>), how hard air is to push through tubes (<b>resistance</b>, r⁴!), and how much tension the wet alveoli have (<b>Laplace + surfactant</b>) decide how well the pump works. Spirometry measures the result: volumes, capacities, FEV₁/FVC, and flow-volume loops, which split diseases into <b>obstructive</b> (can't get air OUT: emphysema, asthma) vs <b>restrictive</b> (can't get air IN: fibrosis, pneumothorax, NRDS).</p>
+<div class="fig"><svg viewBox="0 0 640 230" font-family="sans-serif" font-size="14" fill="#eef0f4">
+<rect x="10" y="20" width="140" height="56" rx="10" fill="none" stroke="#4fc3f7" stroke-width="2"/><text x="80" y="44" text-anchor="middle">Muscles</text><text x="80" y="64" text-anchor="middle" font-size="13">diaphragm, intercostals</text>
+<rect x="170" y="20" width="140" height="56" rx="10" fill="none" stroke="#4fc3f7" stroke-width="2"/><text x="240" y="44" text-anchor="middle">Pressures</text><text x="240" y="64" text-anchor="middle" font-size="13">Boyle, pleural, PTP</text>
+<rect x="330" y="20" width="140" height="56" rx="10" fill="none" stroke="#ffd54f" stroke-width="2"/><text x="400" y="44" text-anchor="middle">What resists</text><text x="400" y="64" text-anchor="middle" font-size="13">R ∝ 1/r⁴, Laplace</text>
+<rect x="490" y="20" width="140" height="56" rx="10" fill="none" stroke="#ffd54f" stroke-width="2"/><text x="560" y="44" text-anchor="middle">Compliance</text><text x="560" y="64" text-anchor="middle" font-size="13">surfactant, P-V</text>
+<path d="M150 48 H170 M310 48 H330 M470 48 H490" stroke="#eef0f4" stroke-width="2"/>
+<rect x="90" y="120" width="200" height="56" rx="10" fill="none" stroke="#2fbf71" stroke-width="2"/><text x="190" y="144" text-anchor="middle">Spirometry</text><text x="190" y="164" text-anchor="middle" font-size="13">volumes, FEV₁/FVC, loops</text>
+<rect x="350" y="120" width="250" height="56" rx="10" fill="none" stroke="#ff7a59" stroke-width="2"/><text x="475" y="144" text-anchor="middle">Diseases</text><text x="475" y="164" text-anchor="middle" font-size="13">emphysema, fibrosis, PTX, NRDS</text>
+<path d="M240 76 L190 120 M560 76 L475 120 M290 148 H350" stroke="#eef0f4" stroke-width="2" fill="none"/>
+<text x="320" y="210" text-anchor="middle" fill="#c084fc">Obstructive = can't get air OUT · Restrictive = can't get air IN</text>
+</svg></div>
+</section>
+
+<section class="card">
+<h2>1. Muscles of breathing</h2>
+<p class="src">Part I slides p.3–6</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="14" fill="#eef0f4">
+<path d="M40 60 Q40 30 80 25 L240 25 Q280 30 280 60 L280 250 L40 250 Z" fill="none" stroke="#eef0f4" stroke-width="2"/>
+<path d="M45 230 Q160 110 275 230" fill="none" stroke="#ff7a59" stroke-width="3" stroke-dasharray="7 5"/>
+<path d="M45 230 Q160 175 275 230" fill="none" stroke="#4fc3f7" stroke-width="4"/>
+<path d="M160 160 V195" stroke="#4fc3f7" stroke-width="3"/><path d="M152 186 L160 198 L168 186" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<text x="160" y="150" text-anchor="middle" fill="#ff7a59" font-size="13">relaxed dome (expiration)</text>
+<text x="160" y="272" text-anchor="middle" fill="#4fc3f7" font-size="13">contracted = flat, moves DOWN</text>
+<text x="160" y="50" text-anchor="middle" font-size="13">thorax</text>
+<text x="300" y="40" fill="#4fc3f7">INSPIRATION (active)</text>
+<text x="300" y="62" font-size="13">• Diaphragm = main muscle, phrenic n. C3–C5</text>
+<text x="300" y="82" font-size="13">  ↑ vertical size of chest</text>
+<text x="300" y="102" font-size="13">• External intercostals lift ribs → ↑ AP size</text>
+<text x="300" y="140" fill="#2fbf71">QUIET EXPIRATION (passive)</text>
+<text x="300" y="162" font-size="13">• Muscles relax + lung elastic recoil</text>
+<text x="300" y="200" fill="#ff7a59">FORCED EXPIRATION (active)</text>
+<text x="300" y="222" font-size="13">• Internal intercostals pull ribs down</text>
+<text x="300" y="242" font-size="13">• Abdominals (rectus, obliques, transversus)</text>
+<text x="300" y="262" font-size="13">  push diaphragm UP → pleural P turns +</text>
+<path d="M45 230 Q160 110 275 230" fill="none" stroke="#ffd54f" stroke-width="4" opacity="0.9"><animate attributeName="d" dur="5s" repeatCount="indefinite" values="M45 230 Q160 110 275 230;M45 230 Q160 175 275 230;M45 230 Q160 175 275 230;M45 230 Q160 110 275 230;M45 230 Q160 110 275 230" keyTimes="0;0.4;0.5;0.9;1" calcMode="spline" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"/></path>
+<g fill="#4fc3f7"><circle cx="160" cy="28" r="4"><animate attributeName="cy" dur="5s" repeatCount="indefinite" values="18;70;70;18;18" keyTimes="0;0.4;0.5;0.9;1"/><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0;1;0;0;0" keyTimes="0;0.2;0.45;0.5;1"/></circle></g>
+</svg></div>
+<p class="anim">🎞️ What's moving: the yellow diaphragm flattens and drops on inspiration (air dot enters), then passively domes back up on quiet expiration.</p>
+<p class="baby">🧸 Your chest is a syringe. The diaphragm is the plunger: pull it down (contract) and the barrel gets bigger, so air gets sucked in. Let go and the stretched rubber band (lung recoil) snaps it back, pushing air out with zero effort. Only when you blow out birthday candles hard do you push the plunger with your belly muscles.</p>
+<table><tr><th>Phase</th><th>Muscles</th><th>Active?</th></tr>
+<tr><td>Quiet inspiration</td><td>Diaphragm (C3–C5) ± external intercostals</td><td>Active</td></tr>
+<tr><td>Quiet expiration</td><td>None, lung elastic recoil</td><td>Passive</td></tr>
+<tr><td>Forced expiration</td><td>Internal intercostals + abdominal wall</td><td>Active</td></tr></table>
+<p class="hook">🪝 <i>phren</i> (Greek) = diaphragm/mind; <i>dia-phragma</i> = "partition across". "C3, 4, 5 keeps the diaphragm alive." Ex-ternal = in-hale (EXternal → EXpand); IN-ternal = forced OUT.</p>
+<p class="star">⭐ Stem: "quiet breathing, which process is passive?" → expiration (elastic recoil). "Forced expiration uses?" → internal intercostals + abdominals. Phrenic injury → paralyzed diaphragm.</p>
+</section>
+
+<section class="card">
+<h2>2. Forces on the lung: recoil, pleural, alveolar, transpulmonary</h2>
+<p class="src">Part I slides p.7–8, p.32–33; Part II p.11–12</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="14" fill="#eef0f4">
+<rect x="40" y="30" width="300" height="240" rx="40" fill="none" stroke="#4fc3f7" stroke-width="4"/>
+<ellipse cx="190" cy="150" rx="95" ry="85" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<text x="190" y="140" text-anchor="middle">Alveolar P</text><text x="190" y="160" text-anchor="middle" fill="#ffd54f">0 cm H₂O at rest</text>
+<path d="M95 150 H125 M285 150 H255" stroke="#ff7a59" stroke-width="3"/><path d="M117 143 L127 150 L117 157 M263 143 L253 150 L263 157" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<path d="M40 150 H10 M340 150 H370" stroke="#4fc3f7" stroke-width="3"/><path d="M18 143 L8 150 L18 157 M362 143 L372 150 L362 157" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<text x="190" y="54" text-anchor="middle" font-size="13" fill="#c084fc">pleural space: −5 cm H₂O</text>
+<text x="190" y="258" text-anchor="middle" font-size="13" fill="#c084fc">(the "vacuum" between)</text>
+<text x="390" y="50" fill="#ff7a59">Lung recoil = INWARD</text><text x="390" y="70" font-size="13">always tries to collapse; ↑ with stretch</text>
+<text x="390" y="105" fill="#4fc3f7">Chest wall recoil = OUTWARD</text><text x="390" y="125" font-size="13">springs out</text>
+<text x="390" y="160" fill="#c084fc">Tug-of-war → P<tspan font-size="11">pleural</tspan> negative</text>
+<text x="390" y="200" fill="#ffd54f">Transpulmonary P</text>
+<text x="390" y="222" font-size="13">= P<tspan font-size="11">alv</tspan> − P<tspan font-size="11">pleural</tspan></text>
+<text x="390" y="244" font-size="13">= 0 − (−5) = +5 → lung stays OPEN</text>
+<text x="390" y="270" font-size="13">At FRC the two recoils exactly balance</text>
+</svg></div>
+<p class="baby">🧸 Picture a balloon (lung) glued with a thin film of water to the inside of a springy box (chest wall). The balloon wants to shrink, the box wants to pop outward, and the water film between gets "sucked" to a negative pressure. That suction is what keeps the balloon inflated. Poke a hole in the box and the suction is gone.</p>
+<table><tr><th>Pressure</th><th>Where</th><th>At rest</th><th>Key rule</th></tr>
+<tr><td>Intrapleural (P<sub>ip</sub>)</td><td>Pleural fluid</td><td>−5</td><td>Negative in quiet breathing; + only in forced expiration</td></tr>
+<tr><td>Alveolar (P<sub>A</sub>)</td><td>Alveoli</td><td>0</td><td>0 whenever no airflow</td></tr>
+<tr><td>Transpulmonary</td><td>P<sub>A</sub> − P<sub>ip</sub></td><td>+5</td><td>Must stay + or alveoli collapse (atelectasis)</td></tr></table>
+<p class="hook">🪝 <i>trans</i> = across, <i>murus</i> = wall: transMURAL = "pressure across the wall" = INSIDE minus OUTSIDE. Mnemonic "In minus Out keeps it Out(ward)".</p>
+<p class="star">⭐ Stem: "what keeps the lung expanded at FRC?" → negative intrapleural pressure → positive transpulmonary pressure. Always compute PTP = alveolar − pleural (never the reverse).</p>
+</section>
+
+<section class="card">
+<h2>3. The breathing cycle: volume, pleural P, alveolar P</h2>
+<p class="src">Part II slides p.5–10, p.12–14; App Q1</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<g stroke="#eef0f4" stroke-dasharray="3 4" opacity="0.5"><path d="M110 20 V278 M232 20 V278 M355 20 V278 M477 20 V278"/></g>
+<text x="110" y="14" text-anchor="middle" fill="#ffd54f">A</text><text x="232" y="14" text-anchor="middle" fill="#ffd54f">B</text><text x="355" y="14" text-anchor="middle" fill="#ffd54f">C</text><text x="477" y="14" text-anchor="middle" fill="#ffd54f">D</text>
+<text x="8" y="50">Lung vol</text><text x="8" y="66" font-size="13">(L)</text>
+<path d="M110 85 C170 85 295 30 355 30 C415 30 540 85 600 85" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<text x="604" y="89">FRC</text><text x="360" y="44">FRC+VT</text>
+<text x="8" y="140">P pleural</text><text x="8" y="156">(cm H₂O)</text>
+<path d="M110 125 C170 125 295 175 355 175 C415 175 540 125 600 125" fill="none" stroke="#c084fc" stroke-width="3"/>
+<text x="604" y="129">−5</text><text x="360" y="190">−8</text>
+<text x="8" y="232">P alveolar</text><text x="8" y="248">(cm H₂O)</text>
+<path d="M110 237 H600" stroke="#eef0f4" opacity="0.4"/>
+<path d="M110 237 Q232 293 355 237 Q477 181 600 237" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<text x="604" y="241">0</text><text x="238" y="276">−1</text><text x="482" y="210">+1</text>
+<text x="232" y="296" text-anchor="middle" fill="#4fc3f7">← inspiration →</text><text x="477" y="296" text-anchor="middle" fill="#2fbf71">← expiration →</text>
+<line x1="110" y1="22" x2="110" y2="280" stroke="#ffd54f" stroke-width="2" opacity="0.7"><animate attributeName="x1" dur="7s" repeatCount="indefinite" values="110;600"/><animate attributeName="x2" dur="7s" repeatCount="indefinite" values="110;600"/></line>
+<circle r="6" fill="#4fc3f7" stroke="#0b0d12" stroke-width="1.5" cx="110" cy="85.0"><animate attributeName="cx" dur="7s" repeatCount="indefinite" values="110.0;122.2;134.5;146.8;159.0;171.2;183.5;195.8;208.0;220.2;232.5;244.8;257.0;269.2;281.5;293.8;306.0;318.2;330.5;342.8;355.0;367.2;379.5;391.8;404.0;416.2;428.5;440.8;453.0;465.2;477.5;489.8;502.0;514.2;526.5;538.8;551.0;563.2;575.5;587.8;600.0"/><animate attributeName="cy" dur="7s" repeatCount="indefinite" values="85.0;84.3;82.7;80.5;77.9;74.8;71.7;68.2;64.6;61.2;57.5;53.8;50.4;46.8;43.3;40.2;37.1;34.5;32.3;30.7;30.0;30.7;32.3;34.5;37.1;40.2;43.3;46.8;50.4;53.8;57.5;61.2;64.6;68.2;71.7;74.8;77.9;80.5;82.7;84.3;85.0"/></circle>
+<circle r="6" fill="#c084fc" stroke="#0b0d12" stroke-width="1.5" cx="110" cy="125.0"><animate attributeName="cx" dur="7s" repeatCount="indefinite" values="110.0;122.2;134.5;146.8;159.0;171.2;183.5;195.8;208.0;220.2;232.5;244.8;257.0;269.2;281.5;293.8;306.0;318.2;330.5;342.8;355.0;367.2;379.5;391.8;404.0;416.2;428.5;440.8;453.0;465.2;477.5;489.8;502.0;514.2;526.5;538.8;551.0;563.2;575.5;587.8;600.0"/><animate attributeName="cy" dur="7s" repeatCount="indefinite" values="125.0;125.6;127.1;129.1;131.5;134.3;137.1;140.3;143.5;146.6;150.0;153.4;156.5;159.7;162.9;165.7;168.5;170.9;172.9;174.4;175.0;174.4;172.9;170.9;168.5;165.7;162.9;159.7;156.5;153.4;150.0;146.6;143.5;140.3;137.1;134.3;131.5;129.1;127.1;125.6;125.0"/></circle>
+<circle r="6" fill="#ff7a59" stroke="#0b0d12" stroke-width="1.5" cx="110" cy="237.0"><animate attributeName="cx" dur="7s" repeatCount="indefinite" values="110.0;122.2;134.5;146.8;159.0;171.2;183.5;195.8;208.0;220.2;232.5;244.8;257.0;269.2;281.5;293.8;306.0;318.2;330.5;342.8;355.0;367.2;379.5;391.8;404.0;416.2;428.5;440.8;453.0;465.2;477.5;489.8;502.0;514.2;526.5;538.8;551.0;563.2;575.5;587.8;600.0"/><animate attributeName="cy" dur="7s" repeatCount="indefinite" values="237.0;242.3;247.1;251.3;254.9;258.0;260.5;262.5;263.9;264.7;265.0;264.7;263.9;262.5;260.5;258.0;254.9;251.3;247.1;242.3;237.0;231.7;226.9;222.7;219.1;216.0;213.5;211.5;210.1;209.3;209.0;209.3;210.1;211.5;213.5;216.0;219.1;222.7;226.9;231.7;237.0"/></circle>
+</svg></div>
+<p class="anim">🎞️ What's moving: a time cursor sweeps one breath: volume rises as pleural P falls −5→−8, while alveolar P dips to −1 mid-inspiration (B), returns to 0 at end-inspiration (C), and peaks at +1 mid-expiration (D).</p>
+<p class="baby">🧸 Think of sipping through a straw. While you're sucking (mid-inspiration) the pressure in your mouth is slightly below the cup's (−1). The moment your mouth is full (end-inspiration) the flow stops, so the pressure is back to equal (0), even though your cheeks are pulled out the most. Same with alveoli: alveolar pressure is 0 at every "pause"; the pleural pressure just tracks how stretched you are.</p>
+<table><tr><th>Point</th><th>Volume</th><th>P pleural</th><th>P alveolar</th></tr>
+<tr><td>A Rest / end-exp</td><td>FRC (RV+ERV)</td><td>−5</td><td>0</td></tr>
+<tr><td>B Mid-insp</td><td>Rising</td><td>−6 to −8</td><td>−1 (air in)</td></tr>
+<tr><td>C End-insp</td><td>Max = FRC+VT = RV+ERV+VT</td><td>−8 (most negative)</td><td>0</td></tr>
+<tr><td>D Mid-exp</td><td>Falling</td><td>−6</td><td>+1 (air out)</td></tr></table>
+<p class="hook">🪝 "Zero at the turns": P<sub>A</sub> = 0 at both ends (no flow). "Pleural follows volume": the bigger the lung, the more negative the pleura.</p>
+<p class="star">⭐ App Q1: "lungs at maximum tidal volume" → RV+ERV+VT, P<sub>ip</sub> −8, P<sub>A</sub> 0. Traps: −1 = mid-inspiration; +1 = mid-expiration; IRV+VT = IC; ERV+VT+IRV = VC.</p>
+</section>
+
+<section class="card">
+<h2>4. Transmural pressure math (and the PEEP experiment)</h2>
+<p class="src">Part II slides p.11–15; App Q2 &amp; Q3</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<text x="10" y="20">Transmural P (cm H₂O) = inside − outside</text>
+<path d="M70 170 H630" stroke="#eef0f4" stroke-width="2"/><text x="62" y="174" text-anchor="end">0</text>
+<text x="62" y="54" text-anchor="end">+15</text><text x="62" y="214" text-anchor="end">−5</text>
+<rect x="85" y="130" width="50" height="40" fill="#4fc3f7"/><text x="110" y="124" text-anchor="middle">+5</text>
+<rect x="160" y="106" width="50" height="64" fill="#4fc3f7"/><text x="185" y="100" text-anchor="middle">+8</text>
+<rect x="235" y="130" width="50" height="40" fill="#2fbf71"/><text x="260" y="124" text-anchor="middle">+5</text>
+<rect x="310" y="50" width="50" height="120" fill="#2fbf71"/><text x="335" y="44" text-anchor="middle">+15</text>
+<rect x="385" y="170" width="50" height="40" fill="#ff7a59"/><text x="410" y="226" text-anchor="middle">−5</text>
+<rect x="460" y="168" width="50" height="4" fill="#ffd54f"/><text x="485" y="160" text-anchor="middle">0</text>
+<rect x="535" y="130" width="50" height="40" fill="#c084fc"/><text x="560" y="124" text-anchor="middle">+5</text>
+<text x="110" y="248" text-anchor="middle">Rest</text><text x="110" y="264" text-anchor="middle">0−(−5)</text>
+<text x="185" y="248" text-anchor="middle">End-insp</text><text x="185" y="264" text-anchor="middle">0−(−8)</text>
+<text x="260" y="248" text-anchor="middle">Forced:</text><text x="260" y="264" text-anchor="middle">airway</text><text x="260" y="280" text-anchor="middle">25−20</text>
+<text x="335" y="248" text-anchor="middle">Forced:</text><text x="335" y="264" text-anchor="middle">alveoli</text><text x="335" y="280" text-anchor="middle">35−20</text>
+<text x="410" y="248" text-anchor="middle">Emphys.</text><text x="410" y="264" text-anchor="middle">airway</text><text x="410" y="280" text-anchor="middle">15−20</text>
+<text x="485" y="248" text-anchor="middle">PTX</text><text x="485" y="264" text-anchor="middle">0−0</text>
+<text x="560" y="248" text-anchor="middle">PTX+PEEP</text><text x="560" y="264" text-anchor="middle">5−0</text>
+</svg></div>
+<p class="baby">🧸 A tube stays open only if the air inside pushes harder than the squeeze outside, like a garden hose: water pressure inside keeps it round; step on it harder than the water pushes and it flattens. Every question is just "inside number minus outside number"; positive = open, zero or negative = collapse.</p>
+<table><tr><th>Scenario</th><th>Inside</th><th>Outside (pleural)</th><th>Result</th></tr>
+<tr><td>Forced exp, healthy (App Q2)</td><td>Airway +25, alveoli +35</td><td>+20</td><td>+5 / +15 → both OPEN</td></tr>
+<tr><td>Forced exp, emphysema</td><td>Airway lower (≈+15), alveoli ≈+25</td><td>+20</td><td>Airway NEGATIVE → collapses; alveoli +5 open</td></tr>
+<tr><td>Pneumothorax</td><td>0</td><td>0</td><td>0 → lung collapses</td></tr>
+<tr><td>PTX + PEEP +5 (App Q3)</td><td>Alveolar = airway = +5</td><td>0</td><td>+5 → re-expands</td></tr></table>
+<p class="hook">🪝 PEEP = Positive End-Expiratory Pressure: "PEEP props the alveoli open at the end." At static end-expiration with open airways, alveolar P = airway P = PEEP.</p>
+<p class="star">⭐ App Q2 answer: airway +5, alveolar +15, both open (watch the decoy with identical +10/+10: two different insides minus the same outside can't be equal). App Q3: pleural 0, alveolar +5, airway +5.</p>
+</section>
+
+<section class="card">
+<h2>5. Boyle's law drives airflow</h2>
+<p class="src">Part I slides p.17–20</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="14" fill="#eef0f4">
+<path d="M80 30 V250 H600" stroke="#eef0f4" stroke-width="2" fill="none"/>
+<text x="340" y="285" text-anchor="middle">Volume of alveoli (V)</text>
+<text x="30" y="140" text-anchor="middle" transform="rotate(-90 30 140)">Gas pressure (P)</text>
+<path d="M170 50 L180 70 L230 130 L280 160 L380 190 L480 205 L580 214" fill="none" stroke="#4fc3f7" stroke-width="3" stroke-linejoin="round"/>
+<text x="440" y="60" fill="#4fc3f7">P × V = constant</text>
+<circle cx="280" cy="160" r="7" fill="#ff7a59"/><circle cx="380" cy="190" r="7" fill="#2fbf71"/>
+<path d="M290 168 Q330 200 368 192" fill="none" stroke="#2fbf71" stroke-width="2"/>
+<text x="180" y="230" fill="#ff7a59" font-size="13">expiration: V↓ → P<tspan font-size="11">A</tspan> &gt; P<tspan font-size="11">atm</tspan></text>
+<text x="390" y="165" fill="#2fbf71" font-size="13">inspiration: V↑ → P<tspan font-size="11">A</tspan> &lt; P<tspan font-size="11">atm</tspan></text>
+<text x="440" y="100" font-size="13">(same temperature, same gas)</text>
+<circle r="8" fill="#ffd54f" cx="280" cy="160"><animate attributeName="cx" dur="5s" repeatCount="indefinite" values="280;380;380;280;280" keyTimes="0;0.4;0.5;0.9;1" calcMode="spline" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"/><animate attributeName="cy" dur="5s" repeatCount="indefinite" values="160;190;190;160;160" keyTimes="0;0.4;0.5;0.9;1" calcMode="spline" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"/></circle>
+<circle cx="560" cy="130" r="11" fill="#4fc3f7" fill-opacity="0.25" stroke="#4fc3f7" stroke-width="2"><animate attributeName="r" dur="5s" repeatCount="indefinite" values="11;18;18;11;11" keyTimes="0;0.4;0.5;0.9;1" calcMode="spline" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1;0 0 1 1"/></circle>
+</svg></div>
+<p class="anim">🎞️ What's moving: as the alveolus (blue bubble) grows, the yellow dot slides down the curve (V↑ → P↓, air in); as it shrinks, P rises and air goes out.</p>
+<p class="baby">🧸 Squeeze a ketchup bottle (smaller volume) and the pressure inside rises, so ketchup comes out. Let it go and it re-expands, pressure drops, and it sucks air back in. Your alveoli are the bottle; air always flows from high pressure to low.</p>
+<table><tr><th>Step</th><th>Inspiration</th><th>Expiration</th></tr>
+<tr><td>Diaphragm</td><td>Contracts, moves down</td><td>Relaxes, moves up</td></tr>
+<tr><td>Alveolar volume</td><td>↑</td><td>↓</td></tr>
+<tr><td>Alveolar pressure</td><td>↓ below atmospheric</td><td>↑ above atmospheric</td></tr>
+<tr><td>Air flows</td><td>In</td><td>Out</td></tr></table>
+<p class="hook">🪝 Robert Boyle (1662). "Boyle's a BALLOON: Bigger = Lower pressure." P₁V₁ = P₂V₂.</p>
+<p class="star">⭐ Part I practice Q1: at the start of quiet inspiration → intra-alveolar pressure is LESS than atmospheric (not "volume ↓, pressure ↑", which is expiration).</p>
+</section>
+
+<section class="card">
+<h2>6. Dead space: anatomic vs physiologic (Bohr)</h2>
+<p class="src">Part I slides p.9–11</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<rect x="30" y="100" width="260" height="36" rx="10" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<text x="160" y="90" text-anchor="middle" fill="#ff7a59">Anatomic dead space ≈ 150 mL</text>
+<text x="160" y="123" text-anchor="middle">nose → terminal bronchioles</text>
+<path d="M290 118 L360 70 M290 118 L360 180" stroke="#eef0f4" stroke-width="3"/>
+<circle cx="400" cy="60" r="40" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<path d="M440 60 Q480 30 520 60" fill="none" stroke="#2fbf71" stroke-width="5"/>
+<text x="530" y="55" fill="#2fbf71">blood flow</text><text x="400" y="65" text-anchor="middle">O₂/CO₂ ✓</text>
+<circle cx="400" cy="190" r="40" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<path d="M440 190 Q480 160 520 190" fill="none" stroke="#2fbf71" stroke-width="5" stroke-dasharray="6 6"/>
+<path d="M470 162 L500 192 M500 162 L470 192" stroke="#ff7a59" stroke-width="4"/>
+<text x="400" y="195" text-anchor="middle">no swap</text>
+<text x="400" y="250" text-anchor="middle" fill="#ffd54f">Alveolar dead space: ventilated, NOT perfused</text>
+<text x="30" y="190" fill="#c084fc">Physiologic = anatomic + alveolar</text>
+<text x="30" y="282" fill="#ffd54f" font-size="14">Bohr: VD/VT = (PaCO₂ − PECO₂) / PaCO₂</text>
+</svg></div>
+<p class="baby">🧸 Dead space is the hallway of your house: every guest (breath) has to walk through it, but the party (gas exchange) only happens in the living room (alveoli). A blocked-off room with no food delivery (no blood flow) is also wasted space: people go in but nothing gets swapped.</p>
+<table><tr><th>Type</th><th>What</th><th>Size</th></tr>
+<tr><td>Anatomic</td><td>Conducting zone (nose to terminal bronchioles)</td><td>~150 mL (~1/3 VT), 150-lb person</td></tr>
+<tr><td>Alveolar</td><td>Ventilated, not perfused (V/Q mismatch, e.g., PE)</td><td>~0 normally</td></tr>
+<tr><td>Physiologic</td><td>Anatomic + alveolar; VD/VT = wasted fraction</td><td>Can exceed anatomic in disease (COPD/emphysema)</td></tr></table>
+<p class="hook">🪝 Christian Bohr (Danish). "Bohr = Breath wasted": (arterial − expired)/arterial. Expired CO₂ is diluted by dead-space air, so the bigger the gap, the more dead space. ↑ dead space → ↑ PaCO₂.</p>
+<p class="star">⭐ Stem: PaCO₂ 40, PECO₂ 30 → VD/VT = 10/40 = 0.25. "Ventilated but not perfused alveoli" → physiologic (alveolar) dead space. COPD → ↑ dead-space ventilation.</p>
+</section>
+
+<section class="card">
+<h2>7. Minute ventilation vs alveolar ventilation</h2>
+<p class="src">Part I slides p.11–12, p.41; Essential notes p.2</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<path d="M90 60 V250 H600" stroke="#eef0f4" stroke-width="2" fill="none"/>
+<text x="40" y="160" text-anchor="middle" transform="rotate(-90 40 160)">mL / min</text>
+<text x="84" y="254" text-anchor="end">0</text><text x="84" y="74" text-anchor="end">6000</text>
+<rect x="130" y="124" width="90" height="126" fill="#4fc3f7"/><rect x="130" y="70" width="90" height="54" fill="#ff7a59"/>
+<rect x="290" y="178" width="90" height="72" fill="#4fc3f7"/><rect x="290" y="70" width="90" height="108" fill="#ff7a59"/>
+<rect x="450" y="97" width="90" height="153" fill="#4fc3f7"/><rect x="450" y="70" width="90" height="27" fill="#ff7a59"/>
+<text x="175" y="190" text-anchor="middle">4200</text><text x="335" y="218" text-anchor="middle">2400</text><text x="495" y="175" text-anchor="middle">5100</text>
+<text x="175" y="270" text-anchor="middle">Normal</text><text x="175" y="286" text-anchor="middle">500 × 12</text>
+<text x="335" y="270" text-anchor="middle">Fast + shallow</text><text x="335" y="286" text-anchor="middle">250 × 24</text>
+<text x="495" y="270" text-anchor="middle">Slow + deep</text><text x="495" y="286" text-anchor="middle">1000 × 6</text>
+<rect x="130" y="26" width="14" height="14" fill="#ff7a59"/><text x="150" y="38">dead-space (150 × RR)</text>
+<rect x="330" y="26" width="14" height="14" fill="#4fc3f7"/><text x="350" y="38">alveolar ventilation (VA)</text>
+<text x="600" y="60" text-anchor="end" fill="#ffd54f">all = 6000 mL/min total</text>
+</svg></div>
+<p class="baby">🧸 Every breath pays a 150-mL "hallway tax". Many tiny breaths pay the tax over and over, so little fresh air reaches the alveoli even though the total air moved is the same. Big slow breaths are the most efficient.</p>
+<table><tr><th>Term</th><th>Formula</th><th>Example</th></tr>
+<tr><td>Minute volume (MV)</td><td>VT × RR</td><td>500 × 15 = 7.5 L/min (slide)</td></tr>
+<tr><td>Alveolar ventilation (VA)</td><td>(VT − VD) × RR</td><td>(500 − 150) × 12 = 4200 mL/min</td></tr>
+<tr><td>Hypoventilation</td><td>↓ VA</td><td>PaCO₂ &gt; 45 (hypercapnia)</td></tr>
+<tr><td>Hyperventilation</td><td>↑ VA</td><td>PaCO₂ &lt; 35 (hypocapnia)</td></tr></table>
+<p class="hook">🪝 <i>-pnea</i> (Greek <i>pnoē</i> = breath): tachy- fast (&gt;20), brady- slow (&lt;10), hyper- deep+fast, hypo- slow+shallow, a- none, dys- "bad/hard" (subjective). PaCO₂ and ventilation are a SEESAW.</p>
+<p class="star">⭐ Stem: "VT 500, dead space 150, RR 12 → VA?" → 4200 mL/min. "Which pattern gives lowest VA at the same MV?" → rapid shallow. ↑ CO₂ production (exercise) or ↓ VA → ↑ PaCO₂.</p>
+</section>
+
+<section class="card">
+<h2>8. Pressure, resistance, airflow (Poiseuille)</h2>
+<p class="src">Part I slides p.13–14</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<path d="M80 30 V250 H600" stroke="#eef0f4" stroke-width="2" fill="none"/>
+<text x="340" y="280" text-anchor="middle">Airway generation (trachea → terminal bronchioles)</text>
+<text x="35" y="140" text-anchor="middle" transform="rotate(-90 35 140)">Resistance</text>
+<path d="M80 180 C130 150 160 60 184 60 C230 60 300 220 600 245" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<circle cx="184" cy="60" r="6" fill="#ffd54f"/><text x="194" y="52" fill="#ffd54f">PEAK: medium-sized bronchi</text>
+<text x="420" y="225" font-size="13">tiny airways: huge number in PARALLEL → low total R</text>
+<text x="80" y="270" font-size="13">trachea</text>
+<rect x="360" y="70" width="250" height="88" rx="8" fill="none" stroke="#4fc3f7" stroke-width="2"/>
+<text x="372" y="94" fill="#4fc3f7">Q = ΔP / R</text>
+<text x="372" y="118" fill="#4fc3f7">R = 8ηl / πr⁴</text>
+<text x="372" y="144">r ÷ 2 → R × 16, flow ÷ 16</text>
+</svg></div>
+<p class="baby">🧸 Drinking a milkshake: a thick shake (high viscosity) or a skinny straw (small radius) makes it way harder, and halving the straw width is 16× worse. But 1000 skinny straws side by side are easy, which is why the highest resistance is in the medium bronchi, not the tiniest twigs.</p>
+<table><tr><th>Change</th><th>Effect on R</th></tr>
+<tr><td>↓ radius (bronchoconstriction, mucus)</td><td>↑↑ (4th power)</td></tr>
+<tr><td>↑ lung volume (radial traction pulls airways open)</td><td>↓ R</td></tr>
+<tr><td>↓ lung volume</td><td>↑ R, ↑ collapse tendency</td></tr>
+<tr><td>↑ gas density/viscosity (deep-sea diving)</td><td>↑ R</td></tr>
+<tr><td>Helium (low density)</td><td>↓ R</td></tr></table>
+<p class="hook">🪝 Poiseuille (French physician). "Radius to the fourth = Resistance's boss." η (eta) = viscosity, from Latin <i>viscum</i> = birdlime (sticky).</p>
+<p class="star">⭐ Stem: "site of highest airway resistance in a healthy adult?" → medium-sized bronchi (NOT smallest airways). "Radius halved → resistance?" → ×16. Heliox → ↓ resistance.</p>
+</section>
+
+<section class="card">
+<h2>9. Autonomic control of the bronchioles</h2>
+<p class="src">Part I slides p.15–16</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="14" fill="#eef0f4">
+<circle cx="160" cy="150" r="80" fill="none" stroke="#2fbf71" stroke-width="10"/>
+<circle cx="160" cy="150" r="60" fill="none" stroke="#4fc3f7" stroke-width="2"/>
+<text x="160" y="145" text-anchor="middle">wide lumen</text><text x="160" y="165" text-anchor="middle">↓ R</text>
+<text x="160" y="40" text-anchor="middle" fill="#2fbf71">Sympathetic → β₂</text>
+<text x="160" y="270" text-anchor="middle" font-size="13">smooth muscle RELAXES = dilation</text>
+<circle cx="470" cy="150" r="80" fill="none" stroke="#ff7a59" stroke-width="30"/>
+<circle cx="470" cy="150" r="22" fill="none" stroke="#4fc3f7" stroke-width="2"/>
+<text x="470" y="155" text-anchor="middle" font-size="13">↑ R</text>
+<text x="470" y="40" text-anchor="middle" fill="#ff7a59">Parasympathetic (vagus) → muscarinic</text>
+<text x="470" y="270" text-anchor="middle" font-size="13">smooth muscle CONTRACTS = constriction</text>
+<text x="320" y="155" text-anchor="middle" font-size="22">⇄</text>
+</svg></div>
+<p class="baby">🧸 Running from a bear (sympathetic), you want the widest air hose possible, so β₂ opens the pipes. Lying on the couch digesting (parasympathetic), the body saves effort and narrows them. Asthma is the couch setting stuck on high, plus irritants squeezing.</p>
+<table><tr><th>Branch</th><th>Receptor</th><th>Effect</th><th>Drugs</th></tr>
+<tr><td>Sympathetic</td><td>β₂ adrenergic</td><td>Bronchodilation, ↓ R</td><td>Albuterol, isoproterenol, epinephrine (asthma rescue)</td></tr>
+<tr><td>Parasympathetic</td><td>Muscarinic (ACh)</td><td>Bronchoconstriction, ↑ R</td><td>Block it with antimuscarinics</td></tr></table>
+<p class="hook">🪝 "β₂ = 2 lungs" (β₁ = 1 heart). "PARA = PARAlyzes the airway into a narrow straw." Albuterol: "ALL BUT terrible" breathing relief.</p>
+<p class="star">⭐ Stem: asthmatic wheezing, give a β₂ agonist → relaxes bronchial smooth muscle → ↑ radius → ↓ resistance. Vagal/cholinergic stimulation → bronchoconstriction.</p>
+</section>
+
+<section class="card">
+<h2>10. Law of Laplace + surfactant</h2>
+<p class="src">Part I slides p.21–25; Part II p.17</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<path d="M80 30 V250 H600" stroke="#eef0f4" stroke-width="2" fill="none"/>
+<text x="340" y="282" text-anchor="middle">Alveolar radius (r) →</text>
+<text x="35" y="140" text-anchor="middle" transform="rotate(-90 35 140)">Collapsing pressure</text>
+<path d="M110 45 Q150 110 200 145 Q300 200 580 225" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<path d="M110 195 Q200 212 300 220 Q440 228 580 232" fill="none" stroke="#2fbf71" stroke-width="3"/>
+<text x="130" y="40" fill="#ff7a59">No surfactant: small alveoli collapse</text>
+<text x="300" y="208" fill="#2fbf71">With surfactant: stable at every size</text>
+<text x="420" y="80" fill="#ffd54f" font-size="16">P = 2T / r</text>
+<text x="420" y="105">↓ r or ↑ T → ↑ collapse</text>
+<text x="420" y="130">surfactant ↓ T most when r small</text>
+<path d="M478 165 H548" stroke="#ff7a59" stroke-width="2"/>
+<circle cx="470" cy="165" r="14" fill="#ff7a59" fill-opacity="0.2" stroke="#ff7a59" stroke-width="2"><animate attributeName="r" dur="5s" repeatCount="indefinite" values="14;3;3;14" keyTimes="0;0.7;0.9;1"/></circle>
+<circle cx="568" cy="165" r="20" fill="#ff7a59" fill-opacity="0.2" stroke="#ff7a59" stroke-width="2"><animate attributeName="r" dur="5s" repeatCount="indefinite" values="20;24;24;20" keyTimes="0;0.7;0.9;1"/></circle>
+<circle r="3" fill="#ffd54f" cy="165" cx="480"><animate attributeName="cx" dur="1.2s" repeatCount="indefinite" values="480;546"/></circle>
+</svg></div>
+<p class="anim">🎞️ What's moving: without surfactant the small alveolus (higher P = 2T/r) empties its air into the big one and collapses.</p>
+<p class="baby">🧸 Blow two soap bubbles joined by a straw: the small one empties into the big one, because a smaller bubble has a higher collapsing pressure. Surfactant is the dish soap that lowers surface tension, especially in shrinking alveoli, so the little ones don't empty into the big ones at the end of expiration.</p>
+<table><tr><th>Surfactant fact</th><th>Detail</th></tr>
+<tr><td>Made by</td><td>Type II alveolar cells (pneumocytes)</td></tr>
+<tr><td>Main lipid</td><td>Dipalmitoyl phosphatidylcholine (DPPC, lecithin) + apoproteins</td></tr>
+<tr><td>How</td><td>Hydrophilic heads in water, hydrophobic tails toward air → ↓ surface tension</td></tr>
+<tr><td>Effects</td><td>↑ compliance, prevents end-expiratory collapse (atelectasis), recruits collapsed airways, ↓ pulmonary edema risk</td></tr></table>
+<p class="hook">🪝 <i>atelēs</i> (incomplete) + <i>ektasis</i> (expansion) = atelectasis. Surfactant = "SURFace ACTive AgeNT". "Type II = Tension Two-down".</p>
+<p class="star">⭐ Stem: "which alveolus has the greatest collapsing pressure without surfactant?" → the smallest one (P = 2T/r). Surfactant → ↓ surface tension → ↑ compliance.</p>
+</section>
+
+<section class="card">
+<h2>11. Neonatal respiratory distress syndrome (NRDS / IRDS)</h2>
+<p class="src">Part II slides p.18; Part I p.24–25</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<path d="M80 30 V260 H600" stroke="#eef0f4" stroke-width="2" fill="none"/>
+<text x="340" y="292" text-anchor="middle">Gestational age (weeks)</text>
+<text x="35" y="145" text-anchor="middle" transform="rotate(-90 35 145)">L/S ratio (amniotic fluid)</text>
+<text x="80" y="276" text-anchor="middle">24</text><text x="272" y="276" text-anchor="middle">30</text><text x="432" y="276" text-anchor="middle">35</text><text x="592" y="276" text-anchor="middle">40</text>
+<path d="M80 155 H600" stroke="#ff7a59" stroke-dasharray="6 5"/><text x="596" y="150" text-anchor="end" fill="#ff7a59">&lt; 1.5 = high NRDS risk</text>
+<path d="M80 120 H600" stroke="#2fbf71" stroke-dasharray="6 5"/><text x="596" y="114" text-anchor="end" fill="#2fbf71">&gt; 2 = mature lungs</text>
+<path d="M80 225 C180 205 260 195 300 180 C360 160 400 135 432 120 C480 98 520 70 592 50" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<path d="M80 30 V260" stroke="#ffd54f" stroke-width="2"/><text x="90" y="44" fill="#ffd54f">surfactant starts ~24 wk</text>
+<path d="M432 30 V260" stroke="#ffd54f" stroke-width="2" stroke-dasharray="4 4"/><text x="440" y="200" fill="#ffd54f">adequate by ~35 wk</text>
+</svg></div>
+<p class="baby">🧸 A preemie's lungs are a box of tiny balloons with no soap in the water. Every exhale, the little balloons stick shut, and every breath the baby has to re-pop them from scratch, so the baby grunts and tires out. Check the "soap meter" (L/S ratio) in the amniotic fluid before birth.</p>
+<table><tr><th>Step</th><th>Consequence</th></tr>
+<tr><td>↓ Surfactant (premature, &lt;35 wk)</td><td>↑ Surface tension</td></tr>
+<tr><td>Small alveoli collapse</td><td>Atelectasis</td></tr>
+<tr><td>Collapsed alveoli can't exchange</td><td>Hypoxemia</td></tr>
+<tr><td>↓ Compliance</td><td>↑ Work of breathing (restrictive pattern)</td></tr></table>
+<p class="hook">🪝 Lecithin = Greek <i>lekithos</i>, egg yolk. "L over S, 2 is the test": L/S &gt; 2 mature, &lt; 1.5 danger.</p>
+<p class="star">⭐ Stem: baby born at 28 weeks, grunting, retractions, L/S 1.2 → surfactant deficiency → atelectasis, ↓ compliance, hypoxemia. IRDS is listed as a RESTRICTIVE disease.</p>
+</section>
+
+<section class="card">
+<h2>12. Compliance: P-V curves, hysteresis, chest wall</h2>
+<p class="src">Part I slides p.26–33, p.55, p.60</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<path d="M80 30 V250 H600" stroke="#eef0f4" stroke-width="2" fill="none"/>
+<text x="340" y="282" text-anchor="middle">Transpulmonary pressure (cm H₂O)</text>
+<text x="35" y="140" text-anchor="middle" transform="rotate(-90 35 140)">Lung volume</text>
+<path d="M80 250 C110 120 150 60 280 45" fill="none" stroke="#c084fc" stroke-width="3"/>
+<path d="M80 250 C160 170 250 100 480 75" fill="none" stroke="#2fbf71" stroke-width="3"/>
+<path d="M80 250 C220 225 380 190 580 170" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<text x="290" y="45" fill="#c084fc">Emphysema: steep = ↑C (up + left)</text>
+<text x="420" y="65" fill="#2fbf71">Normal</text>
+<text x="420" y="160" fill="#ff7a59">Fibrosis: flat = ↓C (down + right)</text>
+<text x="380" y="215" fill="#ffd54f" font-size="15">C = ΔV / ΔP  (slope)</text>
+<text x="380" y="235">normal both lungs ≈ 200 mL / cm H₂O</text>
+<line x1="80" y1="40" x2="80" y2="250" stroke="#ffd54f" stroke-width="1.5" stroke-dasharray="4 4"><animate attributeName="x1" dur="5s" repeatCount="indefinite" values="80;85;90;95;100;105;110;115;120;125;130;135;140;145;150;155;160;165;170;175;180;185;190;195;200;205;210;215;220;225;230;235;240;245;250;255;260;265;270;275;280"/><animate attributeName="x2" dur="5s" repeatCount="indefinite" values="80;85;90;95;100;105;110;115;120;125;130;135;140;145;150;155;160;165;170;175;180;185;190;195;200;205;210;215;220;225;230;235;240;245;250;255;260;265;270;275;280"/></line>
+<circle r="6" fill="#c084fc" cx="80" cy="250"><animate attributeName="cx" dur="5s" repeatCount="indefinite" values="80;85;90;95;100;105;110;115;120;125;130;135;140;145;150;155;160;165;170;175;180;185;190;195;200;205;210;215;220;225;230;235;240;245;250;255;260;265;270;275;280"/><animate attributeName="cy" dur="5s" repeatCount="indefinite" values="250.0;229.2;210.5;194.5;179.4;166.7;155.3;144.6;135.6;127.2;120.3;113.1;107.4;101.9;96.7;92.2;87.9;84.2;80.6;77.3;74.0;71.3;68.7;66.6;64.2;62.2;60.4;58.6;56.9;55.5;54.2;52.8;51.6;50.5;49.6;48.7;47.7;47.0;46.2;45.6;45.0"/></circle>
+<circle r="6" fill="#2fbf71" cx="80" cy="250"><animate attributeName="cx" dur="5s" repeatCount="indefinite" values="80;85;90;95;100;105;110;115;120;125;130;135;140;145;150;155;160;165;170;175;180;185;190;195;200;205;210;215;220;225;230;235;240;245;250;255;260;265;270;275;280"/><animate attributeName="cy" dur="5s" repeatCount="indefinite" values="250.0;245.2;239.9;235.1;230.4;225.8;221.1;216.5;212.5;208.0;203.5;199.6;195.7;191.3;187.5;183.8;180.6;176.9;173.2;170.1;166.6;163.5;160.5;157.6;154.6;151.7;148.9;146.5;143.7;141.4;138.7;136.4;134.2;132.0;129.9;127.7;125.6;123.5;121.5;119.9;117.9"/></circle>
+<circle r="6" fill="#ff7a59" cx="80" cy="250"><animate attributeName="cx" dur="5s" repeatCount="indefinite" values="80;85;90;95;100;105;110;115;120;125;130;135;140;145;150;155;160;165;170;175;180;185;190;195;200;205;210;215;220;225;230;235;240;245;250;255;260;265;270;275;280"/><animate attributeName="cy" dur="5s" repeatCount="indefinite" values="250.0;249.1;248.3;247.3;246.4;245.4;244.6;243.6;242.6;241.8;240.8;240.0;239.0;238.0;237.1;236.1;235.3;234.2;233.4;232.3;231.5;230.6;229.6;228.7;227.6;226.8;225.9;224.8;224.0;223.1;222.0;221.1;220.3;219.4;218.3;217.5;216.6;215.7;214.8;214.0;212.9"/></circle>
+</svg></div>
+<p class="anim">🎞️ What's moving: the same rising pressure (yellow line) inflates each lung: emphysema dot shoots up, fibrosis dot barely rises.</p>
+<p class="baby">🧸 Compliance = how stretchy. A worn-out old balloon (emphysema) inflates with a tiny puff but has no snap-back. A thick rubber dish glove (fibrosis) takes a huge puff to inflate and snaps back hard. Compliance and elastic recoil are opposites.</p>
+<table><tr><th>Thing</th><th>Compliance</th><th>Why</th></tr>
+<tr><td>Emphysema</td><td>↑</td><td>Elastin destroyed → floppy, ↓ recoil</td></tr>
+<tr><td>Fibrosis, edema, pulmonary congestion, older age</td><td>↓</td><td>Collagen scar / fluid → stiff, ↑ elastance</td></tr>
+<tr><td>Surfactant ↑</td><td>↑</td><td>↓ surface tension</td></tr>
+<tr><td>Hysteresis</td><td>Inflation and deflation curves differ</td><td>Surfactant density changes as area changes; deflation limb sits higher</td></tr>
+<tr><td>Chest wall (obesity, rib fracture, ascites)</td><td>↓ chest-wall compliance</td><td>Weight/spasm/pressure resists expansion</td></tr></table>
+<p class="hook">🪝 <i>complere</i> (Latin) = to fill up / yield; <i>hysteresis</i> (Greek) = "lagging behind". "COMPLIANCE = COMPLIANT kid, does whatever you push"; ELASTANCE = 1/C.</p>
+<p class="star">⭐ App/practice Q3 (asbestos worker, ↓TLC, ↓FVC, ↑ FEV₁/FVC) → ↓ compliance + ↑ elastic recoil. Emphysema → ↑ compliance + ↓ recoil. Note: lung and chest wall alone have about equal compliance; together they are harder to expand (combined system compliance is LOWER than either alone; slide wording says "greater" but means harder to expand).</p>
+</section>
+
+<section class="card">
+<h2>13. Spirometry: lung volumes &amp; capacities</h2>
+<p class="src">Part I slides p.34–41; App Q1 table</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<path d="M75 270 H440" stroke="#eef0f4" opacity="0.5"/>
+<path d="M75 190 Q90 172 105 172 Q120 172 135 190 Q150 172 165 172 Q180 172 195 190 Q210 172 225 172 Q240 172 255 190 L300 67 L370 228 L400 190 Q415 172 430 172" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<path d="M75 228 H440" stroke="#ff7a59" stroke-dasharray="5 4"/><text x="90" y="250" fill="#ff7a59">RV: not measurable by spirometry</text>
+<path d="M75 67 H440 M75 190 H440" stroke="#eef0f4" stroke-dasharray="2 5" opacity="0.6"/>
+<path d="M455 67 V172 M455 172 V190 M455 190 V228 M455 228 V270" stroke="#ffd54f" stroke-width="2"/>
+<path d="M450 67 H460 M450 172 H460 M450 190 H460 M450 228 H460 M450 270 H460" stroke="#ffd54f" stroke-width="2"/>
+<text x="463" y="125">IRV 3000</text><text x="463" y="186">TV 500</text><text x="463" y="214">ERV 1100</text><text x="463" y="254">RV 1200</text>
+<path d="M550 67 V190 M545 67 H555 M545 190 H555 M550 194 V270 M545 194 H555 M545 270 H555" stroke="#2fbf71" stroke-width="2"/>
+<text x="558" y="130" fill="#2fbf71">IC 3500</text><text x="558" y="236" fill="#2fbf71">FRC 2300</text>
+<path d="M45 67 V228 M40 67 H50 M40 228 H50" stroke="#c084fc" stroke-width="2"/>
+<text x="58" y="150" fill="#c084fc" transform="rotate(-90 58 150)" text-anchor="middle">VC 4600</text>
+<path d="M15 67 V270 M10 67 H20 M10 270 H20" stroke="#ff7a59" stroke-width="2"/>
+<text x="30" y="170" fill="#ff7a59" transform="rotate(-90 30 170)" text-anchor="middle">TLC 5800</text>
+<text x="300" y="58" text-anchor="middle">max inspiration</text><text x="370" y="244" text-anchor="middle" font-size="13">max exp</text>
+</svg></div>
+<p class="baby">🧸 Think of the lungs as a glass of water: TV is the sip you take every breath. IRV is extra room above if you gulp; ERV is what you can squeeze out below; RV is the bit stuck at the bottom you can never pour out (so a spirometer, which only sees what goes in and out, can't measure it, or FRC or TLC). Capacities are just two or more volumes added together.</p>
+<table><tr><th>Capacity</th><th>= Volumes</th><th>mL</th></tr>
+<tr><td>IC</td><td>TV + IRV</td><td>3500</td></tr>
+<tr><td>FRC</td><td>ERV + RV (lung vs chest wall balance point; "marker" of compliance)</td><td>2300</td></tr>
+<tr><td>VC</td><td>IRV + TV + ERV (↓ with age; ↑ size, male, fitness)</td><td>4600</td></tr>
+<tr><td>TLC</td><td>All four</td><td>5800</td></tr></table>
+<p class="hook">🪝 <i>spirare</i> = to breathe + <i>metron</i> = measure. "CAPacities are COMBOs." Numbers 500-3000-1100-1200 → "5-3-11-12". RV/FRC/TLC need helium dilution, N₂ washout, or body plethysmography.</p>
+<p class="star">⭐ Stem: "which cannot be measured by simple spirometry?" → RV (and FRC, TLC). "Volume left after a normal quiet exhale?" → FRC = RV + ERV.</p>
+</section>
+
+<section class="card">
+<h2>14. FEV₁/FVC and peak flow: obstructive vs restrictive</h2>
+<p class="src">Part I slides p.39–44</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<path d="M80 40 V260 H580" stroke="#eef0f4" stroke-width="2" fill="none"/>
+<text x="330" y="290" text-anchor="middle">Time of forced exhalation (s)</text>
+<text x="35" y="150" text-anchor="middle" transform="rotate(-90 35 150)">Volume exhaled (L)</text>
+<path d="M160 40 V260" stroke="#ffd54f" stroke-dasharray="5 4"/><text x="164" y="276" fill="#ffd54f">1 s</text>
+<path d="M80 260 C110 130 140 95 200 82 L560 70" fill="none" stroke="#2fbf71" stroke-width="3"/>
+<path d="M80 260 C140 215 260 160 560 142" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<path d="M80 260 C100 170 130 152 200 146 L560 142" fill="none" stroke="#c084fc" stroke-width="3" stroke-dasharray="8 4"/>
+<text x="400" y="62" fill="#2fbf71">Normal: 4.0/5.0 = 80%</text>
+<text x="330" y="190" fill="#ff7a59">Obstructive: 1.3/3.1 ≈ 42% (slow leak)</text>
+<text x="330" y="128" fill="#c084fc">Restrictive: 2.8/3.1 ≈ 90% (small but fast)</text>
+</svg></div>
+<p class="baby">🧸 Obstructive = a full balloon with a pinched neck: lots of air inside, but it dribbles out slowly, so the first-second gulp (FEV₁) is tiny compared with the total. Restrictive = a tiny stiff balloon: not much air, but what's there whooshes out fast, so the ratio is normal or high.</p>
+<table><tr><th></th><th>Obstructive</th><th>Restrictive</th></tr>
+<tr><td>Examples</td><td>Emphysema, chronic bronchitis, asthma, bronchiectasis</td><td>Fibrosis, IRDS, pneumothorax, weak muscles, obesity/chest wall</td></tr>
+<tr><td>FEV₁ / FVC</td><td>↓ / ↓</td><td>↓ / ↓</td></tr>
+<tr><td>FEV₁/FVC ratio</td><td>↓ (&lt; 0.8)</td><td>Normal or ↑ (≥ 0.8)</td></tr>
+<tr><td>FRC, RV, TLC</td><td>↑ (air trapping)</td><td>↓</td></tr>
+<tr><td>Peak expiratory flow</td><td>↓ (monitor asthma with a peak flow meter)</td><td>↓</td></tr></table>
+<p class="hook">🪝 "Obstructive = Out is hard → ratio drops." "Restrictive = Room is small → ratio stays." FEV₁ is the bronchodilator-response test.</p>
+<p class="star">⭐ Part I practice Q2: 42-year smoker, FEV₁/FVC 0.56, ↑TLC → COPD. Asbestos/fibrosis: ↓TLC, ↓FVC, ↑ ratio → restrictive. KEY: ratio decides obstructive vs restrictive; TLC confirms.</p>
+</section>
+
+<section class="card">
+<h2>15. Flow-volume loops</h2>
+<p class="src">Part I slides p.45–50</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<path d="M40 170 H620" stroke="#eef0f4" stroke-width="2"/><path d="M40 30 V290" stroke="#eef0f4" stroke-width="2"/>
+<text x="46" y="44">+ Flow out (expiration)</text><text x="46" y="286">− Flow in (inspiration)</text>
+<text x="615" y="190" text-anchor="end">Volume → (TLC on left, RV on right)</text>
+<path d="M200 170 Q205 60 230 58 L536 170 C520 280 220 280 200 170" fill="none" stroke="#2fbf71" stroke-width="3"/>
+<path d="M95 170 Q100 112 120 114 Q170 168 375 170 C360 245 110 245 95 170" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<path d="M340 170 Q342 88 355 86 Q470 110 564 170 C555 265 350 265 340 170" fill="none" stroke="#c084fc" stroke-width="3" stroke-dasharray="8 4"/>
+<text x="240" y="52" fill="#2fbf71">Normal: PEF peak, straight descent</text>
+<text x="50" y="84" fill="#ff7a59">Obstructive: scooped (concave),</text>
+<text x="128" y="138" fill="#ff7a59">shifted LEFT (big TLC/RV)</text>
+<text x="400" y="80" fill="#c084fc">Restrictive: narrow + tall-ish,</text><text x="400" y="96" fill="#c084fc">shifted RIGHT (small TLC)</text>
+<circle r="6" fill="#2fbf71"><animateMotion dur="6s" repeatCount="indefinite" path="M200 170 Q205 60 230 58 L536 170 C520 280 220 280 200 170"/></circle>
+<circle r="6" fill="#ff7a59"><animateMotion dur="6s" repeatCount="indefinite" path="M95 170 Q100 112 120 114 Q170 168 375 170 C360 245 110 245 95 170"/></circle>
+<circle r="6" fill="#c084fc"><animateMotion dur="6s" repeatCount="indefinite" path="M340 170 Q342 88 355 86 Q470 110 564 170 C555 265 350 265 340 170"/></circle>
+</svg></div>
+<p class="anim">🎞️ What's moving: each dot traces its loop: a forced blow out from TLC (top half, left→right) then a breath back in (bottom half).</p>
+<p class="baby">🧸 The loop is a drawing of one huge breath: the top half is the blast out, the bottom half is the suck in. Obstructive looks like someone took a scoop out of the top (air trickles out as small airways collapse) and the whole loop slides toward bigger volumes (trapped air). Restrictive is a shrunken, narrow loop slid toward small volumes.</p>
+<table><tr><th>Feature</th><th>Obstructive (COPD/asthma)</th><th>Restrictive (fibrosis)</th></tr>
+<tr><td>Expiratory limb</td><td>Concave "scooped"</td><td>Convex, narrow</td></tr>
+<tr><td>Loop position</td><td>Shifted to high volumes (↑TLC, ↑RV)</td><td>Shifted to low volumes (↓TLC, ↓RV)</td></tr>
+<tr><td>Peak flow</td><td>↓</td><td>↓</td></tr>
+<tr><td>vs spirogram</td><td colspan="2">Spirogram = volume vs time; loop = flow (L/s) vs volume (L)</td></tr></table>
+<p class="hook">🪝 "Obstructive = Overinflated + scOOped." "Restrictive = Reduced + Right." The descent after PEF is effort-independent because small airways compress.</p>
+<p class="star">⭐ Stem: picture of a loop with a concave expiratory limb starting at high volume → obstructive (emphysema/COPD). Small narrow loop at low volumes → restrictive (pulmonary fibrosis).</p>
+</section>
+
+<section class="card">
+<h2>16. Forced expiration: healthy vs emphysema (dynamic compression)</h2>
+<p class="src">Part II slides p.15–16; App Q2 clinical correlation</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<text x="160" y="22" text-anchor="middle" fill="#2fbf71" font-size="15">Healthy</text>
+<rect x="15" y="35" width="290" height="200" rx="20" fill="none" stroke="#c084fc" stroke-width="2"/>
+<text x="160" y="226" text-anchor="middle" fill="#c084fc">pleural +20</text>
+<circle cx="90" cy="130" r="55" fill="none" stroke="#2fbf71" stroke-width="3"><animate attributeName="r" dur="5s" repeatCount="indefinite" values="55;47;47;55" keyTimes="0;0.4;0.9;1"/></circle><text x="90" y="126" text-anchor="middle">alveoli</text><text x="90" y="146" text-anchor="middle">+35</text>
+<path d="M145 115 H300 M145 145 H300" stroke="#2fbf71" stroke-width="3"/><text x="225" y="136" text-anchor="middle">airway +25</text>
+<text x="160" y="258" text-anchor="middle">airway 25−20 = +5 ✓ open</text><text x="160" y="278" text-anchor="middle">alveoli 35−20 = +15 ✓ open</text>
+<text x="480" y="22" text-anchor="middle" fill="#ff7a59" font-size="15">Emphysema (↓ recoil)</text>
+<rect x="335" y="35" width="290" height="200" rx="20" fill="none" stroke="#c084fc" stroke-width="2"/>
+<text x="480" y="226" text-anchor="middle" fill="#c084fc">pleural +20</text>
+<circle cx="410" cy="130" r="55" fill="none" stroke="#ffd54f" stroke-width="3"/><text x="410" y="126" text-anchor="middle">alveoli</text><text x="410" y="146" text-anchor="middle">+25</text>
+<path d="M465 115 Q540 128 620 128 M465 145 Q540 132 620 132" stroke="#ff7a59" stroke-width="3" fill="none"><animate attributeName="d" dur="5s" repeatCount="indefinite" values="M465 115 Q540 115 620 115 M465 145 Q540 145 620 145;M465 115 Q540 128 620 128 M465 145 Q540 132 620 132;M465 115 Q540 128 620 128 M465 145 Q540 132 620 132;M465 115 Q540 115 620 115 M465 145 Q540 145 620 145" keyTimes="0;0.4;0.9;1" calcMode="spline" keySplines="0.4 0 0.6 1;0 0 1 1;0.4 0 0.6 1"/></path>
+<text x="545" y="105" text-anchor="middle">airway +15</text>
+<text x="545" y="170" text-anchor="middle" fill="#ff7a59">COLLAPSES<animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="0.25;1;1;0.25" keyTimes="0;0.4;0.9;1"/></text>
+<text x="480" y="258" text-anchor="middle">airway 15−20 = −5 ✗ collapse</text><text x="480" y="278" text-anchor="middle">alveoli 25−20 = +5 still open</text>
+<g fill="#4fc3f7"><circle r="4"><animateMotion dur="1.5s" repeatCount="indefinite" path="M110 130 H300"/></circle><circle r="4"><animateMotion dur="1.5s" begin="0.75s" repeatCount="indefinite" path="M110 130 H300"/></circle></g>
+<circle r="4" fill="#4fc3f7" cy="130" cx="430"><animate attributeName="cx" dur="5s" repeatCount="indefinite" values="430;520;520;430" keyTimes="0;0.4;0.9;1"/><animate attributeName="opacity" dur="5s" repeatCount="indefinite" values="1;1;0.3;0" keyTimes="0;0.4;0.9;1"/></circle>
+</svg></div>
+<p class="anim">🎞️ What's moving: healthy airway stays open and air streams out; in emphysema the airway pinches shut as pleural P exceeds airway P, trapping air in the alveoli.</p>
+<p class="baby">🧸 Squeeze a juice box hard: the juice shoots out because the pressure inside the box beats the squeeze on the straw. In emphysema the box lost its own springiness, so the inside pressure is lower, and your squeezing hand flattens the straw before the juice gets out. Pursed-lip breathing is like pinching the straw tip so pressure backs up inside the straw and holds it open.</p>
+<table><tr><th>Idea</th><th>Detail</th></tr>
+<tr><td>Forced exp numbers (healthy)</td><td>Pleural +20, airway +25, alveolar +35</td></tr>
+<tr><td>Alveolar P</td><td>= pleural P + elastic recoil P; ↓ recoil (emphysema) → ↓ alveolar &amp; airway P</td></tr>
+<tr><td>Equal pressure point</td><td>Where airway P = pleural P; downstream (toward mouth) airways can be compressed</td></tr>
+<tr><td>Emphysema</td><td>Loss of recoil + radial traction → EPP moves into small, non-cartilaginous airways → air trapping</td></tr>
+<tr><td>Fix</td><td>Pursed-lip breathing raises airway P → keeps transmural P positive</td></tr></table>
+<p class="hook">🪝 "Pursed lips = PEEP you make yourself." "Floppy lung, flat tube."</p>
+<p class="star">⭐ Stem: emphysema patient exhales through pursed lips. Why? → ↑ airway pressure keeps airway transmural pressure positive, preventing dynamic airway collapse. Alveoli stay open (+5) but large airways collapse (negative).</p>
+</section>
+
+<section class="card">
+<h2>17. Pneumothorax</h2>
+<p class="src">Part I slides p.51–53; App Q3</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<text x="150" y="22" text-anchor="middle" fill="#2fbf71" font-size="15">Normal</text>
+<rect x="30" y="35" width="240" height="210" rx="35" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<ellipse cx="150" cy="140" rx="105" ry="92" fill="none" stroke="#ff7a59" stroke-width="3"/>
+<text x="150" y="136" text-anchor="middle">lung held open</text><text x="150" y="156" text-anchor="middle">P<tspan font-size="11">ip</tspan> −5, PTP +5</text>
+<text x="470" y="22" text-anchor="middle" fill="#ff7a59" font-size="15">Pneumothorax</text>
+<rect x="340" y="30" width="270" height="225" rx="38" fill="none" stroke="#4fc3f7" stroke-width="3"><animate attributeName="width" dur="6s" repeatCount="indefinite" values="255;255;270;270;255" keyTimes="0;0.15;0.6;0.9;1"/><animate attributeName="x" dur="6s" repeatCount="indefinite" values="347;347;340;340;347" keyTimes="0;0.15;0.6;0.9;1"/><animate attributeName="height" dur="6s" repeatCount="indefinite" values="215;215;225;225;215" keyTimes="0;0.15;0.6;0.9;1"/><animate attributeName="y" dur="6s" repeatCount="indefinite" values="35;35;30;30;35" keyTimes="0;0.15;0.6;0.9;1"/></rect>
+<ellipse cx="420" cy="140" rx="45" ry="45" fill="none" stroke="#ff7a59" stroke-width="3"><animate attributeName="cx" dur="6s" repeatCount="indefinite" values="470;470;420;420;470" keyTimes="0;0.15;0.6;0.9;1"/><animate attributeName="rx" dur="6s" repeatCount="indefinite" values="100;100;45;45;100" keyTimes="0;0.15;0.6;0.9;1"/><animate attributeName="ry" dur="6s" repeatCount="indefinite" values="90;90;45;45;90" keyTimes="0;0.15;0.6;0.9;1"/></ellipse>
+<text x="420" y="145" text-anchor="middle">collapsed</text>
+<g><animate attributeName="opacity" dur="6s" repeatCount="indefinite" values="0;0;1;1;0" keyTimes="0;0.15;0.6;0.9;1"/><text x="530" y="110" text-anchor="middle" fill="#ffd54f">AIR</text><text x="530" y="130" text-anchor="middle">P<tspan font-size="11">ip</tspan> = 0</text></g>
+<path d="M610 140 H635" stroke="#4fc3f7" stroke-width="3"/><path d="M627 133 L637 140 L627 147" fill="none" stroke="#4fc3f7" stroke-width="3"/>
+<text x="470" y="275" text-anchor="middle">lung recoils IN, chest wall springs OUT</text>
+<text x="150" y="275" text-anchor="middle">PTP = 0 − 0 = 0 → collapse</text>
+</svg></div>
+<p class="anim">🎞️ What's moving: air enters the pleural space, Pip rises to 0, and the lung recoils inward while the chest wall springs outward.</p>
+<p class="baby">🧸 Remember the balloon glued inside a springy box by suction? Poke a hole in the box and air rushes into the gap: the suction is gone, so the balloon shrivels and the box springs open. That's a pneumothorax: one-sided sudden sharp pain and breathlessness.</p>
+<table><tr><th>Item</th><th>Detail</th></tr>
+<tr><td>Causes</td><td>Trauma (stab wound), spontaneous alveolar rupture, surgery, COPD/asthma/TB</td></tr>
+<tr><td>Physiology</td><td>P<sub>ip</sub> rises to 0 (atmospheric) → lung collapses, chest wall expands, PTP ↓ to ~0</td></tr>
+<tr><td>Danger</td><td>Compression of great vessels → ↓ venous return → ↓ CO → obstructive shock</td></tr>
+<tr><td>Dx / PFTs</td><td>CXR, CT, ultrasound; ↓TLC, ↓FRC, ↓VC, ratio normal/↑ (restrictive)</td></tr></table>
+<p class="hook">🪝 <i>pneuma</i> = air + <i>thorax</i> = chest: "air in the chest (outside the lung)". "Hole in the box, lung drops, wall pops."</p>
+<p class="star">⭐ Stem: stab wound, sudden unilateral pleuritic pain → intrapleural pressure becomes 0 (= atmospheric), lung recoil collapses lung, chest wall springs out. App Q3: pleural held at 0 + PEEP +5 → alveolar +5, airway +5, PTP +5 restores expansion.</p>
+</section>
+
+<section class="card">
+<h2>18. Emphysema vs pulmonary fibrosis</h2>
+<p class="src">Part I slides p.54–61; Essential notes p.3</p>
+<div class="fig"><svg viewBox="0 0 640 300" font-family="sans-serif" font-size="13" fill="#eef0f4">
+<text x="160" y="24" text-anchor="middle" fill="#c084fc" font-size="15">Emphysema</text>
+<circle cx="100" cy="110" r="55" fill="none" stroke="#c084fc" stroke-width="2"/>
+<circle cx="215" cy="100" r="45" fill="none" stroke="#c084fc" stroke-width="2"/>
+<circle cx="170" cy="185" r="40" fill="none" stroke="#c084fc" stroke-width="2"/>
+<text x="160" y="250" text-anchor="middle">walls destroyed → big air sacs (bullae)</text>
+<text x="160" y="270" text-anchor="middle">↓ surface area, ↑ compliance, air trapping</text>
+<text x="480" y="24" text-anchor="middle" fill="#ff7a59" font-size="15">Pulmonary fibrosis</text>
+<g fill="none" stroke="#ff7a59" stroke-width="7">
+<circle cx="400" cy="80" r="18"/><circle cx="450" cy="80" r="18"/><circle cx="500" cy="80" r="18"/><circle cx="550" cy="80" r="18"/>
+<circle cx="400" cy="135" r="18"/><circle cx="450" cy="135" r="18"/><circle cx="500" cy="135" r="18"/><circle cx="550" cy="135" r="18"/>
+<circle cx="400" cy="190" r="18"/><circle cx="450" cy="190" r="18"/><circle cx="500" cy="190" r="18"/><circle cx="550" cy="190" r="18"/></g>
+<text x="480" y="250" text-anchor="middle">thick scarred walls → small stiff lung</text>
+<text x="480" y="270" text-anchor="middle">↓ compliance, ↑ recoil, ↓ diffusion</text>
+</svg></div>
+<p class="baby">🧸 Emphysema is an old sponge that's been torn into a few big holes: it's floppy and holds lots of air but has little surface to work with, and it can't squeeze itself empty. Fibrosis is a sponge dipped in glue and dried: tiny, stiff, hard to inflate, and gas has to push through thick walls.</p>
+<table><tr><th></th><th>Emphysema (obstructive)</th><th>Pulmonary fibrosis (restrictive)</th></tr>
+<tr><td>Causes</td><td>Smoking, α-1 antitrypsin deficiency, pollution</td><td>Asbestos, silica, coal, TB, COVID, SLE, sarcoid, radiation, hypersensitivity pneumonitis</td></tr>
+<tr><td>Compliance / recoil</td><td>↑ / ↓ (P-V up-left)</td><td>↓ / ↑ (P-V down-right)</td></tr>
+<tr><td>Signs</td><td>Barrel chest, wheeze, ↓ breath sounds; ↑ dead space, CO₂ retention (resp. acidosis)</td><td>Dry cough, clubbing, fine end-inspiratory crackles at bases, weight loss</td></tr>
+<tr><td>CXR</td><td>Hyperinflated, flat low diaphragm, hyperlucent, ↑ AP diameter, ↓ vascular markings</td><td>Reticular (net-like) markings at bases, volume loss</td></tr>
+<tr><td>Spirometry</td><td>↓ ratio, ↑ TLC/RV/FRC</td><td>Ratio normal/↑, ↓ TLC/RV/FRC; complications: pulm HTN, PTX</td></tr></table>
+<p class="hook">🪝 <i>emphysan</i> (Greek) = to inflate; <i>fibra</i> (Latin) = fiber. Breath sounds: wheeze = narrow airway (expiratory); crackles (rales) = alveoli popping open (fibrosis, edema, atelectasis); rhonchi = mucus (bronchitis/COPD); stridor = upper-airway emergency (inspiratory).</p>
+<p class="star">⭐ Stem: asbestos worker, dry cough, fine bibasilar end-inspiratory crackles, ↓TLC, ↑ FEV₁/FVC → fibrosis → ↓ compliance, ↑ elastic recoil (answer B). Smoker, barrel chest, ratio 0.56, ↑TLC → COPD/emphysema.</p>
+</section>
+
+<section class="card"><h2>⚡ One-page cram</h2>
+<table><tr><th>Fact</th><th>Number / rule</th></tr>
+<tr><td>Normal adult RR</td><td>12–20 /min (eupnea 10–20 in notes); 1 cm H₂O = 0.74 mm Hg</td></tr>
+<tr><td>Diaphragm nerve</td><td>Phrenic, C3–C5; quiet expiration is passive</td></tr>
+<tr><td>Rest (FRC)</td><td>P<sub>ip</sub> −5, P<sub>A</sub> 0, PTP +5</td></tr>
+<tr><td>Mid-inspiration</td><td>P<sub>ip</sub> −6 to −8, P<sub>A</sub> −1</td></tr>
+<tr><td>End-inspiration</td><td>Volume FRC+VT (= RV+ERV+VT), P<sub>ip</sub> −8 (most negative), P<sub>A</sub> 0</td></tr>
+<tr><td>Mid-expiration</td><td>P<sub>ip</sub> −6, P<sub>A</sub> +1</td></tr>
+<tr><td>Transmural / transpulmonary</td><td>Inside − outside = P<sub>A</sub> − P<sub>ip</sub>; + = open, ≤ 0 = collapse</td></tr>
+<tr><td>Forced exp (healthy)</td><td>P<sub>ip</sub> +20, airway +25, alveoli +35 → +5 / +15 both open</td></tr>
+<tr><td>Forced exp (emphysema)</td><td>Airway transmural negative → airway collapse; pursed lips help</td></tr>
+<tr><td>Pneumothorax</td><td>P<sub>ip</sub> → 0, PTP → 0, lung collapses, chest wall springs out; + PEEP 5 → P<sub>A</sub> = airway = +5</td></tr>
+<tr><td>Boyle</td><td>PV = k; inspiration V↑ → P<sub>A</sub> &lt; P<sub>atm</sub></td></tr>
+<tr><td>Anatomic dead space</td><td>~150 mL, nose → terminal bronchioles</td></tr>
+<tr><td>Bohr</td><td>VD/VT = (PaCO₂ − PECO₂)/PaCO₂</td></tr>
+<tr><td>VA</td><td>(VT − VD) × RR = (500−150)×12 = 4200 mL/min; MV = VT × RR</td></tr>
+<tr><td>PaCO₂</td><td>&gt;45 hypoventilation, &lt;35 hyperventilation; varies inversely with ventilation</td></tr>
+<tr><td>Airflow</td><td>Q = ΔP/R; R = 8ηl/πr⁴; r ÷2 → R ×16</td></tr>
+<tr><td>Highest resistance</td><td>Medium-sized bronchi; helium ↓R, diving ↑R, ↑ lung volume ↓R</td></tr>
+<tr><td>ANS</td><td>β₂ (sympathetic) dilates; muscarinic (parasympathetic) constricts</td></tr>
+<tr><td>Laplace</td><td>P = 2T/r; small alveoli collapse first</td></tr>
+<tr><td>Surfactant</td><td>Type II cells, DPPC; ↓T, ↑C, prevents atelectasis; starts 24 wk, adequate 35 wk</td></tr>
+<tr><td>L/S ratio</td><td>&gt; 2 mature; &lt; 1.5 high NRDS risk</td></tr>
+<tr><td>Lung compliance</td><td>≈ 200 mL/cm H₂O; ↑ emphysema, ↓ fibrosis/edema/age/obesity (chest wall)</td></tr>
+<tr><td>Volumes (mL)</td><td>TV 500, IRV 3000, ERV 1100, RV 1200</td></tr>
+<tr><td>Capacities (mL)</td><td>IC 3500, FRC 2300, VC 4600, TLC 5800; RV/FRC/TLC not by spirometry</td></tr>
+<tr><td>FEV₁/FVC</td><td>Normal 0.80–1.0; obstructive ↓ + ↑TLC/RV/FRC; restrictive normal/↑ + ↓TLC/RV/FRC</td></tr>
+<tr><td>Flow-volume loop</td><td>Obstructive = scooped, shifted left (high volume); restrictive = narrow, shifted right</td></tr>
+<tr><td>Hypoxemia not fixed by O₂</td><td>Right-to-left shunt (↑ A–a gradient); low PIO₂ &amp; hypoventilation have normal A–a</td></tr></table>
+</section>

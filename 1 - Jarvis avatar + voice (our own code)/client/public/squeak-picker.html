@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>🐭 Squeak picker</title>
+<style>
+  body { margin: 0; padding: 22px; font: 16px system-ui, sans-serif; background: radial-gradient(ellipse at 50% 30%, #23263a, #12131c 70%); color: #eef; min-height: 100vh; box-sizing: border-box }
+  h1 { margin: 0 0 4px; font-size: 24px } .sub { opacity: .75; margin-bottom: 18px }
+  .card { background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-radius: 16px; padding: 14px 16px; margin: 12px 0; max-width: 720px }
+  .card h2 { margin: 0 0 8px; font-size: 17px } .tag { font-size: 12px; padding: 2px 8px; border-radius: 999px; margin-left: 6px; vertical-align: 2px }
+  .old { background: #7a3b3b } .ours { background: #2f7a4f } .cc0 { background: #2b5fb8 }
+  button { font: 600 15px system-ui; border: 0; border-radius: 12px; padding: 10px 16px; margin: 4px 6px 4px 0; cursor: pointer; background: #2b6cff; color: #fff }
+  button.big { font-size: 18px; padding: 14px 22px } button.alt { background: #3a3f55 }
+  label { display: flex; align-items: center; gap: 10px; margin: 6px 0; font-size: 14px } input[type=range] { flex: 1; max-width: 260px }
+  a { color: #9cc3ff } code { background: rgba(0,0,0,.3); padding: 1px 6px; border-radius: 6px }
+  .row { display: flex; flex-wrap: wrap; align-items: center }
+</style></head><body>
+<h1>🐭 Squeak picker</h1>
+<div class="sub">Hear the old click squeak, then compare free-to-use ones. Tell Jarvis which one you like (or the sliders' numbers).</div>
+
+<div class="card"><h2>The OLD squeak <span class="tag old">Riko's file: personal use only, can't share</span></h2>
+  <button class="big" onclick="playFile('/local-only/old_riko_squeak.wav')">▶ Old squeak</button>
+  <div class="sub" style="margin:6px 0 0">0.23 s long. This is the one to match.</div></div>
+
+<div class="card"><h2>Our squeak, made in code <span class="tag ours">100% ours</span></h2>
+  <div class="row"><button class="big" onclick="codeSqueak()">▶ Our squeak</button>
+  <button class="alt" onclick="playFile('/local-only/old_riko_squeak.wav'); setTimeout(codeSqueak, 500)">▶ Old, then ours</button></div>
+  <label>Pitch <input id="pitch" type="range" min="600" max="2400" value="1325"><span id="pitchV"></span> Hz</label>
+  <label>Length <input id="len" type="range" min="80" max="450" value="190"><span id="lenV"></span> ms</label>
+  <label>Bend (how much it swoops) <input id="bend" type="range" min="10" max="120" value="73"><span id="bendV"></span> %</label>
+  <label>Rubbery (overtone) <input id="rub" type="range" min="0" max="100" value="25"><span id="rubV"></span> %</label>
+  <label>Wave <select id="wave"><option>triangle</option><option>sine</option><option>square</option><option>sawtooth</option></select></label>
+  <button class="alt" onclick="resetSliders()">Reset to current</button></div>
+
+<div class="card"><h2>🦆 Free rubber-duck squeaks <span class="tag cc0">Freesound, CC0: free for anything</span></h2>
+  <div class="sub" style="margin:0 0 6px">These play straight from Freesound (nothing is downloaded). Most are several squeezes in a row: pick one and Jarvis trims out the best single squeak.</div>
+  <div class="row" id="ducks"></div>
+  <div class="sub" style="margin:10px 0 0">For comparison: <button class="alt" onclick="playUrl('https://www.myinstants.com/media/sounds/duck-toy-sound.mp3')">▶ MyInstants duck (no license: PC-only)</button></div></div>
+
+<div class="card"><h2>Free sounds already on the PC <span class="tag cc0">Kenney, CC0: free for anything</span></h2>
+  <div class="row" id="kenney"></div></div>
+
+<div class="card"><h2>Find more free ones <span class="tag cc0">look for "CC0" or "no attribution"</span></h2>
+  <div>• <a href="https://freesound.org/search/?q=squeak+toy&f=license%3A%22Creative+Commons+0%22" target="_blank">Freesound: "squeak toy", CC0 only</a> (needs a free account to download)</div>
+  <div>• <a href="https://freesound.org/search/?q=cute+squeak&f=license%3A%22Creative+Commons+0%22" target="_blank">Freesound: "cute squeak", CC0 only</a></div>
+  <div>• <a href="https://pixabay.com/sound-effects/search/squeak/" target="_blank">Pixabay sound effects: "squeak"</a> (free to use, no credit needed)</div>
+  <div>• <a href="https://kenney.nl/assets/category:Audio" target="_blank">Kenney audio packs</a> (all CC0)</div>
+  <div class="sub" style="margin-top:8px">Found one? Save it to Downloads and tell Jarvis the file name: he'll check its license and put it in.</div></div>
+
+<script>
+const ctx = new (window.AudioContext || window.webkitAudioContext)();
+const cache = {};
+async function playFile(url) {
+  await ctx.resume();
+  if (!cache[url]) cache[url] = await ctx.decodeAudioData(await (await fetch(url)).arrayBuffer());
+  const s = ctx.createBufferSource(); s.buffer = cache[url]; s.connect(ctx.destination); s.start();
+}
+let cur = null;
+function playUrl(url) { try { cur?.pause(); } catch {} cur = new Audio(url); cur.play(); }
+const DUCKS = [
+  ['A', 'Rubber duck toy squeaking', 'panmaterac', 'https://cdn.freesound.org/previews/201/201285_3740507-lq.mp3', 'https://freesound.org/people/panmaterac/sounds/201285/', 7.6],
+  ['B', 'Rubber-Duck Squeezes', 'LamaMakesMusic', 'https://cdn.freesound.org/previews/403/403507_3012788-lq.mp3', 'https://freesound.org/people/LamaMakesMusic/sounds/403507/', 10.6],
+  ['C', 'rubber duck', 'csaszi', 'https://cdn.freesound.org/previews/350/350917_1147184-lq.mp3', 'https://freesound.org/people/csaszi/sounds/350917/', 11.9],
+  ['D', 'Squeaky Toy', 'Qvantor', 'https://cdn.freesound.org/previews/882/882291_19512113-lq.mp3', 'https://freesound.org/people/Qvantor/sounds/882291/', 1.6],
+  ['E', 'Squeaky Toy Squeaks', 'qubodup', 'https://cdn.freesound.org/previews/827/827431_71257-lq.mp3', 'https://freesound.org/people/qubodup/sounds/827431/', 5.7],
+  ['F', 'Rubber Duck Hit', 'connorgrail', 'https://cdn.freesound.org/previews/578/578420_13047739-lq.mp3', 'https://freesound.org/people/connorgrail/sounds/578420/', 34.9],
+  ['G', 'toy squeak', 'Reitanna', 'https://cdn.freesound.org/previews/215/215344_950925-lq.mp3', 'https://freesound.org/people/Reitanna/sounds/215344/', 44.6],
+];
+window.addEventListener('DOMContentLoaded', () => {});
+setTimeout(() => { for (const [k, name, by, mp3, page, dur] of DUCKS) {
+  const wrap = document.createElement('span');
+  wrap.innerHTML = `<button>▶ ${k}: ${name}</button><a href="${page}" target="_blank" style="font-size:12px;margin-right:12px">${by} · ${dur}s</a>`;
+  wrap.querySelector('button').onclick = () => playUrl(mp3); document.getElementById('ducks').append(wrap); } }, 0);
+const $ = (id) => document.getElementById(id);
+const DEF = { pitch: 1325, len: 190, bend: 73, rub: 25, wave: 'triangle' };
+for (const k of ['pitch', 'len', 'bend', 'rub']) { const show = () => ($(k + 'V').textContent = $(k).value); $(k).oninput = show; show(); }
+function resetSliders() { for (const k of ['pitch', 'len', 'bend', 'rub']) { $(k).value = DEF[k]; $(k + 'V').textContent = DEF[k]; } $('wave').value = DEF.wave; }
+async function codeSqueak() {            // same recipe as the live Jarvis (client/src/controls.js squeak), with knobs
+  await ctx.resume();
+  const t = ctx.currentTime, base = +$('pitch').value, L = $('len').value / 1000, bend = $('bend').value / 100, rub = $('rub').value / 100;
+  const o = ctx.createOscillator(), o2 = ctx.createOscillator(), g = ctx.createGain(), f = ctx.createBiquadFilter(), g2 = ctx.createGain();
+  o.type = $('wave').value; o2.type = 'sine';
+  for (const [osc, mul] of [[o, 1], [o2, 2.01]]) {
+    osc.frequency.setValueAtTime(base * (1 - bend * 0.52) * mul, t);
+    osc.frequency.exponentialRampToValueAtTime(base * (1 + bend * 0.48) * mul, t + L * 0.37);
+    osc.frequency.exponentialRampToValueAtTime(base * 0.95 * mul, t + L * 0.84);
+  }
+  f.type = 'bandpass'; f.frequency.value = base * 1.2; f.Q.value = 1.4; g2.gain.value = rub;
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(0.5, t + 0.015);
+  g.gain.setValueAtTime(0.5, t + L * 0.47); g.gain.exponentialRampToValueAtTime(0.0001, t + L);
+  o.connect(f); o2.connect(g2).connect(f); f.connect(g).connect(ctx.destination);
+  o.start(t); o2.start(t); o.stop(t + L + 0.02); o2.stop(t + L + 0.02);
+}
+for (const n of ['pluck_001', 'drop_002', 'pepSound1', 'pepSound3', 'question_001', 'glass_002', 'bong_001', 'confirmation_001']) {
+  const b = document.createElement('button'); b.className = 'alt'; b.textContent = '▶ ' + n; b.onclick = () => playFile(`/sfx/kenney/${n}.ogg`); $('kenney').append(b);
+}
+</script></body></html>

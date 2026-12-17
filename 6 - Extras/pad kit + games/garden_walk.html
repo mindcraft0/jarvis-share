@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>Garden Walk</title>
+<style>
+/* 🌼 Garden Walk (Alex 12/4): an original handheld-style top-down garden. Every flower you bloom in the Seed Garden
+   (pad quizzes) gets planted here; walk around and read about each one. Reads the same localStorage as seed_garden.js. */
+html,body{margin:0;height:100%;background:#1b1f16;overflow:hidden;touch-action:none;-webkit-user-select:none;user-select:none}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;font-family:'Segoe UI',system-ui,sans-serif}
+.shell{background:#c9c4b4;border-radius:14px 14px 48px 14px;padding:18px 18px 14px;box-shadow:0 10px 30px #000a,inset 0 -4px 0 #a39d8c;display:flex;flex-direction:column;align-items:center}
+.bezel{background:#545a63;border-radius:8px 8px 30px 8px;padding:14px 22px 18px}
+canvas{display:block;image-rendering:pixelated;image-rendering:crisp-edges;background:#9bbc0f}
+.brand{color:#2f3a8f;font:italic 800 15px 'Segoe UI',sans-serif;margin-top:6px;letter-spacing:.5px}
+.pads{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px}
+.dpad{position:relative;width:120px;height:120px}
+.dpad button{position:absolute;width:40px;height:40px;background:#2b2b2b;border:0;color:#666;font-size:16px;touch-action:none}
+.dpad .u{left:40px;top:0;border-radius:6px 6px 0 0}.dpad .d{left:40px;top:80px;border-radius:0 0 6px 6px}
+.dpad .l{left:0;top:40px;border-radius:6px 0 0 6px}.dpad .r{left:80px;top:40px;border-radius:0 6px 6px 0}
+.dpad .c{left:40px;top:40px;border-radius:0;pointer-events:none}
+.ab{display:flex;gap:16px;transform:rotate(-20deg)}
+.ab button{width:56px;height:56px;border-radius:50%;background:#9c2a5b;border:0;color:#f3d3e0;font:800 18px sans-serif;box-shadow:0 3px 0 #6e1c40;touch-action:none}
+.hint{color:#8b9a6b;font-size:13px;text-align:center}
+</style></head><body>
+<div class="shell">
+ <div class="bezel"><canvas id="cv" width="160" height="144"></canvas></div>
+ <div class="brand">JARVIS · GARDEN WALK</div>
+ <div class="pads">
+  <div class="dpad"><button class="u" data-k="up">▲</button><button class="l" data-k="left">◀</button><button class="c"></button><button class="r" data-k="right">▶</button><button class="d" data-k="down">▼</button></div>
+  <div class="ab"><button data-k="b">B</button><button data-k="a">A</button></div>
+ </div>
+</div>
+<div class="hint">Arrows / WASD / D-pad to walk · A (Space/Enter) to look at a flower · B to close</div>
+<script>
+(() => {
+const cv = document.getElementById('cv'), g = cv.getContext('2d'); g.imageSmoothingEnabled = false;
+const W = 160, H = 144, T = 16;                         // screen 10×9 tiles of 16px, like a real handheld
+// ---- 4-shade handheld green palette (the world); flowers keep their real colours ----
+const C0 = '#e0f8d0', C1 = '#88c070', C2 = '#346856', C3 = '#081820';
+// ---- your flowers (same storage + look() as seed_garden.js) ----
+let S = { pts: 0, garden: [], seed: 1 };
+try { S = Object.assign(S, JSON.parse(localStorage.getItem('seedGarden.v1') || '{}')); } catch (e) {}
+const PALETTES = [{ a: '#ff8fb1', b: '#ff4f86', c: '#ffd166', name: 'pink rose-petal bloom' }, { a: '#c3a6ff', b: '#7c4dff', c: '#ffe082', name: 'violet star bloom' },
+  { a: '#ffcf8a', b: '#ff8a3d', c: '#7a3e00', name: 'sunset bloom' }, { a: '#9fe3ff', b: '#3aa7ff', c: '#fff3b0', name: 'sky bloom' },
+  { a: '#ffffff', b: '#ffb3d1', c: '#ffd54f', name: 'snow-blush bloom' }, { a: '#ff9b9b', b: '#e53935', c: '#212121', name: 'poppy' }];
+const rng = seed => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+const look = seed => { const r = rng(seed); return { pal: PALETTES[Math.floor(r() * PALETTES.length)], petals: 5 + Math.floor(r() * 4) }; };
+const garden = (S.garden || []).map((seed, i) => ({ seed, n: i + 1, ...look(seed) }));
+
+// ---- build the map: '.' grass  ',' tall grass  '#' tree  '=' path  'F' fence  'W' water  'H' house  'S' sign  'P' plot  'p' pot (growing seed) ----
+const COLS = 8, rows = Math.max(2, Math.ceil((garden.length + 1) / COLS));   // always one empty plot waiting for the next bloom
+const MW = 24, MH = 15 + rows * 2;
+const M = Array.from({ length: MH }, () => Array(MW).fill('.'));
+for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) if (x < 2 || y < 2 || x >= MW - 2 || y >= MH - 2) M[y][x] = '#';
+for (let x = 4; x < 9; x++) for (let y = 3; y < 6; y++) M[y][x] = 'H';          // house (door at 6,5)
+M[6][6] = '='; for (let y = 6; y < MH - 2; y++) M[y][11] = '='; for (let x = 6; x < 12; x++) M[7][x] = '=';
+M[6][8] = 'p'; M[7][13] = 'S';
+for (let y = 3; y < 7; y++) for (let x = 15; x < 21; x++) M[y][x] = 'W';            // pond
+for (let y = 9; y < 12; y++) for (let x = 3; x < 9; x++) if ((x + y) % 3) M[y][x] = ',';
+const bedTop = 10, plots = [];                                                       // fenced flower beds, 8 per row, every other column
+for (let r = 0; r < rows; r++) for (let c = 0; c < COLS; c++) { const x = 13 + (c % 4) * 2 + (c >= 4 ? -10 : 0), y = bedTop + r * 2 + (c >= 4 ? 0 : 0); }
+// simpler, tidy layout: two blocks of 4 columns either side of the path
+for (let r = 0; r < rows; r++) for (let c = 0; c < COLS; c++) {
+  const x = c < 4 ? 3 + c * 2 : 13 + (c - 4) * 2, y = bedTop + 3 + r * 2; if (y >= MH - 2) continue;
+  M[y][x] = 'P'; plots.push({ x, y, f: garden[r * COLS + c] || null }); }
+const fy0 = bedTop + 2, fy1 = bedTop + 3 + rows * 2;
+for (let x = 2; x < MW - 2; x++) if (x !== 11) { if (M[fy0][x] === '.' || M[fy0][x] === ',') M[fy0][x] = 'F'; }
+const solid = t => '#HWFSPp'.includes(t);
+
+// ---- player ----
+const P = { x: 6, y: 7, dir: 'down', px: 6 * T, py: 7 * T, moving: false, step: 0 };
+let box = null;                                       // text box: array of lines, shown 2 at a time
+const intro = garden.length ? [`Welcome back! Your garden has ${garden.length} flower${garden.length > 1 ? 's' : ''}.`, 'Walk up to one and press A to look at it.']
+  : ['Your garden is empty for now.', 'Answer quiz questions on the pad: each full bloom gets planted here!'];
+box = { lines: intro, i: 0 };
+
+// ---- input: keyboard, on-screen pad, gamepad ----
+const held = new Set();
+const KEYS = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', w: 'up', s: 'down', a: 'left', d: 'right', W: 'up', S: 'down', A: 'left', D: 'right', ' ': 'a', Enter: 'a', z: 'a', x: 'b', Escape: 'b', Backspace: 'b' };
+addEventListener('keydown', e => { const k = KEYS[e.key]; if (!k) return; e.preventDefault(); if (k === 'a' || k === 'b') press(k); else held.add(k); });
+addEventListener('keyup', e => { const k = KEYS[e.key]; if (k) held.delete(k); });
+document.querySelectorAll('[data-k]').forEach(b => { const k = b.dataset.k;
+  b.addEventListener('pointerdown', e => { e.preventDefault(); if (k === 'a' || k === 'b') press(k); else held.add(k); });
+  ['pointerup', 'pointerleave', 'pointercancel'].forEach(t => b.addEventListener(t, () => held.delete(k))); });
+let padPrev = {};
+function pollPad() { const gp = (navigator.getGamepads ? [...navigator.getGamepads()] : []).find(Boolean); if (!gp) return;
+  const ax = gp.axes, bt = i => gp.buttons[i] && gp.buttons[i].pressed;
+  const dir = { up: bt(12) || ax[1] < -0.5 || ax[3] < -0.5, down: bt(13) || ax[1] > 0.5 || ax[3] > 0.5, left: bt(14) || ax[0] < -0.5 || ax[2] < -0.5, right: bt(15) || ax[0] > 0.5 || ax[2] > 0.5 };
+  for (const k in dir) dir[k] ? held.add(k) : (padPrev[k] && held.delete(k));
+  const a = bt(0) || bt(1), b = bt(2) || bt(3); if (a && !padPrev.a) press('a'); if (b && !padPrev.b) press('b');
+  padPrev = { ...dir, a, b }; }
+
+function facing() { const d = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] }[P.dir]; return [P.x + d[0], P.y + d[1]]; }
+function press(k) {
+  if (box) { if (k === 'b' || box.i + 2 >= box.lines.length) box = null; else box.i += 2; return; }
+  if (k !== 'a') return;
+  const [fx, fy] = facing(), t = (M[fy] || [])[fx];
+  if (t === 'P') { const pl = plots.find(p => p.x === fx && p.y === fy);
+    box = { lines: pl && pl.f ? [`Flower #${pl.f.n}: a ${pl.f.pal.name}.`, `${pl.f.petals} petals. Grown from your quiz answers!`] : ['An empty plot.', 'Your next bloom gets planted here.'], i: 0 }; }
+  else if (t === 'p') { const pct = Math.min(100, Math.round((S.pts || 0) / 120 * 100)); box = { lines: ['Your growing seed.', `It is ${pct}% grown. Keep doing quiz questions!`], i: 0 }; }
+  else if (t === 'S') box = { lines: [`JARVIS GARDEN`, `${garden.length} flower${garden.length === 1 ? '' : 's'} planted · ${S.bloomed || garden.length} bloomed so far`], i: 0 };
+  else if (t === 'H') box = { lines: ['Your little house.', 'The door is locked. Better keep studying!'], i: 0 };
+  else if (t === 'W') box = { lines: ['A calm pond.', 'Little fish swim around.'], i: 0 };
+  else if (t === '#') box = { lines: ['A big leafy tree.'], i: 0 };
+}
+
+// ---- drawing ----
+let tick = 0;
+function tile(t, x, y) {
+  const r = rng(x * 7919 + y * 104729)();
+  g.fillStyle = C0; g.fillRect(x, y, T, T);
+  if (t === '.' || t === ',' || t === 'p' || t === 'S') { g.fillStyle = C1; if (r < .5) { g.fillRect(x + 3, y + 5, 1, 2); g.fillRect(x + 11, y + 10, 1, 2); } }
+  if (t === ',') { g.fillStyle = C1; for (let i = 0; i < 4; i++) { g.fillRect(x + 1 + i * 4, y + 6, 2, 6); } g.fillStyle = C2; for (let i = 0; i < 4; i++) g.fillRect(x + 2 + i * 4, y + 4, 1, 3); }
+  if (t === '=') { g.fillStyle = '#c8e0a8'; g.fillRect(x, y, T, T); g.fillStyle = C1; if (r < .6) g.fillRect(x + 4, y + 9, 2, 1); }
+  if (t === '#') { g.fillStyle = C2; g.beginPath(); g.arc(x + 8, y + 7, 7, 0, 7); g.fill(); g.fillStyle = C1; g.fillRect(x + 4, y + 3, 3, 2); g.fillStyle = C3; g.fillRect(x + 7, y + 12, 2, 4); }
+  if (t === 'W') { g.fillStyle = C1; g.fillRect(x, y, T, T); g.fillStyle = C0; const o = (tick >> 4) % 4; g.fillRect(x + 2 + o, y + 4, 4, 1); g.fillRect(x + 9 - o, y + 11, 4, 1); }
+  if (t === 'F') { g.fillStyle = C3; g.fillRect(x, y + 6, T, 2); g.fillRect(x, y + 11, T, 2); g.fillRect(x + 2, y + 4, 2, 11); g.fillRect(x + 12, y + 4, 2, 11); }
+  if (t === 'P') { g.fillStyle = '#7a5a3a'; g.fillRect(x + 1, y + 10, 14, 5); g.fillStyle = '#5a3e26'; g.fillRect(x + 1, y + 14, 14, 1); }
+  if (t === 'S') { g.fillStyle = C3; g.fillRect(x + 7, y + 8, 2, 8); g.fillStyle = '#b8864e'; g.fillRect(x + 2, y + 2, 12, 8); g.fillStyle = C3; g.fillRect(x + 4, y + 5, 8, 1); g.fillRect(x + 4, y + 7, 6, 1); }
+  if (t === 'p') { g.fillStyle = '#b5652e'; g.fillRect(x + 4, y + 9, 8, 6); g.fillStyle = '#8a4a1e'; g.fillRect(x + 3, y + 8, 10, 2);
+    const f = Math.min(1, (S.pts || 0) / 120), h = Math.round(1 + f * 7); g.fillStyle = '#3c8a3c'; g.fillRect(x + 7, y + 8 - h, 2, h); }
+}
+function house(sx, sy) {
+  g.fillStyle = C3; g.fillRect(sx - 1, sy - 1, 5 * T + 2, 3 * T + 2);
+  g.fillStyle = '#b04a3a'; for (let i = 0; i < 18; i++) g.fillRect(sx + 4 - i * 0 + i * 0, sy + i, 5 * T - 8, 1);   // roof
+  g.fillStyle = '#8c3428'; for (let i = 0; i < 18; i += 3) g.fillRect(sx + 4, sy + i, 5 * T - 8, 1);
+  g.fillStyle = C0; g.fillRect(sx + 2, sy + 18, 5 * T - 4, 3 * T - 18);
+  g.fillStyle = C3; g.fillRect(sx + 2, sy + 18, 5 * T - 4, 1);
+  g.fillStyle = C2; g.fillRect(sx + 34, sy + 30, 12, 18);                        // door
+  g.fillStyle = '#9fd0ff'; g.fillRect(sx + 10, sy + 26, 10, 8); g.fillRect(sx + 60, sy + 26, 10, 8);
+  g.fillStyle = C3; g.fillRect(sx + 14, sy + 26, 1, 8); g.fillRect(sx + 64, sy + 26, 1, 8);
+}
+function flower(f, x, y) {
+  const sway = Math.round(Math.sin((tick + f.seed % 60) / 18) * 1);
+  g.fillStyle = '#2f7a2f'; g.fillRect(x + 7, y + 4, 2, 8); g.fillRect(x + 4 + (f.seed % 2 ? 0 : 6), y + 8, 3, 2);
+  const cx = x + 8 + sway, cy = y + 4;
+  g.fillStyle = f.pal.b; for (let i = 0; i < f.petals; i++) { const a = i / f.petals * Math.PI * 2; g.fillRect(Math.round(cx - 2 + Math.cos(a) * 3), Math.round(cy - 2 + Math.sin(a) * 3), 4, 4); }
+  g.fillStyle = f.pal.a; for (let i = 0; i < f.petals; i++) { const a = i / f.petals * Math.PI * 2; g.fillRect(Math.round(cx - 1 + Math.cos(a) * 3), Math.round(cy - 1 + Math.sin(a) * 3), 2, 2); }
+  g.fillStyle = f.pal.c; g.fillRect(cx - 1, cy - 1, 3, 3);
+}
+function player(sx, sy) {                                // a little gardener with a straw hat (original sprite)
+  const walk = P.moving ? (P.step >> 3) % 2 : 0, d = P.dir;
+  g.fillStyle = C3; g.fillRect(sx + 4, sy + 13, 3, 3 - (walk && d !== 'left' ? 1 : 0)); g.fillRect(sx + 9, sy + 13, 3, 3 - (walk && d !== 'right' ? 0 : 1));   // feet
+  g.fillStyle = '#3d6fb5'; g.fillRect(sx + 4, sy + 8, 8, 6);                                     // overalls
+  g.fillStyle = '#f1c9a0'; g.fillRect(sx + 4, sy + 3, 8, 6);                                     // face
+  if (d !== 'up') { g.fillStyle = C3; if (d !== 'left') g.fillRect(sx + 9, sy + 5, 1, 2); if (d !== 'right') g.fillRect(sx + 6, sy + 5, 1, 2); }
+  g.fillStyle = '#e8c85a'; g.fillRect(sx + 1, sy + 2, 14, 2); g.fillRect(sx + 4, sy, 8, 3);      // straw hat
+  g.fillStyle = '#c0392b'; g.fillRect(sx + 4, sy + 2, 8, 1);                                     // hat band
+  g.fillStyle = '#f1c9a0'; if (d === 'left' || d === 'down' || d === 'up') g.fillRect(sx + 2, sy + 9 + walk, 2, 3); if (d === 'right' || d === 'down' || d === 'up') g.fillRect(sx + 12, sy + 9 + (1 - walk), 2, 3);
+}
+function textbox(b) {
+  g.fillStyle = C0; g.fillRect(2, H - 44, W - 4, 42); g.strokeStyle = C3; g.lineWidth = 2; g.strokeRect(3, H - 43, W - 6, 40);
+  g.fillStyle = C3; g.font = 'bold 8px monospace'; g.textBaseline = 'top';
+  const wrap = s => { const out = []; let line = ''; for (const w of s.split(' ')) { if ((line + ' ' + w).trim().length > 26) { out.push(line.trim()); line = w; } else line += ' ' + w; } out.push(line.trim()); return out; };
+  const lines = [].concat(...b.lines.slice(b.i, b.i + 2).map(wrap)).slice(0, 4);
+  lines.forEach((l, i) => g.fillText(l, 8, H - 39 + i * 9));
+  if ((tick >> 4) % 2) g.fillRect(W - 14, H - 10, 5, 3);
+}
+function draw() {
+  const camX = Math.max(0, Math.min(MW * T - W, P.px - 4.5 * T)), camY = Math.max(0, Math.min(MH * T - H, P.py - 4 * T));
+  g.fillStyle = C0; g.fillRect(0, 0, W, H);
+  const x0 = Math.floor(camX / T), y0 = Math.floor(camY / T);
+  for (let y = y0; y <= y0 + 10; y++) for (let x = x0; x <= x0 + 11; x++) { const t = (M[y] || [])[x]; if (t === undefined) continue; tile(t === 'H' ? '.' : t, x * T - camX, y * T - camY); }
+  house(4 * T - camX, 3 * T - camY);
+  for (const p of plots) if (p.f) flower(p.f, p.x * T - camX, p.y * T - camY - 2);
+  player(Math.round(P.px - camX), Math.round(P.py - camY) - 2);
+  if (box) textbox(box);
+}
+function update() {
+  tick++; pollPad();
+  if (!P.moving && !box) {
+    const k = ['up', 'down', 'left', 'right'].find(k => held.has(k));
+    if (k) { P.dir = k; const [nx, ny] = facing(); const t = (M[ny] || [])[nx]; if (t !== undefined && !solid(t)) { P.x = nx; P.y = ny; P.moving = true; } }
+  }
+  if (P.moving) { const tx = P.x * T, ty = P.y * T, sp = 2; P.step++;
+    P.px += Math.sign(tx - P.px) * Math.min(sp, Math.abs(tx - P.px)); P.py += Math.sign(ty - P.py) * Math.min(sp, Math.abs(ty - P.py));
+    if (P.px === tx && P.py === ty) P.moving = false; }
+}
+// scale the 160×144 screen up by a whole number so the pixels stay crisp
+function fit() { const k = Math.max(2, Math.floor(Math.min((innerWidth - 120) / W, (innerHeight - 330) / H))); cv.style.width = W * k + 'px'; cv.style.height = H * k + 'px'; }
+addEventListener('resize', fit); fit();
+(function loop() { update(); draw(); requestAnimationFrame(loop); })();
+window.__gw = { P, plots, garden, press, held };
+})();
+</script></body></html>

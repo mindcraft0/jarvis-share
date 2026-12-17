@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="820" viewBox="0 0 1600 820" font-family="Segoe UI, Segoe UI Emoji, Arial, sans-serif">
+<rect width="1600" height="820" fill="#6f8fd6"/>
+<text x="40" y="66" font-family="Consolas, 'Courier New', monospace" font-weight="700" font-size="42" fill="#fff8d6" letter-spacing="2">JARVIS PAD REMOTE - BUTTON MAPPING</text>
+<text x="42" y="100" font-size="20" fill="#eef2ff">8BitDo Zero 2 on the iPad · 📄 = slides · 🧠 = quiz open in the side panel · 🃏 = Anki open on the pad</text>
+<g transform="translate(200,110)">
+  <rect x="400" y="214" width="110" height="34" rx="14" fill="#c9c9c9" stroke="#888" stroke-width="2"/>
+  <rect x="690" y="214" width="110" height="34" rx="14" fill="#c9c9c9" stroke="#888" stroke-width="2"/>
+  <text x="455" y="237" text-anchor="middle" font-weight="700" font-size="18" fill="#444">L</text>
+  <text x="745" y="237" text-anchor="middle" font-weight="700" font-size="18" fill="#444">R</text>
+  <rect x="380" y="250" width="440" height="230" rx="70" fill="#f2c94c" stroke="#b8902a" stroke-width="3"/>
+  <text x="600" y="455" text-anchor="middle" font-weight="800" font-size="20" fill="#6b5212">8BitDo</text>
+  <g fill="#3a3a3a"><rect x="452" y="318" width="30" height="94" rx="5"/><rect x="420" y="350" width="94" height="30" rx="5"/></g>
+  <g fill="#ddd" font-size="12" text-anchor="middle"><text x="467" y="336">▲</text><text x="467" y="406">▼</text><text x="432" y="370">◀</text><text x="502" y="370">▶</text></g>
+  <rect x="555" y="300" width="36" height="14" rx="7" fill="#555"/><rect x="609" y="300" width="36" height="14" rx="7" fill="#555"/>
+  <text x="573" y="332" text-anchor="middle" font-size="11" fill="#6b5212">SELECT</text><text x="627" y="332" text-anchor="middle" font-size="11" fill="#6b5212">START</text>
+  <g font-weight="700" font-size="20" text-anchor="middle" fill="#fff">
+    <circle cx="735" cy="318" r="20" fill="#d64545"/><text x="735" y="325">X</text>
+    <circle cx="777" cy="360" r="20" fill="#d64545"/><text x="777" y="367">A</text>
+    <circle cx="735" cy="402" r="20" fill="#d64545"/><text x="735" y="409">B</text>
+    <circle cx="693" cy="360" r="20" fill="#d64545"/><text x="693" y="367">Y</text>
+  </g></g>
+<g stroke="#fff8d6" stroke-width="2.5" fill="none"><polyline points="630,336 460,154.0 420,154.0"/><polyline points="773,410 460,236.0 420,236.0"/><polyline points="667,430 460,305.0 420,305.0"/><polyline points="620,475 460,374.0 420,374.0"/><polyline points="712,482 460,469.0 420,469.0"/><polyline points="667,520 460,551.0 420,551.0"/><polyline points="970,336 1140,154.0 1180,154.0"/><polyline points="827,410 1140,223.0 1180,223.0"/><polyline points="935,408 1140,292.0 1180,292.0"/><polyline points="997,470 1140,374.0 1180,374.0"/><polyline points="880,488 1140,456.0 1180,456.0"/><polyline points="935,532 1140,538.0 1180,538.0"/></g>
+<rect x="20" y="120" width="400" height="68" rx="6" fill="#2b2f3a"/>
+<text x="34" y="151" font-size="22" font-weight="800" fill="#ffd166">L</text>
+<text x="72" y="150" font-size="18" fill="#fff">🧠 Quiz: lock in as “unsure” (3) / Next</text>
+<text x="72" y="176" font-size="18" fill="#fff">🃏 Anki: Bury card</text>
+<rect x="20" y="202" width="400" height="68" rx="6" fill="#2b2f3a"/>
+<text x="34" y="233" font-size="22" font-weight="800" fill="#ffd166">Select</text>
+<text x="108" y="232" font-size="18" fill="#fff">🎤 Talk to Jarvis, everywhere</text>
+<text x="108" y="258" font-size="18" fill="#fff">press, talk, press again to send</text>
+<rect x="20" y="284" width="400" height="42" rx="6" fill="#2b2f3a"/>
+<text x="34" y="315" font-size="22" font-weight="800" fill="#ffd166">▲</text>
+<text x="72" y="314" font-size="18" fill="#fff">📄 🧠 🃏 Scroll up (hold to keep going)</text>
+<rect x="20" y="340" width="400" height="68" rx="6" fill="#2b2f3a"/>
+<text x="34" y="371" font-size="22" font-weight="800" fill="#ffd166">◀</text>
+<text x="72" y="370" font-size="18" fill="#fff">📄 Slides: previous page</text>
+<text x="72" y="396" font-size="18" fill="#fff">🃏 Anki: Zoom out</text>
+<rect x="20" y="422" width="400" height="94" rx="6" fill="#2b2f3a"/>
+<text x="34" y="453" font-size="22" font-weight="800" fill="#ffd166">▶</text>
+<text x="72" y="452" font-size="18" fill="#fff">📄 Slides: next page</text>
+<text x="72" y="478" font-size="18" fill="#fff">🧠 Quiz: Next (or “unsure”) · results: Next up</text>
+<text x="72" y="504" font-size="18" fill="#fff">🃏 Anki: Zoom in</text>
+<rect x="20" y="530" width="400" height="42" rx="6" fill="#2b2f3a"/>
+<text x="34" y="561" font-size="22" font-weight="800" fill="#ffd166">▼</text>
+<text x="72" y="560" font-size="18" fill="#fff">📄 🧠 🃏 Scroll down (hold to keep going)</text>
+<rect x="1180" y="120" width="400" height="68" rx="6" fill="#2b2f3a"/>
+<text x="1194" y="151" font-size="22" font-weight="800" fill="#ffd166">R</text>
+<text x="1232" y="150" font-size="18" fill="#fff">🧠 Quiz: 🤷 I don’t know</text>
+<text x="1232" y="176" font-size="18" fill="#fff">🃏 Anki: Undo</text>
+<rect x="1180" y="202" width="400" height="42" rx="6" fill="#2b2f3a"/>
+<text x="1194" y="233" font-size="22" font-weight="800" fill="#ffd166">Start</text>
+<text x="1268" y="232" font-size="18" fill="#fff">🃏 Anki: Suspend card</text>
+<rect x="1180" y="258" width="400" height="68" rx="6" fill="#2b2f3a"/>
+<text x="1194" y="289" font-size="22" font-weight="800" fill="#ffd166">X</text>
+<text x="1232" y="288" font-size="18" fill="#fff">🧠 Quiz: answer D</text>
+<text x="1232" y="314" font-size="18" fill="#fff">🃏 Anki: Flip card, then Good</text>
+<rect x="1180" y="340" width="400" height="68" rx="6" fill="#2b2f3a"/>
+<text x="1194" y="371" font-size="22" font-weight="800" fill="#ffd166">A</text>
+<text x="1232" y="370" font-size="18" fill="#fff">🧠 Quiz: answer A · results: ▶ Next up</text>
+<text x="1232" y="396" font-size="18" fill="#fff">🃏 Anki: More Time (P)</text>
+<rect x="1180" y="422" width="400" height="68" rx="6" fill="#2b2f3a"/>
+<text x="1194" y="453" font-size="22" font-weight="800" fill="#ffd166">Y</text>
+<text x="1232" y="452" font-size="18" fill="#fff">🧠 Quiz: answer C</text>
+<text x="1232" y="478" font-size="18" fill="#fff">🃏 Anki: 🚩 Flag card (red)</text>
+<rect x="1180" y="504" width="400" height="68" rx="6" fill="#2b2f3a"/>
+<text x="1194" y="535" font-size="22" font-weight="800" fill="#ffd166">B</text>
+<text x="1232" y="534" font-size="18" fill="#fff">🧠 Quiz: answer B</text>
+<text x="1232" y="560" font-size="18" fill="#fff">🃏 Anki: Again</text>
+<text x="800.0" y="758" text-anchor="middle" font-size="18" fill="#eef2ff">🧠 Quiz: press the SAME letter again = lock it in as “sure” (5) · ⚡ Skim mode: one press answers and moves on</text>
+<text x="800.0" y="788" text-anchor="middle" font-size="18" fill="#eef2ff">🃏 Anki buttons work the same as at the desk · Zoom only goes OUT? Remote is in Switch mode: turn it off, then on holding X + power</text>
+</svg>

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hand Control Tutorial</title>
+<style>
+:root{--bg:#14161c;--card:#1d2029;--ink:#eef0f4;--mut:#9aa3b2;--ok:#7ddc7d;--bad:#ff6b6b;--acc:#6aa9ff;--gold:#ffd166}
+*{box-sizing:border-box}html,body{margin:0;height:100%}body{background:var(--bg);color:var(--ink);font:17px/1.4 "Segoe UI",system-ui,sans-serif;overflow:hidden}
+#hud{position:fixed;top:12px;right:12px;width:260px;background:var(--card);border:1px solid #2c313d;border-radius:14px;padding:12px 14px;z-index:5}
+#hud h3{margin:0 0 6px;font-size:15px;color:var(--mut)}.big{font-size:22px;font-weight:800}
+.fing{display:flex;gap:6px;margin:8px 0}.fing span{flex:1;text-align:center;padding:6px 0;border-radius:8px;background:#2a2f3b;font-size:13px}.fing span.on{background:var(--ok);color:#111;font-weight:700}
+#stage{position:absolute;inset:0;right:290px}
+#step{position:absolute;top:18px;left:24px;right:24px}#step h1{margin:0;font-size:30px}#step p{margin:6px 0 0;color:var(--mut);font-size:19px}
+.prog{display:flex;gap:6px;margin-top:10px}.prog i{width:34px;height:7px;border-radius:5px;background:#2c313d}.prog i.done{background:var(--ok)}.prog i.cur{background:var(--gold)}
+.target{position:absolute;width:110px;height:110px;border-radius:50%;display:grid;place-items:center;font-size:44px;transition:transform .15s,opacity .3s;cursor:pointer;user-select:none}
+.target.hover{transform:scale(1.18)}.target.gone{opacity:0;transform:scale(1.6);pointer-events:none}
+#scrollbox{position:absolute;left:24px;top:150px;width:420px;height:300px;overflow-y:scroll;background:var(--card);border-radius:14px;border:1px solid #2c313d;padding:14px}
+#scrollbox div{padding:22px 10px;border-bottom:1px solid #2c313d;font-size:20px}
+.btn{display:inline-block;margin-top:14px;padding:12px 22px;border-radius:12px;background:var(--acc);color:#111;font-weight:800;cursor:pointer;font-size:18px}
+.tip{position:absolute;left:24px;bottom:18px;right:24px;color:var(--mut);font-size:15px}
+.party{position:absolute;inset:0;display:grid;place-items:center;text-align:center;font-size:30px}
+</style></head><body>
+<div id="hud"><h3>WHAT THE CAMERA SEES</h3>
+ <div class="big" id="hand">…</div><div id="mode" style="color:var(--mut)">connecting to hand_control.py…</div>
+ <div class="fing" id="fing"><span>👍</span><span>☝️</span><span>🖕</span><span>💍</span><span>🤙</span></div>
+ <div style="font-size:14px;color:var(--mut)">pinch: <b id="pinch">–</b> (click under 0.33) · fps <b id="fps">–</b></div>
+</div>
+<div id="stage"><div id="step"></div><div id="play"></div></div>
+<div class="tip">💡 Camera at eye/chest level, facing you · hand about 1–2 ft away, palm toward the camera · good light on your hand (no bright window behind you)</div>
+<script>
+const S={ok:false};
+async function poll(){try{const r=await fetch('http://127.0.0.1:8177/',{cache:'no-store'});Object.assign(S,await r.json(),{ok:true})}catch(e){S.ok=false}
+ const h=document.getElementById('hand');h.textContent=!S.ok?'⚠️ script not running':S.hand?(S.paused?'⏸ hand seen (paused)':'✋ hand seen'):'🙈 no hand';h.style.color=!S.ok||!S.hand?'var(--bad)':S.paused?'var(--gold)':'var(--ok)';
+ document.getElementById('mode').textContent=S.ok?'mode: '+S.mode:'start: .venv\\Scripts\\python.exe hand_control.py';
+ [...document.querySelectorAll('#fing span')].forEach((e,i)=>e.classList.toggle('on',!!(S.fingers||[])[i]));
+ document.getElementById('pinch').textContent=S.pinch??'–';document.getElementById('fps').textContent=S.fps||'–';
+ tick&&tick();}
+setInterval(poll,150);
+let tick=null,cur=0;
+const steps=[
+ {t:'1. Show your hand ✋',p:'Hold your hand up in front of your chest, palm facing the camera, until the box on the right says “hand seen” for 2 seconds.',run(done){let since=0;tick=()=>{if(S.hand&&!S.paused){since=since||Date.now();if(Date.now()-since>2000)done()}else since=0}}},
+ {t:'2. Point to move ☝️ (trackpad style)',p:'Index finger up and move: the cursor moves FROM where it is. Out of room? Make a ✊ fist, move your hand back, point again. Hover each star to pop it.',run(done){targets(5,'⭐','mouseenter',done)}},
+ {t:'3. Pinch to click 🤏',p:'Point at a bubble, then touch thumb + index together and let go. Pop all 4.',run(done){targets(4,'🫧','click',done)}},
+ {t:'4. Two fingers to scroll ✌️',p:'Index + middle up, move your hand up/down. Scroll this box to the very bottom.',run(done){const b=document.createElement('div');b.id='scrollbox';for(let i=1;i<=25;i++){const d=document.createElement('div');d.textContent=i<25?`Line ${i} · keep scrolling ⬇️`:'🎉 Bottom! You made it.';b.appendChild(d)}play.appendChild(b);b.onscroll=()=>{if(b.scrollTop+b.clientHeight>=b.scrollHeight-4)setTimeout(done,600)}}},
+ {t:'5. Open palm = pause ✋',p:'Spread all 5 fingers and hold ~1 second. The box turns gold (paused). Then do it again to resume.',run(done){let saw=false;tick=()=>{if(S.paused)saw=true;if(saw&&!S.paused&&S.hand)done()}}},
+ {t:'6. Drag 🤏➡️',p:'Pinch on the 🐱, keep pinching, move it into the 🧺, then let go.',run(done){drag(done)}},
+ {t:'7. Double-click = thumb + MIDDLE finger 🤏2️⃣',p:'Point at the 🍪 (index finger up), then touch your thumb to your MIDDLE fingertip. Open again between tries. Do it 3 times.',run(done){multi(2,3,'🍪',done)}},
+ {t:'8. Triple-click = thumb + RING finger 🤏3️⃣',p:'Point at the text box (index up), touch your thumb to your RING fingertip: that selects the whole line. Do it twice.',run(done){triple(done)}},
+ {t:'9. Edge glide 🕹️ + speed 🚀',p:'Push your hand past the GREEN box in the preview and the cursor keeps gliding that way (farther out = faster). Touch the left 🟦 and right 🟥 edges 3 times each.',run(done){edges(done)}},
+];
+function render(){const s=steps[cur];tick=null;play.innerHTML='';
+ step.innerHTML=s?`<h1>${s.t}</h1><p>${s.p}</p><div class="prog">${steps.map((_,i)=>`<i class="${i<cur?'done':i==cur?'cur':''}"></i>`).join('')}</div><span class="btn" id="skip" style="background:#2c313d;color:var(--mut);font-size:14px;padding:6px 12px">skip</span>`:'';
+ if(!s){play.innerHTML='<div class="party">🎉<br><b>You finished the tutorial!</b><br><span style="font-size:18px;color:var(--mut)">Hand control is ready. Open palm = pause anytime.</span></div>';return}
+ document.getElementById('skip').onclick=()=>{cur++;render()};s.run(()=>{cur++;render()})}
+function targets(n,emo,ev,done){const W=stage.clientWidth,H=stage.clientHeight;let left=n;
+ for(let i=0;i<n;i++){const d=document.createElement('div');d.className='target';d.textContent=emo;
+  d.style.left=(60+Math.random()*(W-240))+'px';d.style.top=(170+Math.random()*(H-330))+'px';d.style.background=['#2b3a55','#3a2b55','#2b553a','#55432b','#552b3a'][i%5];
+  d.onmouseenter=()=>d.classList.add('hover');d.onmouseleave=()=>d.classList.remove('hover');
+  d.addEventListener(ev,()=>{if(d.classList.contains('gone'))return;d.classList.add('gone');if(--left===0)setTimeout(done,500)});play.appendChild(d)}}
+function multi(n,times,emo,done){const d=document.createElement('div');d.className='target';d.textContent=emo;Object.assign(d.style,{left:'45%',top:'45%',background:'#55432b',width:'140px',height:'140px'});
+ const c=document.createElement('div');c.style.cssText='position:absolute;left:24px;top:160px;font-size:22px';let k=0,single=0;c.textContent='double-clicks: 0 / '+times;
+ d.addEventListener('click',e=>{if(e.detail===1){single++;c.textContent='double-clicks: '+k+' / '+times+'  (singles so far: '+single+')'}});
+ d.addEventListener('dblclick',()=>{k++;d.style.transform='scale(1.25)';setTimeout(()=>d.style.transform='',200);c.textContent='double-clicks: '+k+' / '+times+'  ✅';if(k>=times)setTimeout(done,600)});play.append(d,c)}
+function triple(done){const box=document.createElement('textarea');box.value='Triple pinch me to select this whole line';box.style.cssText='position:absolute;left:24px;top:190px;width:560px;height:60px;font-size:22px;background:#1d2029;color:#eef0f4;border:2px solid #6aa9ff;border-radius:10px;padding:10px';
+ const c=document.createElement('div');c.style.cssText='position:absolute;left:24px;top:270px;font-size:20px;color:#9aa3b2';let k=0;c.textContent='full selections: 0 / 2';
+ box.addEventListener('click',e=>{c.textContent='full selections: '+k+' / 2  (last was a '+['','single','double','triple'][Math.min(3,e.detail)]+'-click)';
+  if(e.detail>=3){setTimeout(()=>{if(box.selectionEnd-box.selectionStart>=box.value.length-1){k++;c.textContent='full selections: '+k+' / 2  ✅ whole line selected';if(k>=2)setTimeout(done,700)}},50)}});play.append(box,c)}
+function edges(done){const L=document.createElement('div'),R=document.createElement('div');let l=0,r=0,last='';const c=document.createElement('div');c.style.cssText='position:absolute;left:24px;top:170px;font-size:22px';
+ Object.assign(L.style,{position:'fixed',left:0,top:0,bottom:0,width:'18px',background:'#2b6cb0'});Object.assign(R.style,{position:'fixed',right:0,top:0,bottom:0,width:'18px',background:'#c53030'});
+ const upd=()=>{c.textContent='🟦 left: '+l+' / 3   🟥 right: '+r+' / 3';if(l>=3&&r>=3){L.remove();R.remove();setTimeout(done,500)}};
+ L.onmouseenter=()=>{if(last!=='L'){l++;last='L';upd()}};R.onmouseenter=()=>{if(last!=='R'){r++;last='R';upd()}};document.body.append(L,R);play.append(c);upd()}
+function drag(done){const cat=document.createElement('div'),bin=document.createElement('div');cat.className=bin.className='target';cat.textContent='🐱';bin.textContent='🧺';
+ Object.assign(cat.style,{left:'80px',top:'260px',background:'#3a2b55',zIndex:2});Object.assign(bin.style,{left:(stage.clientWidth-260)+'px',top:'300px',background:'#2b553a',width:'150px',height:'150px'});
+ play.append(bin,cat);let dragging=false,ox=0,oy=0;
+ cat.onmousedown=e=>{dragging=true;ox=e.clientX-cat.offsetLeft;oy=e.clientY-cat.offsetTop;e.preventDefault()};
+ window.onmousemove=e=>{if(dragging){cat.style.left=(e.clientX-ox)+'px';cat.style.top=(e.clientY-oy)+'px'}};
+ window.onmouseup=()=>{if(!dragging)return;dragging=false;const a=cat.getBoundingClientRect(),b=bin.getBoundingClientRect();
+  if(a.left+55>b.left&&a.left+55<b.right&&a.top+55>b.top&&a.top+55<b.bottom){cat.classList.add('gone');window.onmousemove=window.onmouseup=null;setTimeout(done,500)}}}
+render();
+</script></body></html>

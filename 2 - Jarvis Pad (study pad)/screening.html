@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Screening Clinic</title>
+<style>
+:root{--bg:#121417;--card:#1c1f24;--card2:#23272e;--ink:#e8e8ea;--mut:#9aa0a8;--acc:#f2c14e;--ok:#5cc98a;--bad:#e8766a;--line:#2e333b;--blue:#7fb7ff}
+*{box-sizing:border-box} html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,sans-serif;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:10px;padding:8px 14px;border-bottom:1px solid var(--line);flex:none}
+header h1{font-size:17px;margin:0} header .sp{flex:1} header small{color:var(--mut)}
+button{font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:9px;padding:7px 12px;cursor:pointer}
+button:hover{border-color:var(--acc)} button.pri{background:var(--acc);color:#111;border-color:var(--acc);font-weight:600}
+button:disabled{opacity:.5;cursor:default}
+main{flex:1;display:flex;min-height:0}
+#left{flex:1.35;overflow:auto;padding:14px 16px 40px;min-width:0}
+#right{flex:1;display:flex;flex-direction:column;border-left:1px solid var(--line);min-width:300px;max-width:520px}
+#avatar{height:58%;min-height:240px;background:#0c0d0f;position:relative;flex:none}
+#avatar iframe{width:100%;height:100%;border:0;display:block}
+#avatar .off{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mut);font-size:13px;pointer-events:none}
+#chat{flex:1;overflow:auto;padding:10px 12px;display:flex;flex-direction:column;gap:8px}
+.msg{max-width:88%;padding:7px 11px;border-radius:12px;white-space:pre-wrap}
+.msg.me{align-self:flex-end;background:#2c4a6e} .msg.pt{align-self:flex-start;background:var(--card2)}
+.msg.sys{align-self:center;background:none;color:var(--mut);font-size:13px;text-align:center}
+#ask{display:flex;gap:6px;padding:8px;border-top:1px solid var(--line);flex:none}
+#q{flex:1;font:inherit;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:9px;padding:8px 10px}
+#mic.on{background:var(--bad);border-color:var(--bad)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;margin:0 0 12px}
+.card h2{font-size:16px;margin:0 0 8px;color:var(--acc)} .card h3{font-size:14px;margin:10px 0 6px}
+.mut{color:var(--mut)} .tiny{font-size:12.5px}
+.pick{display:flex;gap:10px;align-items:flex-start;padding:8px;border:1px solid var(--line);border-radius:10px;margin:6px 0;cursor:pointer}
+.pick:has(input:checked){border-color:var(--acc);background:#2a2614}
+.pick input{width:19px;height:19px;margin-top:2px;accent-color:var(--acc)}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;position:sticky;top:-14px;background:var(--bg);padding:6px 0;z-index:2}
+.tabs button.on{border-color:var(--acc);color:var(--acc)}
+.row{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row .lbl{flex:1} .row:last-child{border-bottom:0}
+.seg{display:flex;gap:3px;flex:none} .seg button{padding:5px 0;width:38px;border-radius:7px}
+.seg button.on{background:var(--blue);color:#111;border-color:var(--blue);font-weight:700}
+select,input[type=text],textarea{font:inherit;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:8px;padding:6px 8px}
+textarea{width:100%;min-height:64px}
+.total{font-weight:700;color:var(--acc)}
+.good{color:var(--ok)} .badc{color:var(--bad)} .warn{color:var(--acc)}
+table.g{width:100%;border-collapse:collapse;font-size:13.5px} table.g td,table.g th{padding:5px 4px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.chip{display:inline-block;padding:2px 9px;border-radius:20px;background:var(--card2);border:1px solid var(--line);margin:2px;font-size:13px}
+.chip.g{border-color:var(--ok);color:var(--ok)} .chip.b{border-color:var(--bad);color:var(--bad)} .chip.y{border-color:var(--acc);color:var(--acc)}
+.spin{display:inline-block;box-sizing:border-box;width:18px;height:18px;margin-right:9px;border:3px solid rgba(154,160,168,.35);border-top-color:var(--acc);border-radius:50%;animation:s .9s linear infinite;vertical-align:-4px;transform-origin:50% 50%;will-change:transform;backface-visibility:hidden}
+@keyframes s{to{transform:rotate(360deg)}}
+@media(max-width:820px){main{flex-direction:column}#right{max-width:none;border-left:0;border-top:1px solid var(--line);height:55%}#avatar{height:38%}}
+</style></head><body>
+<header><h1>🩺 Screening Clinic</h1><small>TDP Week 12: PHQ-9 · GAD-7 · CAGE · suicide risk · cognition · MSE</small><span class="sp"></span>
+<label class="tiny mut"><input type="checkbox" id="voice" checked> 🔊 Jarvis voice</label>
+<label class="tiny mut"><input type="checkbox" id="showav" checked> 🤖 avatar</label>
+<button id="newbtn" class="pri">＋ New patient</button></header>
+<main><section id="left"></section>
+<section id="right"><div id="avatar"><div class="off">Jarvis loading…</div></div>
+<div id="chat"><div class="msg sys">Start a new patient, then interview them here. Add screenings on the left as you go.</div></div>
+<div id="ask"><button id="mic" title="Hold to talk">🎙</button><input id="q" placeholder="Ask the patient…" autocomplete="off" disabled><button id="send" disabled>Ask</button></div>
+</section></main>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const AVATAR_URL = 'https://YOUR-PC.YOUR-TAILNET.ts.net:5173/?clean=1&nomic=1' + (['127.0.0.1','localhost'].includes(location.hostname) ? '&home=1' : '');
+const FORM_INFO = {
+  phq9:{t:'PHQ-9', d:'Depression (first 2 items = PHQ-2). SIGECAPS in a form.'},
+  gad7:{t:'GAD-7', d:'Anxiety. Most common = generalized anxiety disorder.'},
+  cage:{t:'CAGE', d:'Alcohol / drugs: Cut down, Annoyed, Guilty, Eye-opener.'},
+  suicide:{t:'Suicide / violence risk', d:'Ideation vs intent, plan, means, prior attempts, homicidal (Tarasoff).'},
+  memory:{t:'Cognitive screen', d:'MMSE-style: orientation, registration, attention, recall. Dementia vs delirium.'}};
+const PHQ9 = ['Little interest or pleasure in doing things','Feeling down, depressed, or hopeless','Trouble falling/staying asleep, or sleeping too much','Feeling tired or having little energy','Poor appetite or overeating','Feeling bad about yourself / a failure / let family down','Trouble concentrating (reading, TV)','Moving/speaking slowly, or fidgety/restless','Thoughts you would be better off dead or of hurting yourself'];
+const GAD7 = ['Feeling nervous, anxious, or on edge','Not being able to stop or control worrying','Worrying too much about different things','Trouble relaxing','So restless it is hard to sit still','Becoming easily annoyed or irritable','Feeling afraid as if something awful might happen'];
+const CAGE = ['C: Ever felt you should Cut down?','A: Annoyed by people criticizing your use?','G: Felt bad or Guilty about your use?','E: Eye-opener first thing in the morning?'];
+const SUI = [['ideation','Ideation: thoughts of death / harming self?'],['intent','Intent: clear desire to end their life?'],['plan','Plan: a realistic method?'],['means','Means: access (firearms, saved pills…)?'],['prior_attempt','Prior suicide attempt?'],['homicidal','Thoughts of harming others (identifiable victim → Tarasoff)?']];
+const SCALE = ['Not at all','Several days','> half the days','Nearly every day'];
+const BANDS = ['minimal','mild','moderate','moderately severe','severe'];
+const MSE_OPTS = {speech:['normal rate/volume','slow/soft','pressured/rapid','slurred','poverty of speech'],
+  affect:['euthymic/full range','flat','blunted','constricted','labile','anxious','irritable','incongruent'],
+  thought_process:['linear and goal-directed','circumstantial','tangential','flight of ideas','loose associations','thought blocking'],
+  insight:['good','fair','poor'], judgment:['good','fair','poor']};
+
+let S = null;   // {id, pub, chosen:[], form:{}, history:[], tab}
+function blankForm(){ return {phq9:Array(9).fill(null), gad7:Array(7).fill(null), cage:Array(4).fill(null), suicide:{}, memory:{orientation:null}, mse:{}, impression:''}; }
+
+function loadAvatar(){
+  const box = $('#avatar'); box.querySelector('iframe')?.remove();
+  if (!$('#showav').checked) { box.style.display = 'none'; return; }
+  box.style.display = ''; const f = document.createElement('iframe'); f.src = AVATAR_URL; f.allow = 'autoplay; microphone';
+  f.onload = () => box.querySelector('.off')?.remove(); box.prepend(f);
+}
+$('#showav').onchange = loadAvatar; loadAvatar();
+
+async function api(p, body){
+  const r = await fetch('/api/screen/' + p, {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body||{})});
+  const j = await r.json(); if (!r.ok || j.error) throw new Error(j.error || r.status); return j;
+}
+function say(text, cls){ const d = document.createElement('div'); d.className = 'msg ' + cls; d.textContent = text; $('#chat').append(d); $('#chat').scrollTop = 1e9; return d; }
+
+function startScreen(){
+  $('#left').innerHTML = `<div class="card"><h2>How it works</h2>
+  <ol class="mut" style="margin:0;padding-left:20px"><li>A new patient arrives (AI writes a secret story + their true answers).</li>
+  <li>Interview them on the right (Jarvis plays the patient). The mental status exam is always open.</li>
+  <li><b>Add screenings as you go</b> (＋ buttons) when something they say points to one, like real life: PHQ-2 positive → PHQ-9, any hopelessness → suicide screen, drinking → CAGE, confusion → cognitive screen. Grading shows <i>when</i> you added each and what triggered it.</li>
+  <li>Submit → see your scores vs the truth, what you missed, and the real story.</li></ol>
+  <h3>Optional: ask for a kind of patient</h3><input type="text" id="hint" style="width:100%" placeholder="e.g. older adult, college student, someone who drinks… (blank = surprise me)">
+  <p><button class="pri" onclick="newCase()">＋ New patient</button></p></div>`;
+}
+$('#newbtn').onclick = () => { if (S && !S.done && S.history.length && !confirm('Leave this patient?')) return; S = null; startScreen(); newCase(); };
+
+async function newCase(){
+  const hint = $('#hint')?.value || '';
+  $('#left').innerHTML = `<div class="card"><span class="spin"></span> Writing a new patient (the strong model takes ~30–60 s)…</div>`;
+  $('#chat').innerHTML = ''; say('A new patient is checking in…', 'sys'); setAsk(false);
+  try {
+    const j = await api('new', {hint}); S = {id:j.id, pub:j.public, chosen:[], form:blankForm(), history:[], tab:null, done:false};
+    intake();
+  } catch(e) { $('#left').innerHTML = `<div class="card badc">Could not make a patient: ${esc(e.message)}<p><button onclick="newCase()">Try again</button></p></div>`; }
+}
+function patientCard(){
+  const p = S.pub.patient || {};
+  return `<div class="card"><h2>👤 ${esc(p.name)}, ${esc(p.age)} ${esc(p.sex)} · ${esc(p.occupation)}</h2>
+  <div><b>Chief complaint:</b> “${esc(S.pub.chief_complaint)}”</div><div class="mut tiny" style="margin-top:4px">📝 Intake: ${esc(S.pub.intake_note)}</div></div>`;
+}
+function intake(){
+  S.chosen = []; S.added = {}; S.tab = 'mse'; renderForms(); setAsk(true);
+  say(`${S.pub.patient?.name || 'The patient'} is in the room. Introduce yourself and start. Add screenings on the left whenever something points to one.`, 'sys'); $('#q').focus();
+}
+window.addForm = k => {
+  if (S.chosen.includes(k)) return;
+  const pts = S.history.filter(t => t.who === 'pt');
+  S.chosen.push(k); S.added[k] = {q: S.history.filter(t => t.who === 'me').length, after: pts.length ? pts[pts.length - 1].text : ''};
+  S.tab = k; renderForms();
+};
+function setAsk(on){ $('#q').disabled = !on; $('#send').disabled = !on; }
+
+function seg(n, val, on){ return `<div class="seg">${Array.from({length:n},(_,i)=>`<button class="${val===i?'on':''}" onclick="${on}(${i})">${i}</button>`).join('')}</div>`; }
+function yn(val, path){ return `<div class="seg"><button style="width:48px" class="${val===true?'on':''}" onclick="setYN('${path}',true)">Yes</button><button style="width:48px" class="${val===false?'on':''}" onclick="setYN('${path}',false)">No</button></div>`; }
+function sel(opts, val, path, blank='—'){ return `<select onchange="setVal('${path}',this.value)"><option value="">${blank}</option>${opts.map(o=>`<option ${o===val?'selected':''}>${esc(o)}</option>`).join('')}</select>`; }
+function setPath(path, v){ const k = path.split('.'); let o = S.form; while (k.length > 1) { const a = k.shift(); o = o[a]; } o[k[0]] = v; renderForms(); }
+window.setYN = (p, v) => setPath(p, v); window.setVal = (p, v) => setPath(p, v === '' ? null : (isNaN(+v) || v === '' ? v : +v));
+window.setItem = (f, i, v) => { S.form[f][i] = S.form[f][i] === v ? null : v; renderForms(); };
+
+function formHTML(k){
+  const F = S.form;
+  if (k === 'phq9' || k === 'gad7') {
+    const items = k === 'phq9' ? PHQ9 : GAD7, a = F[k], tot = a.reduce((s,x)=>s+(x||0),0), n = a.filter(x=>x!==null).length;
+    return `<p class="mut tiny">“Over the last 2 weeks, how often have you been bothered by…” · 0 = ${SCALE[0]}, 1 = ${SCALE[1]}, 2 = ${SCALE[2]}, 3 = ${SCALE[3]}</p>
+      ${items.map((q,i)=>`<div class="row"><span class="lbl">${i+1}. ${q}</span>${seg(4,a[i],`(v=>setItem('${k}',${i},v))`)}</div>`).join('')}
+      <p>Total: <span class="total">${tot}</span> / ${items.length*3} <span class="mut tiny">(${n}/${items.length} asked)</span>
+      ${k==='phq9'?` · PHQ-2: <b>${(a[0]||0)+(a[1]||0)}</b> <span class="mut tiny">(≥2 → give PHQ-9, per your slide)</span>`:''}</p>
+      <p>Your severity call: ${sel(k==='phq9'?BANDS:BANDS.filter(b=>b!=='moderately severe'), F[k+'_band'], k+'_band')}</p>`;
+  }
+  if (k === 'cage') return CAGE.map((q,i)=>`<div class="row"><span class="lbl">${q}</span>${yn(F.cage[i], 'cage.'+i)}</div>`).join('')
+      + `<p>Yes answers: <span class="total">${F.cage.filter(x=>x===true).length}</span> / 4 <span class="mut tiny">(0–1 low risk · 2–3 high suspicion · 4 ≈ diagnostic)</span></p>`;
+  if (k === 'suicide') return SUI.map(([p,q])=>`<div class="row"><span class="lbl">${q}</span>${yn(F.suicide[p], 'suicide.'+p)}</div>`).join('')
+      + `<p>Overall risk: ${sel(['low','moderate','high'], F.suicide.risk_level, 'suicide.risk_level')}</p>`;
+  if (k === 'memory') { const M = F.memory;
+    const num = (p, mx, q) => `<div class="row"><span class="lbl">${q}</span>${sel(Array.from({length:mx+1},(_,i)=>String(i)), M[p]==null?'':String(M[p]), 'memory.'+p)} <span class="mut tiny">/ ${mx}</span></div>`;
+    return `<p class="mut tiny">Simplified MMSE-style: ask the date questions, give 3 words, serial 7s (or WORLD backwards), then recall the 3 words.</p>`
+      + num('orientation',5,'Orientation: year, season, date, day of week, month (correct)') + num('registration',3,'Registration: repeats 3 words')
+      + num('attention',5,'Attention: serial 7s / WORLD backwards') + num('recall',3,'Recall: the 3 words later')
+      + `<div class="row"><span class="lbl">Onset of the problem</span>${sel(['none','gradual','acute'], M.onset, 'memory.onset')}</div>`
+      + `<div class="row"><span class="lbl">Fluctuating attention / consciousness?</span>${yn(M.fluctuating,'memory.fluctuating')}</div>`
+      + `<div class="row"><span class="lbl">Impairs daily function?</span>${yn(M.functional_impairment,'memory.functional_impairment')}</div>`
+      + `<div class="row"><span class="lbl">Impression</span>${sel(['normal','benign forgetfulness','dementia','delirium'], M.impression, 'memory.impression')}</div>`
+      + `<p>Score: <span class="total">${['orientation','registration','attention','recall'].reduce((s,p)=>s+(+M[p]||0),0)}</span> / 16</p>`; }
+  if (k === 'mse') { const M = F.mse;
+    return `<p class="mut tiny">The psych “physical exam” → Objective section. Tap 👀 Observe for what you'd see in the room.</p>
+      <p><button onclick="observe()">👀 Observe the patient</button></p><div id="obs" class="mut tiny">${S.obs?esc(Object.entries(S.obs).map(([a,b])=>a+': '+b).join('\n')).replace(/\n/g,'<br>'):''}</div>
+      ${['speech','affect','thought_process','insight','judgment'].map(p=>`<div class="row"><span class="lbl">${p.replace('_',' ')}</span>${sel(MSE_OPTS[p], M[p], 'mse.'+p)}</div>`).join('')}
+      <div class="row"><span class="lbl">Mood (their own words)</span><input type="text" value="${esc(M.mood||'')}" onchange="S.form.mse.mood=this.value"></div>
+      <h3>Your impression</h3><textarea onchange="S.form.impression=this.value" placeholder="e.g. Positive PHQ-9 (moderate) with passive SI, no plan…">${esc(F.impression)}</textarea>`; }
+}
+function renderForms(){
+  const sc = $('#left').scrollTop, tabs = [...S.chosen, 'mse'];
+  const name = k => k === 'mse' ? 'Mental status' : FORM_INFO[k].t;
+  const addable = Object.keys(FORM_INFO).filter(k => !S.chosen.includes(k));
+  $('#left').innerHTML = patientCard() + `<div class="tabs">${tabs.map(k=>`<button class="${S.tab===k?'on':''}" onclick="S.tab='${k}';renderForms()">${name(k)}</button>`).join('')}
+    ${addable.map(k=>`<button style="border-style:dashed" title="${esc(FORM_INFO[k].d)}" onclick="addForm('${k}')">＋ ${FORM_INFO[k].t}</button>`).join('')}
+    <span style="flex:1"></span><button class="pri" onclick="submit()">✅ Submit</button></div>
+    <div class="card"><h2>${name(S.tab)}</h2>${formHTML(S.tab)}</div>`;
+  $('#left').scrollTop = sc;
+}
+window.observe = async () => { try { S.obs = await api('observe', {id:S.id}); renderForms(); } catch(e) { alert(e.message); } };
+
+async function ask(){
+  const q = $('#q').value.trim(); if (!q || !S || S.done) return;
+  $('#q').value = ''; say(q, 'me'); setAsk(false); const wait = say('…', 'pt');
+  try {
+    const j = await api('ask', {id:S.id, q, history:S.history});
+    S.history.push({who:'me', text:q}, {who:'pt', text:j.reply}); wait.textContent = j.reply;
+    if ($('#voice').checked) fetch('/api/read_say', {method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify({text:`<expr:${j.expr}> ${j.reply}`})}).catch(()=>{});
+  } catch(e) { wait.textContent = '⚠️ ' + e.message; wait.className = 'msg sys'; }
+  setAsk(true); $('#q').focus();
+}
+$('#send').onclick = ask; $('#q').onkeydown = e => { if (e.key === 'Enter') ask(); };
+
+// 🎙 hold to talk (browser speech recognition; stays on this device)
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition; let rec = null;
+if (!SR) $('#mic').style.display = 'none'; else {
+  const start = e => { e.preventDefault(); if ($('#q').disabled) return; rec = new SR(); rec.lang = 'en-US'; rec.interimResults = true;
+    rec.onresult = ev => { $('#q').value = [...ev.results].map(r => r[0].transcript).join(''); };
+    rec.onend = () => { $('#mic').classList.remove('on'); if ($('#q').value.trim()) ask(); }; rec.start(); $('#mic').classList.add('on'); };
+  const stop = () => { try { rec && rec.stop(); } catch(_){} };
+  $('#mic').addEventListener('pointerdown', start); $('#mic').addEventListener('pointerup', stop); $('#mic').addEventListener('pointerleave', stop);
+}
+
+const mark = ok => ok ? '<span class="good">✓</span>' : '<span class="badc">✗</span>';
+const show = v => v === null || v === undefined || v === '' ? '<span class="mut">—</span>' : v === true ? 'Yes' : v === false ? 'No' : esc(v);
+async function submit(){
+  if (!confirm('Submit and see the truth?')) return;
+  $('#left').innerHTML = `<div class="card"><span class="spin"></span> Grading…</div>`;
+  let R; try { R = await api('grade', {id:S.id, chosen:S.chosen, form:S.form, history:S.history}); } catch(e) { alert(e.message); return renderForms(); }
+  S.done = true; setAsk(false);
+  const chip = (k, cls) => `<span class="chip ${cls}">${FORM_INFO[k]?.t || k}</span>`;
+  let h = `<div class="card"><h2>📋 Which screenings?</h2>
+    <div>Should have used: ${R.relevant.map(k=>chip(k, S.chosen.includes(k)?'g':'y')).join('')} ${R.relevant.some(k=>!S.chosen.includes(k))?'<span class="tiny warn">(yellow = you never opened it)</span>':''}</div>
+    <table class="g" style="margin-top:6px"><tr><th>You added</th><th>When</th><th>Right after they said…</th></tr>${S.chosen.map(k=>`<tr><td>${chip(k, R.relevant.includes(k)?'g':'b')}</td><td>${S.added[k].q ? 'after your question ' + S.added[k].q : 'before asking anything'}</td><td class="mut">${esc(S.added[k].after || '—')}</td></tr>`).join('') || '<tr><td colspan="3" class="mut">No screenings added.</td></tr>'}</table>
+    ${R.extra_forms.length?`<p class="tiny">Red = not really needed for this patient (not wrong to screen, but it cost time).</p>`:''}
+    <ul class="tiny">${Object.entries(R.why_relevant||{}).map(([k,v])=>`<li><b>${FORM_INFO[k]?.t||k}:</b> ${esc(v)}</li>`).join('')}</ul></div>`;
+  for (const [k, F] of Object.entries(R.forms)) {
+    h += `<div class="card"><h2>${FORM_INFO[k].t}</h2>`;
+    if (k === 'phq9' || k === 'gad7') {
+      h += `<p>Your total <b>${F.my_total}</b> (${F.my_band}) vs truth <b class="warn">${F.truth_total}</b> (<b>${F.truth_band}</b>). Your severity call: ${show(F.my_band_pick)} ${mark(F.band_ok)}</p>`
+        + (k==='phq9' ? `<p class="tiny">PHQ-2: you ${F.phq2_mine}, truth ${F.phq2_truth} (${F.phq2_truth>=2?'positive (≥2)':'negative'}). ${F.item9_truth>0?'<b class="badc">Item 9 &gt; 0 → a suicide risk assessment was required.</b>':''}</p>` : '')
+        + `<table class="g"><tr><th>Item</th><th>You</th><th>Truth</th><th>What they'd say</th></tr>${F.rows.map(r=>`<tr><td>${esc(r.q)}</td><td>${show(r.mine)} ${r.mine===null?'':mark(r.ok)}</td><td>${r.truth}</td><td class="mut">${esc(r.detail)}</td></tr>`).join('')}</table>`;
+    } else if (k === 'cage') {
+      h += `<p>Truth: <b class="warn">${F.truth_total}/4</b> → ${F.positive?'<b class="badc">positive</b>':'negative'}. ${esc(F.note)}</p><p class="tiny mut">Use: ${esc(F.substances)}</p>`
+        + `<table class="g">${F.rows.map(r=>`<tr><td>${esc(r.q)}</td><td>${show(r.mine)} ${r.mine==null?'':mark(r.ok)}</td><td>${show(r.truth)}</td><td class="mut">${esc(r.detail)}</td></tr>`).join('')}</table>`;
+    } else if (k === 'suicide') {
+      h += `<table class="g">${F.rows.map(r=>`<tr><td>${esc(r.q)}</td><td>${show(r.mine)} ${r.mine==null?'':mark(r.ok)}</td><td>${show(r.truth)}</td></tr>`).join('')}</table>
+        <p>Risk level: you ${show(F.my_level)} vs truth <b class="warn">${esc(F.truth_level)}</b> ${mark(F.level_ok)}</p>
+        <p class="tiny mut">${Object.entries(F.details).filter(([,v])=>v).map(([a,b])=>esc(a.replace('_detail',''))+': '+esc(b)).join(' · ')}</p><p class="tiny">${esc(F.note)}</p>`;
+    } else if (k === 'memory') {
+      h += `<p>True score <b class="warn">${F.truth_total}/16</b>. ${esc(F.detail)}</p><table class="g">${F.rows.map(r=>`<tr><td>${esc(r.q)}</td><td>${show(r.mine)} ${r.mine==null?'':mark(r.ok)}</td><td>${show(r.truth)}</td></tr>`).join('')}</table><p class="tiny">${esc(F.note)}</p>`;
+    }
+    h += `</div>`;
+  }
+  const M = R.mse;
+  h += `<div class="card"><h2>Mental status</h2><table class="g">${Object.entries(M.checks).map(([k,v])=>`<tr><td>${k.replace('_',' ')}</td><td>${show(v.mine)} ${v.mine?mark(v.ok):''}</td><td>${esc(v.truth)}</td></tr>`).join('')}
+    <tr><td>insight</td><td>${show(M.insight.mine)}</td><td>${esc(M.insight.truth)}</td></tr><tr><td>judgment</td><td>${show(M.judgment.mine)}</td><td>${esc(M.judgment.truth)}</td></tr></table>
+    <p class="tiny mut">${Object.entries(M.truth||{}).map(([a,b])=>'<b>'+esc(a.replace('_',' '))+':</b> '+esc(b)).join('<br>')}</p></div>
+    <div class="card"><h2>🕵️ The real story</h2><p>${esc(R.story)}</p><p><b>Impression:</b> ${esc(R.impression)}</p>${R.my_impression?`<p class="mut">Yours: ${esc(R.my_impression)}</p>`:''}
+    <h3>Takeaways</h3><ul>${(R.teaching_points||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>
+    <p><button class="pri" onclick="S=null;startScreen();newCase()">＋ Next patient</button></p></div>`;
+  $('#left').innerHTML = h; $('#left').scrollTop = 0;
+  say('Visit finished. Your results are on the left.', 'sys');
+}
+startScreen();
+</script></body></html>
