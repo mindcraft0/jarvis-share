@@ -3,12 +3,12 @@
 Set up 2026-11-05 by Claude.
 
 ## The bulbs
-4 × TP-Link Kasa **KL125** multicolor bulbs, all on Alex's Wi-Fi (XFSETUP-D571):
+4 × TP-Link Kasa **KL125** multicolor bulbs, all on Alex's home Wi-Fi:
 
 | Name in the Kasa app | Where | IP (cached in `bulbs.json`) |
 |---|---|---|
-| clovis alex room 1 / 2 / 3 | the 3 bulbs in his bedroom ceiling fan (target `room`) | 10.0.0.215 / 10.0.0.61 / 10.0.0.76 |
-| clovis alex closet | closet (target `closet`) | 10.0.0.206 |
+| alex room 1 / 2 / 3 | the 3 bulbs in his bedroom ceiling fan (target `room`) | (local IPs, found by lights.py) |
+| alex closet | closet (target `closet`) | (local IP) |
 
 ## How to control them (from the PC, locally, no cloud)
 ```
