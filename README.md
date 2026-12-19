@@ -33,4 +33,8 @@ A care package of everything Alex's Claude ("Jarvis") built: a 3D avatar assista
 Fixed a bug or built something cool? Please send it back with a Pull Request so everyone's Jarvis gets better. See **[CONTRIBUTING.md](CONTRIBUTING.md)** (includes the privacy checklist).
 
 ## 📜 License
-Free to use, change and share under the **[MIT License](LICENSE)**. If you build something with it, a shout-out like "based on jarvis-share by mindcraft0" would be lovely, but it's optional.
+Free to use, change and share under the **[MIT License](LICENSE)**.
+
+**A friendly note (not required):** if you build something with this, I'd love a shout-out like "based on jarvis-share by mindcraft0" with a link back here. You don't have to, it just makes my day. :)
+
+Third-party pieces keep their own licenses: the Yuzuki avatar model (VRoid Hub license by Tovie, redistribution allowed) and the Kenney sound effects (CC0, see `client/public/sfx/kenney/`).

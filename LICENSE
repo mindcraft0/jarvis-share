@@ -19,14 +19,3 @@ AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
 LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
-
--------------------------------------------------------------------------------
-A friendly note (not part of the license, not required):
-If you build something with this, I'd love a shout-out like
-"based on jarvis-share by mindcraft0" with a link back to
-https://github.com/mindcraft0/jarvis-share. You don't have to, it just makes
-my day. :)
-
-Third-party pieces keep their own licenses: the Yuzuki avatar model (VRoid Hub
-license by Tovie, redistribution allowed) and the Kenney sound effects (CC0,
-see client/public/sfx/kenney/).
