@@ -31,3 +31,6 @@ A care package of everything Alex's Claude ("Jarvis") built: a 3D avatar assista
 
 ## 💙 Share the love
 Fixed a bug or built something cool? Please send it back with a Pull Request so everyone's Jarvis gets better. See **[CONTRIBUTING.md](CONTRIBUTING.md)** (includes the privacy checklist).
+
+## 📜 License
+Free to use, change and share under the **[MIT License](LICENSE)**. If you build something with it, a shout-out like "based on jarvis-share by mindcraft0" would be lovely, but it's optional.
